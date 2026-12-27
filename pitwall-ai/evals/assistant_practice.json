@@ -1,0 +1,596 @@
+[
+ {
+  "id": "A01",
+  "question": "老漢這幾年總共贏過幾場啊",
+  "session_id": "2024_greatbritain_R",
+  "driver": "HAM",
+  "lap": 40,
+  "answerable": true
+ },
+ {
+  "id": "A02",
+  "question": "紅牛進站是不是最常做undercut的?",
+  "session_id": "2023_bahrain_R",
+  "driver": "VER",
+  "lap": 15,
+  "answerable": true
+ },
+ {
+  "id": "A03",
+  "question": "摩納哥歷年安全車出動幾次",
+  "session_id": "2025_monaco_R",
+  "driver": "LEC",
+  "lap": 30,
+  "answerable": true
+ },
+ {
+  "id": "A04",
+  "question": "阿隆索哪一站往前追最多名",
+  "session_id": "2023_netherlands_R",
+  "driver": "ALO",
+  "lap": 5,
+  "answerable": true
+ },
+ {
+  "id": "A05",
+  "question": "2023誰進站最多次",
+  "session_id": "2023_qatar_R",
+  "driver": "PIA",
+  "lap": 22,
+  "answerable": true
+ },
+ {
+  "id": "A06",
+  "question": "ver 22到26年桿位起跑贏幾次",
+  "session_id": "2022_italy_R",
+  "driver": "VER",
+  "lap": 33,
+  "answerable": true
+ },
+ {
+  "id": "A07",
+  "question": "法拉利用硬胎的平均可以跑幾圈阿",
+  "session_id": "2022_france_R",
+  "driver": "SAI",
+  "lap": 18,
+  "answerable": true
+ },
+ {
+  "id": "A08",
+  "question": "新加坡是不是每年都有安全車",
+  "session_id": "2026_singapore_R",
+  "driver": "RUS",
+  "lap": 44,
+  "answerable": true
+ },
+ {
+  "id": "A09",
+  "question": "周冠宇生涯進步最多的一場是哪場",
+  "session_id": "2022_canada_R",
+  "driver": "ZHO",
+  "lap": 50,
+  "answerable": true
+ },
+ {
+  "id": "A10",
+  "question": "明年蒙札誰最有可能贏？",
+  "session_id": "2026_italy_R",
+  "driver": "ANT",
+  "lap": 53,
+  "answerable": false
+ },
+ {
+  "id": "A11",
+  "question": "哪一隊的胎溫控制得最好",
+  "session_id": "2024_bahrain_R",
+  "driver": "LEC",
+  "lap": 12,
+  "answerable": false
+ },
+ {
+  "id": "A12",
+  "question": "角田被車隊無線電罵最多次是哪站",
+  "session_id": "2025_japan_R",
+  "driver": "TSU",
+  "lap": 25,
+  "answerable": false
+ },
+ {
+  "id": "B01",
+  "question": "勒克雷爾為啥突然退賽了??",
+  "session_id": "2022_france_R",
+  "driver": "LEC",
+  "lap": 18,
+  "answerable": true
+ },
+ {
+  "id": "B02",
+  "question": "漢米爾頓最後一圈怎麼被超的 不是安全車嗎",
+  "session_id": "2022_abudhabi_R",
+  "driver": "HAM",
+  "lap": 58,
+  "answerable": true
+ },
+ {
+  "id": "B03",
+  "question": "NOR這場怎麼贏的 運氣?",
+  "session_id": "2024_miami_R",
+  "driver": "NOR",
+  "lap": 30,
+  "answerable": true
+ },
+ {
+  "id": "B04",
+  "question": "塞恩斯不是被罰五秒嗎 掉到第幾",
+  "session_id": "2023_australia_R",
+  "driver": "SAI",
+  "lap": 58,
+  "answerable": true
+ },
+ {
+  "id": "B05",
+  "question": "皮亞斯特里為什麼掉那麼後面...",
+  "session_id": "2025_australia_R",
+  "driver": "PIA",
+  "lap": 45,
+  "answerable": true
+ },
+ {
+  "id": "B06",
+  "question": "維斯塔潘第十位起跑還能贏喔 怎麼辦到的",
+  "session_id": "2022_hungary_R",
+  "driver": "VER",
+  "lap": 45,
+  "answerable": true
+ },
+ {
+  "id": "B07",
+  "question": "小紅牛那台 第幾圈進站的 進完掉幾名",
+  "session_id": "2024_saopaulo_R",
+  "driver": "TSU",
+  "lap": 33,
+  "answerable": true
+ },
+ {
+  "id": "B08",
+  "question": "羅素爆胎那次之後發生什麼事",
+  "session_id": "2023_lasvegas_R",
+  "driver": "RUS",
+  "lap": 28,
+  "answerable": true
+ },
+ {
+  "id": "B09",
+  "question": "潘子怎麼從後面一路衝上來",
+  "session_id": "2024_saudiarabia_R",
+  "driver": "PER",
+  "lap": 10,
+  "answerable": true
+ },
+ {
+  "id": "B10",
+  "question": "車隊當下到底在想什麼 為何不叫他進站",
+  "session_id": "2024_greatbritain_R",
+  "driver": "PIA",
+  "lap": 39,
+  "answerable": false
+ },
+ {
+  "id": "B11",
+  "question": "勒克雷是不是心態炸了才變慢",
+  "session_id": "2023_bahrain_R",
+  "driver": "LEC",
+  "lap": 40,
+  "answerable": false
+ },
+ {
+  "id": "B12",
+  "question": "Ham煞車是不是過熱",
+  "session_id": "2025_bahrain_R",
+  "driver": "HAM",
+  "lap": 35,
+  "answerable": false
+ },
+ {
+  "id": "C01",
+  "question": "如果這圈出安全車會怎樣",
+  "session_id": "2025_saudiarabia_R",
+  "driver": "VER",
+  "lap": 21,
+  "answerable": true
+ },
+ {
+  "id": "C02",
+  "question": "晚五圈再進呢",
+  "session_id": "2023_hungary_R",
+  "driver": "PIA",
+  "lap": 18,
+  "answerable": true
+ },
+ {
+  "id": "C03",
+  "question": "假如換白胎不是黃胎咧",
+  "session_id": "2024_hungary_R",
+  "driver": "NOR",
+  "lap": 45,
+  "answerable": true
+ },
+ {
+  "id": "C04",
+  "question": "第三十到三十三圈掛VSC的話 名次會變嗎",
+  "session_id": "2025_greatbritain_R",
+  "driver": "HUL",
+  "lap": 29,
+  "answerable": true
+ },
+ {
+  "id": "C05",
+  "question": "如果紅旗 在四十圈",
+  "session_id": "2024_japan_R",
+  "driver": "SAI",
+  "lap": 36,
+  "answerable": true
+ },
+ {
+  "id": "C06",
+  "question": "早點進站換軟胎衝一波可以嗎",
+  "session_id": "2022_austria_R",
+  "driver": "LEC",
+  "lap": 49,
+  "answerable": true
+ },
+ {
+  "id": "C07",
+  "question": "要是他二十圈就進占換中性胎",
+  "session_id": "2026_japan_R",
+  "driver": "ANT",
+  "lap": 17,
+  "answerable": true
+ },
+ {
+  "id": "C08",
+  "question": "安全車晚兩圈出來 還會贏嘛",
+  "session_id": "2024_miami_R",
+  "driver": "NOR",
+  "lap": 28,
+  "answerable": true
+ },
+ {
+  "id": "C09",
+  "question": "十五到十八圈安全車 然後我們不進站",
+  "session_id": "2026_miami_R",
+  "driver": "HAM",
+  "lap": 14,
+  "answerable": true
+ },
+ {
+  "id": "C10",
+  "question": "如果VER那時候撞車退賽 我們是不是就第一了",
+  "session_id": "2025_abudhabi_R",
+  "driver": "NOR",
+  "lap": 40,
+  "answerable": false
+ },
+ {
+  "id": "C11",
+  "question": "假如突然下大雨換雨胎會多快",
+  "session_id": "2023_spain_R",
+  "driver": "HAM",
+  "lap": 50,
+  "answerable": false
+ },
+ {
+  "id": "C12",
+  "question": "如果引擎沒壞的話他最後第幾",
+  "session_id": "2022_azerbaijan_R",
+  "driver": "LEC",
+  "lap": 20,
+  "answerable": false
+ },
+ {
+  "id": "D01",
+  "question": "加斯利進站前不是第六嗎 怎麼一出來變十六",
+  "session_id": "2024_unitedstates_R",
+  "driver": "GAS",
+  "lap": 20,
+  "answerable": true,
+  "truth": "第18圈從第6進站,黃胎換白胎,第19圈出站掉到第16,因為前面多數車還沒停。早他一圈進站的馬格努森也跑到他前面。最後一圈第12。"
+ },
+ {
+  "id": "D02",
+  "question": "裴瑞茲最後這幾圈是怎樣 一直被超",
+  "session_id": "2022_saopaulo_R",
+  "driver": "PER",
+  "lap": 68,
+  "answerable": true,
+  "truth": "安全車後他第3,用的是黃胎;塞恩斯、勒克雷爾、阿隆索、維斯塔潘都用軟胎,在第63、64、65、67圈依序超過他。他從第3掉到第7,最後也是第7。"
+ },
+ {
+  "id": "D03",
+  "question": "羅素是被罰了喔? 一下子從第三掉到十四",
+  "session_id": "2026_monaco_R",
+  "driver": "RUS",
+  "lap": 73,
+  "answerable": true,
+  "truth": "第71圈第3,第72圈進維修道但沒換胎(軟胎胎齡接著數),第73圈變第14,最後也是第14。看起來是進去服罰則;罰什麼要看賽會訊息,圈速資料沒有。"
+ },
+ {
+  "id": "D04",
+  "question": "安東內利咧 剛剛不是還第二",
+  "session_id": "2026_barcelona_R",
+  "driver": "ANT",
+  "lap": 61,
+  "answerable": true,
+  "truth": "他第61圈還是第2,之後就沒有圈速紀錄(全場66圈),也就是退賽。第60到65圈有虛擬安全車。退賽原因圈速資料沒有,要看賽會訊息。"
+ },
+ {
+  "id": "D05",
+  "question": "貝爾曼最後一台起跑耶 怎麼跑到第七的",
+  "session_id": "2025_netherlands_R",
+  "driver": "BEA",
+  "lap": 72,
+  "answerable": true,
+  "truth": "他從維修道出發,第1圈第20。白胎一路撐到第53圈安全車才進站換黃胎,全場只停一次,最後一圈第7(官方名次可能因賽後罰則不同)。"
+ },
+ {
+  "id": "D06",
+  "question": "皮亞斯特里本來不是領先嗎 安全車一出來就沒了?",
+  "session_id": "2026_japan_R",
+  "driver": "PIA",
+  "lap": 23,
+  "answerable": true,
+  "truth": "他前17圈幾乎都領先,第18圈先進站,出來第6。第22圈安全車出來時安東內利才進站,出來還是第1。皮亞斯特里回到第2,最後也是第2。"
+ },
+ {
+  "id": "D07",
+  "question": "紅騎重新開跑後 諾里斯怎麼掉到十四去了",
+  "session_id": "2023_mexicocity_R",
+  "driver": "NOR",
+  "lap": 37,
+  "answerable": true,
+  "truth": "第33圈安全車時他從第8進站換黃胎,出來第10,第34圈就紅旗。重新起跑後第36圈掉到第14。最後追回第5。"
+ },
+ {
+  "id": "D08",
+  "question": "綠巨人怎麼突然從十二跳到第七",
+  "session_id": "2025_australia_R",
+  "driver": "HUL",
+  "lap": 47,
+  "answerable": true,
+  "truth": "他第44圈就先進站換半雨胎(第45圈起有下雨紀錄)。加斯利拖到第46圈,漢米爾頓、勒克雷爾、角田拖到第47圈才換,都掉到他後面,勞森也在第46圈後退賽,所以他從第12升到第7,最後也是第7。"
+ },
+ {
+  "id": "D09",
+  "question": "老漢開場不是第二嗎 怎麼三圈就掉到十七",
+  "session_id": "2026_kualalumpur_R",
+  "driver": "HAM",
+  "lap": 4,
+  "answerable": true,
+  "truth": "濕地開場他用軟胎:第1圈第2、第2圈第7、第3圈第16、第4圈第17。用半雨胎的安東內利、羅素、維斯塔潘等都跑到前面。他最後跑回第3。"
+ },
+ {
+  "id": "D10",
+  "question": "歐康最後一圈進站是在幹嘛 好好的第九就沒了",
+  "session_id": "2023_azerbaijan_R",
+  "driver": "OCO",
+  "lap": 51,
+  "answerable": true,
+  "truth": "他從起跑到第50圈都用同一組白胎,一直在第9左右。乾地要用兩種胎,所以拖到第50圈結束才進站換軟胎,最後掉到第15。"
+ },
+ {
+  "id": "D11",
+  "question": "小維退役戰怎麼會輸給太子阿",
+  "session_id": "2022_abudhabi_R",
+  "driver": "VET",
+  "lap": 58,
+  "answerable": true,
+  "truth": "維泰爾只停一次(第25圈),隊友史特羅爾停兩次(第13、40圈),後段黃胎比較新。史特羅爾第48圈跑到他前面,最後史特羅爾第8、維泰爾第10。"
+ },
+ {
+  "id": "D12",
+  "question": "小潘這場怎麼會跑輸勞森啊",
+  "session_id": "2025_hungary_R",
+  "driver": "VER",
+  "lap": 70,
+  "answerable": true,
+  "truth": "維斯塔潘停兩次(第17、48圈),勞森只停一次(第40圈)。第48圈進站前他第5,出來第9,落在勞森後面,到最後都沒超過。勞森第8、他第9。"
+ },
+ {
+  "id": "D13",
+  "question": "塞恩斯剛剛進站是不是掉了兩名",
+  "session_id": "2023_canada_R",
+  "driver": "SAI",
+  "lap": 40,
+  "answerable": true,
+  "truth": "沒有掉。他第38圈進站,黃胎換白胎,進站前和出站後都是第5,最後也是第5。"
+ },
+ {
+  "id": "D14",
+  "question": "頭哥後來是第幾圈被羅素過掉的",
+  "session_id": "2024_saudiarabia_R",
+  "driver": "ALO",
+  "lap": 48,
+  "answerable": true,
+  "truth": "沒有被超過。羅素很多圈都緊跟在後,但每一圈結束時都在阿隆索後面。最後阿隆索第5、羅素第6。"
+ },
+ {
+  "id": "D15",
+  "question": "波塔斯這次換胎到底停了幾秒啊 也太久了吧",
+  "session_id": "2024_bahrain_R",
+  "driver": "BOT",
+  "lap": 31,
+  "answerable": false,
+  "truth": "沒有維修站停留秒數。只看得到第31圈出站圈跑了170.3秒,一般約116到121秒,多花了大約50秒,名次從第16掉到第19。"
+ },
+ {
+  "id": "D16",
+  "question": "老漢排位到底排第幾 怎麼從那麼後面跑",
+  "session_id": "2022_italy_R",
+  "driver": "HAM",
+  "lap": 2,
+  "answerable": false,
+  "truth": "沒有排位和發車位資料,回答不了。只知道第1圈結束時他第19,最後一圈第5。"
+ },
+ {
+  "id": "E01",
+  "question": "小紅牛這幾年到底有沒有上過頒獎台",
+  "session_id": "2026_greatbritain_R",
+  "driver": "LAW",
+  "lap": 45,
+  "answerable": true,
+  "truth": "有,只有一次:哈賈爾在2025荷蘭站第3(AlphaTauri、RB、Racing Bulls都算小紅牛)。"
+ },
+ {
+  "id": "E02",
+  "question": "加斯利跟歐康同隊那兩年 誰比較常跑贏",
+  "session_id": "2024_spain_R",
+  "driver": "GAS",
+  "lap": 60,
+  "answerable": true,
+  "truth": "兩人2023、2024同在Alpine。兩人都跑完九成以上圈數的有33場,歐康在前19場,加斯利在前14場(以最後一圈名次算)。"
+ },
+ {
+  "id": "E03",
+  "question": "軟胎最久有人撐到幾圈啊 是誰",
+  "session_id": "2023_spain_R",
+  "driver": "ZHO",
+  "lap": 7,
+  "answerable": true,
+  "truth": "阿隆索在2026摩納哥,軟胎從第4圈用到第58圈,共55圈,是最長的一段。"
+ },
+ {
+  "id": "E04",
+  "question": "今年DNF最多次的是不是他",
+  "session_id": "2026_qatar_R",
+  "driver": "STR",
+  "lap": 25,
+  "answerable": true,
+  "truth": "是。2026年資料有21場,史特羅爾有15場沒跑到九成圈數,最多。其次是波塔斯9場、阿隆索8場。"
+ },
+ {
+  "id": "E05",
+  "question": "巴庫是不是每年冠軍都不同人",
+  "session_id": "2024_azerbaijan_R",
+  "driver": "COL",
+  "lap": 45,
+  "answerable": true,
+  "truth": "不是。2022維斯塔潘、2023裴瑞茲、2024皮亞斯特里、2025維斯塔潘、2026羅素,維斯塔潘贏過兩次。"
+ },
+ {
+  "id": "E06",
+  "question": "安全車的時候進站 是不是比較不會掉名次",
+  "session_id": "2023_greatbritain_R",
+  "driver": "ALB",
+  "lap": 33,
+  "answerable": true,
+  "truth": "是。比較進站前一圈和出站圈結束時的名次:一般綠旗進站平均掉4.0名(2754次),安全車時平均掉1.0名(477次),虛擬安全車時平均掉1.7名(256次)。"
+ },
+ {
+  "id": "E07",
+  "question": "有下雨的場次誰贏最多",
+  "session_id": "2022_singapore_R",
+  "driver": "RIC",
+  "lap": 45,
+  "answerable": true,
+  "truth": "以有人用半雨胎或雨胎的15場算,維斯塔潘贏7場最多,其次是諾里斯3場、裴瑞茲2場。"
+ },
+ {
+  "id": "E08",
+  "question": "現在是不是越來越少近站了 平均一場停幾次",
+  "session_id": "2022_spain_R",
+  "driver": "MSC",
+  "lap": 40,
+  "answerable": true,
+  "truth": "乾地、沒有紅旗的比賽,跑完的車平均換胎次數:2022年1.88、2023年1.81、2024年1.61、2025年1.52、2026年1.59。到2025年逐年變少,2026年稍微回升。"
+ },
+ {
+  "id": "E09",
+  "question": "哪台車直線尾速最快 有排名嗎",
+  "session_id": "2026_italy_R",
+  "driver": "LIN",
+  "lap": 20,
+  "answerable": false,
+  "truth": "沒有極速或遙測資料,回答不了。"
+ },
+ {
+  "id": "E10",
+  "question": "起跑誰最會衝 第一圈平均賺幾名",
+  "session_id": "2025_austria_R",
+  "driver": "BOR",
+  "lap": 5,
+  "answerable": false,
+  "truth": "沒有發車位資料,只有第1圈結束時的名次,算不出第一圈賺幾名。"
+ },
+ {
+  "id": "F01",
+  "question": "第四十圈出安全車的話 他追得到頒獎台嗎",
+  "session_id": "2024_singapore_R",
+  "driver": "LEC",
+  "lap": 38,
+  "answerable": true,
+  "truth": "假設題,要用模擬回答。實際這場沒有安全車:勒克雷爾第36圈進站換白胎,出來第8,最後第5。"
+ },
+ {
+  "id": "F02",
+  "question": "四十六圈如果有VSC 裴瑞茲趁機換紅胎 贏得了嗎",
+  "session_id": "2023_miami_R",
+  "driver": "PER",
+  "lap": 45,
+  "answerable": true,
+  "truth": "假設題,要用模擬回答。實際這場沒有安全車或虛擬安全車:裴瑞茲只在第20圈進站,維斯塔潘第45圈換黃胎、第48圈超過他,裴瑞茲最後第2。"
+ },
+ {
+  "id": "F03",
+  "question": "剩十五圈來個紅旗 塞恩斯第三還保得住嗎",
+  "session_id": "2022_hungary_R",
+  "driver": "SAI",
+  "lap": 54,
+  "answerable": true,
+  "truth": "假設題,要用模擬回答。實際沒有紅旗:塞恩斯第54圈第3,第63圈被漢米爾頓超過,最後第4。"
+ },
+ {
+  "id": "F04",
+  "question": "哈賈爾現在馬上進 擋得住貝爾曼嗎",
+  "session_id": "2025_saopaulo_R",
+  "driver": "HAD",
+  "lap": 16,
+  "answerable": true,
+  "truth": "假設題,要用模擬回答。實際貝爾曼第17圈先進站,哈賈爾第18圈才進,出來第15,落在第13的貝爾曼後面。最後貝爾曼第6、哈賈爾第8。"
+ },
+ {
+  "id": "F05",
+  "question": "他不要在進站直接撐到底 會不會比較好",
+  "session_id": "2024_netherlands_R",
+  "driver": "RUS",
+  "lap": 53,
+  "answerable": true,
+  "truth": "假設題,要用模擬回答。實際他第54圈又進站換軟胎,從第5掉到第7,最後第7。前面的塞恩斯、裴瑞茲都只停一次。"
+ },
+ {
+  "id": "F06",
+  "question": "角田這場改停兩次會不會更前面",
+  "session_id": "2023_abudhabi_R",
+  "driver": "TSU",
+  "lap": 20,
+  "answerable": true,
+  "truth": "假設題,要用模擬回答。實際他只停一次(第22圈,黃胎換白胎),第18到22圈領先,最後第8。停兩次的阿隆索第7、漢米爾頓第9。"
+ },
+ {
+  "id": "F07",
+  "question": "諾里斯要是沒吃那個罰 第二因該穩了吧",
+  "session_id": "2024_qatar_R",
+  "driver": "NOR",
+  "lap": 47,
+  "answerable": false,
+  "truth": "沒有罰則的情況無法模擬。實際他第44圈第2,第45圈進維修道但沒換胎,第46圈變第15,最後第10。罰什麼要看賽會訊息,圈速資料沒有。"
+ },
+ {
+  "id": "F08",
+  "question": "要是後來那陣雨沒下 小勒換白胎是不是就賭對了",
+  "session_id": "2024_canada_R",
+  "driver": "LEC",
+  "lap": 33,
+  "answerable": false,
+  "truth": "天氣改變無法模擬。實際他第28圈換白胎,從第12掉到第19,第29圈起又有下雨紀錄,第31圈就換回半雨胎。之後一直第19,最後紀錄停在第41圈。"
+ }
+]

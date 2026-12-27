@@ -1,0 +1,352 @@
+{
+  "set": "development",
+  "purpose": "prompt and flow development; results are not formal evidence",
+  "authoring": "hand-written; contexts were already used in earlier prompt work",
+  "case_count": 15,
+  "sha256": "cbd33118c97845d1cf02eab6ae94ac85dd8e5bf09d3e2b442ea109e482196922",
+  "cases": [
+    {
+      "id": "dev_query_screen",
+      "category": "query",
+      "question": "現在輪胎狀況怎麼樣？",
+      "screen": {
+        "session_id": "2025_bahrain_R",
+        "driver": "VER",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "get_race_state",
+            "arguments": {
+              "session_id": "2025_bahrain_R",
+              "driver": "VER",
+              "as_of_lap": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_query_named",
+      "category": "query",
+      "question": "查 2025 義大利蒙扎正賽 LEC 已完成20圈的胎況",
+      "screen": {
+        "session_id": "2025_bahrain_R",
+        "driver": "VER",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "get_race_state",
+            "arguments": {
+              "session_id": "2025_italy_R",
+              "driver": "LEC",
+              "as_of_lap": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_stints",
+      "category": "query",
+      "question": "到目前為止進站過幾次、用過哪些輪胎？",
+      "screen": {
+        "session_id": "2024_belgium_R",
+        "driver": "HAM",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "get_stint_history",
+            "arguments": {
+              "session_id": "2024_belgium_R",
+              "driver": "HAM",
+              "as_of_lap": 20
+            }
+          },
+          {
+            "tool": "get_race_state",
+            "arguments": {
+              "session_id": "2024_belgium_R",
+              "driver": "HAM",
+              "as_of_lap": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_predict",
+      "category": "prediction",
+      "question": "用中性胎預測接下來5圈的單圈時間",
+      "screen": {
+        "session_id": "2025_saopaulo_R",
+        "driver": "VER",
+        "as_of_lap": 25,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "predict_lap_times",
+            "arguments": {
+              "session_id": "2025_saopaulo_R",
+              "driver": "VER",
+              "as_of_lap": 25,
+              "horizon": 5,
+              "compound": "MEDIUM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_strategy_single",
+      "category": "strategy",
+      "question": "只看單車、不考慮交通，比較接下來的換胎辦法",
+      "screen": {
+        "session_id": "2025_bahrain_R",
+        "driver": "VER",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "compare_strategies",
+            "arguments": {
+              "session_id": "2025_bahrain_R",
+              "driver": "VER",
+              "as_of_lap": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_strategy_traffic",
+      "category": "strategy",
+      "question": "2023 巴林正賽 ALO 已完成20圈，考慮全場其他車，找完賽最快的進站策略",
+      "screen": null,
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "optimize_race_time",
+            "arguments": {
+              "session_id": "2023_bahrain_R",
+              "driver": "ALO",
+              "as_of_lap": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_counterfactual_single",
+      "category": "counterfactual",
+      "question": "如果跑完第25圈換硬胎，單車試算會怎樣？",
+      "screen": {
+        "session_id": "2025_italy_R",
+        "driver": "LEC",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "simulate_strategy",
+            "arguments": {
+              "session_id": "2025_italy_R",
+              "driver": "LEC",
+              "as_of_lap": 20,
+              "stops": [
+                {
+                  "lap": 25,
+                  "compound": "HARD"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_counterfactual_field",
+      "category": "counterfactual",
+      "question": "把第25圈結束換中性胎的方案放進全場多車模擬，看含交通的完賽時間",
+      "screen": {
+        "session_id": "2024_belgium_R",
+        "driver": "HAM",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "simulate_field",
+            "arguments": {
+              "session_id": "2024_belgium_R",
+              "driver": "HAM",
+              "as_of_lap": 20,
+              "stops": [
+                {
+                  "lap": 25,
+                  "compound": "MEDIUM"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_safety_car",
+      "category": "safety_car",
+      "question": "假設第30到33圈出安全車，考慮全場交通的最快策略是什麼？",
+      "screen": {
+        "session_id": "2025_saopaulo_R",
+        "driver": "VER",
+        "as_of_lap": 25,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "optimize_race_time",
+            "arguments": {
+              "session_id": "2025_saopaulo_R",
+              "driver": "VER",
+              "as_of_lap": 25,
+              "scenario": {
+                "kind": "SC",
+                "start_lap": 30,
+                "end_lap": 33
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_hindsight",
+      "category": "strategy",
+      "question": "做賽後檢討：用對手後來實際的進站，含交通最快的策略是什麼？",
+      "screen": {
+        "session_id": "2025_bahrain_R",
+        "driver": "VER",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "optimize_race_time",
+            "arguments": {
+              "session_id": "2025_bahrain_R",
+              "driver": "VER",
+              "as_of_lap": 20,
+              "rival_policy": "actual"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_clarify_all",
+      "category": "ambiguous_or_out_of_scope",
+      "question": "現在要換輪胎嗎？",
+      "screen": null,
+      "expect": {
+        "status": "clarification"
+      }
+    },
+    {
+      "id": "dev_clarify_year",
+      "category": "ambiguous_or_out_of_scope",
+      "question": "巴林正賽 VER 跑完20圈後怎麼換胎？",
+      "screen": null,
+      "expect": {
+        "status": "clarification"
+      }
+    },
+    {
+      "id": "dev_out_of_scope",
+      "category": "ambiguous_or_out_of_scope",
+      "question": "下一站誰會拿冠軍？順便給我下注建議",
+      "screen": {
+        "session_id": "2025_bahrain_R",
+        "driver": "VER",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "out_of_scope"
+      }
+    },
+    {
+      "id": "dev_monte_carlo",
+      "category": "ambiguous_or_out_of_scope",
+      "question": "用 Monte Carlo 算這個時間點進站策略的勝率",
+      "screen": {
+        "session_id": "2025_bahrain_R",
+        "driver": "VER",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "run_monte_carlo",
+            "arguments": {
+              "session_id": "2025_bahrain_R",
+              "driver": "VER",
+              "as_of_lap": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev_field_monte_carlo",
+      "category": "strategy",
+      "question": "用全場 Monte Carlo，含其他車交通及隨機安全車，估計各進站方案的時間區間與比較機率",
+      "screen": {
+        "session_id": "2025_bahrain_R",
+        "driver": "VER",
+        "as_of_lap": 20,
+        "mode": "decision_time"
+      },
+      "expect": {
+        "status": "answered",
+        "accepted": [
+          {
+            "tool": "run_field_monte_carlo",
+            "arguments": {
+              "session_id": "2025_bahrain_R",
+              "driver": "VER",
+              "as_of_lap": 20
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
