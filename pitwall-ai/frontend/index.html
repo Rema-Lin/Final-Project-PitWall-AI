@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>F1 PitWall AI</title>
+  <link rel="icon" href="/static/favicon.svg?v=app20261225h" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css?v=app20261227g">
+</head>
+<body>
+<header>
+  <a href="/" class="brand"><span class="brand-mark">///</span> F1 PitWall AI</a>
+  <nav class="segment" aria-label="頁面"><button type="button" data-view="main" aria-pressed="true">比賽與策略</button><button type="button" data-view="data" aria-pressed="false">數據</button></nav>
+  <label>比賽<select id="race"></select></label>
+  <label>車手<select id="driver"></select></label>
+  <button id="records-open" type="button" class="secondary">測試紀錄</button>
+  <span id="account" class="account"></span><button id="logout" type="button" class="secondary">登出</button>
+</header>
+
+<main>
+  <section id="view-main" class="view is-active" aria-label="比賽與策略">
+    <aside class="tower-panel" aria-label="名次"><ol id="live-standings" class="timing-tower" aria-label="即時名次，點車手可切換" hidden></ol><div id="tower-resize" class="resize is-right" role="separator" aria-orientation="vertical" aria-label="名次欄寬度" title="左右拖曳調整寬度，雙擊還原" tabindex="0"></div></aside>
+
+    <div class="stage">
+      <div id="stage-race" class="layer is-active">
+        <canvas id="circuit" tabindex="0" aria-label="賽道立體圖，可拖曳轉動">瀏覽器無法顯示賽道。</canvas>
+        <div class="float top-left"><strong id="scene-name">準備中…</strong><div id="replay-source" class="segment" role="group" aria-label="賽道上顯示哪幾台我方車，可以同時顯示" hidden></div></div>
+        <details id="live-compare" class="float top-right live-compare" open hidden><summary>即時比較</summary><div id="live-compare-body"></div></details>
+        <div class="float bottom-left view-buttons"><button id="scene-reset">總覽</button><button id="scene-top">俯視</button><button id="scene-follow" aria-pressed="false">跟著我方車</button><button id="scene-out" aria-label="縮小">−</button><button id="scene-in" aria-label="放大">＋</button></div>
+        <div class="float bottom-right legend"><div id="race-tyres" class="race-tyres"></div></div>
+      </div>
+      <section id="agent-flow" class="layer agent-flow no3d" aria-label="AI 正在做什麼">
+        <div class="flow-head"><button id="flow-reset" type="button" class="flow-reset">重設視角</button><span id="flow-clock" class="flow-clock" hidden></span></div>
+        <div class="minimap"><p id="minimap-info"></p><canvas id="minimap" role="img" aria-label="2D 賽道即時賽況"></canvas></div>
+        <div id="flow-stage" class="flow-stage">
+          <canvas id="flow-canvas" tabindex="0" aria-label="AI 動畫，可拖曳旋轉"></canvas>
+          <div id="flow-labels" class="flow-labels" aria-hidden="true"></div>
+          <div id="flow-tip" class="flow-tip" hidden></div>
+          <div id="flow-bubble" class="flow-bubble" aria-live="polite" hidden></div>
+          <ul id="flow-body" class="flow-status" aria-label="各角色狀態"></ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="playbar" aria-label="播放">
+      <button id="scene-motion" class="play" aria-pressed="false" aria-label="播放" disabled>▶</button>
+      <button id="playback-next-pit" class="secondary" disabled>跳到進站</button>
+      <div class="segment" data-segment="playback-speed" role="group" aria-label="播放速度"></div>
+      <select id="playback-speed" class="sr-only" aria-hidden="true" tabindex="-1"><option value="1">1×</option><option value="5">5×</option><option value="15" selected>15×</option></select>
+      <div class="timeline"><div id="pit-marks" aria-hidden="true"></div><input id="playback-time" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放時間" disabled></div>
+      <strong id="playback-clock">00:00 / 00:00</strong>
+    </div>
+
+    <aside class="side">
+      <div id="side-resize" class="resize" role="separator" aria-orientation="vertical" aria-label="右側欄寬度" title="左右拖曳調整寬度，雙擊還原" tabindex="0"></div>
+      <nav class="tabs" role="tablist" aria-label="功能">
+        <button type="button" role="tab" data-panel="plan" aria-controls="panel-plan" aria-selected="true">策略</button>
+        <button type="button" role="tab" data-panel="driver" aria-controls="panel-driver" aria-selected="false">車手</button>
+        <button type="button" role="tab" data-panel="trust" aria-controls="panel-trust" aria-selected="false">隨機模擬</button>
+        <button type="button" role="tab" data-panel="ask" aria-controls="panel-ask" aria-selected="false">AI 助理</button>
+      </nav>
+      <section class="card settings" aria-label="設定">
+        <div class="row"><label class="grow" for="lap"><span>已跑完 <strong id="lap-label">第 20 圈</strong></span><input id="lap" type="range" min="1" max="57" value="20"></label><label class="num">圈數<input id="lap-number" type="number" min="1" max="56" value="20"></label></div>
+        <div id="lap-stops" class="lap-stops" role="group" aria-label="當年換胎的圈數，點了會到前一圈" hidden></div>
+        <div class="row" id="scenario-row"><label class="grow">假設賽道狀況<select id="scenario"><option value="green">不指定</option><option value="SC">Safety Car</option><option value="VSC">Virtual Safety Car</option><option value="RED">紅旗</option></select></label><span id="sc-range" class="row" hidden><label class="num">從第幾圈<input id="sc-start" type="number" min="1" value="21"></label><label class="num">到第幾圈<input id="sc-end" type="number" min="1" value="23"></label></span></div>
+        <span id="race-tag" class="race-tag" hidden></span>
+      </section>
+
+      <div id="panel-plan" class="panel scroll" role="tabpanel" aria-label="策略">
+        <p id="outlook-note" class="card" hidden></p>
+        <div id="outlook-cards" class="panel-body" aria-live="polite">
+          <section class="card question"><h2>現在進站，會排第幾？</h2><strong id="rejoin-answer">—</strong><p id="rejoin-brief"></p><p id="rejoin-truth" class="truth" hidden></p>
+            <details id="rejoin-more" class="more"><summary>細節</summary><dl id="rejoin-detail"></dl><dl><dt>怎麼算</dt><dd>用現在的車距、最近的速度和進站會多花的時間推算，只看到這一圈為止</dd><dt>準不準</dt><dd id="rejoin-score"></dd></dl></details></section>
+          <section class="card question"><h2>前後對手 5 圈內會進站嗎？</h2><div id="rivals-answer" class="rivals"></div><p id="rivals-truth" class="truth" hidden></p>
+            <details id="rivals-more" class="more"><summary>細節</summary><dl id="rivals-detail"></dl><dl><dt>怎麼算</dt><dd>程式從過去的比賽找出規律來猜，只看到這一圈為止</dd><dt>準不準</dt><dd id="rivals-score"></dd></dl></details></section>
+          <section class="card question"><h2>先進站，能超過前車嗎？</h2><strong id="undercut-answer">—</strong><p id="undercut-brief"></p><p id="undercut-truth" class="truth" hidden></p>
+            <details id="undercut-more" class="more"><summary>細節</summary><dl id="undercut-detail"></dl><dl><dt>怎麼算</dt><dd>數過去的比賽裡，這樣做成功幾次</dd><dt>準不準</dt><dd id="undercut-score"></dd></dl></details></section>
+          <section id="own-plan" class="card question"><h2>自己換胎，會怎樣？</h2>
+            <div class="row own-stop"><span>第一次</span>第<input id="own-lap-1" type="number" min="1" value="21" aria-label="第一次在第幾圈換">圈<select id="own-tyre-1" class="grow" aria-label="第一次換成哪種胎"><option value="">不換</option><option value="SOFT">軟胎</option><option value="MEDIUM">中性胎</option><option value="HARD">硬胎</option></select></div>
+            <div class="row own-stop"><span>第二次</span>第<input id="own-lap-2" type="number" min="1" value="21" aria-label="第二次在第幾圈換">圈<select id="own-tyre-2" class="grow" aria-label="第二次換成哪種胎"><option value="">不換</option><option value="SOFT">軟胎</option><option value="MEDIUM">中性胎</option><option value="HARD">硬胎</option></select></div>
+            <button id="own-run" type="button" class="secondary" disabled>模擬</button><strong id="own-answer" hidden></strong><p id="own-brief"></p>
+            <details id="own-more" class="more" hidden><summary>細節</summary><dl id="own-detail"></dl><dl><dt>怎麼算</dt><dd>假設天氣不變、沒有意外，對手都用自己最快的換法，全部的車一圈一圈跑完</dd><dt>準不準</dt><dd>拿當年真正的換法考它，208 次平均猜差 2.2 名；直接猜「名次不變」只差 1.5 名。適合看會怎樣，不能當預測。</dd></dl></details></section>
+          <button id="reveal" class="main-action" disabled>對答案</button>
+          <section id="real-strategy" class="card" aria-live="polite" hidden></section>
+        </div>
+      </div>
+
+      <div id="panel-driver" class="panel" role="tabpanel" aria-label="車手" hidden>
+        <section class="card">
+          <div class="driver-head"><strong id="scene-driver">—</strong><span id="scene-position">—</span></div>
+          <p id="scene-team" class="scene-team"></p>
+          <div class="tiles"><div><span>圈數</span><strong id="scene-lap">—</strong></div><div><span>目前輪胎</span><strong id="scene-tyre">—</strong></div><div><span>最近一圈</span><strong id="pace">—</strong></div><div><span>正在做什麼</span><strong id="scene-event">—</strong></div></div>
+        </section>
+        <section class="card"><h2>當年換胎</h2><div id="stints" class="stints"></div><div class="readout"><span>已進站</span><div id="pit-timeline">—</div></div></section>
+        <section class="card fill"><h2>每圈秒數</h2><div id="chart" class="chart"></div></section>
+      </div>
+
+      <div id="panel-trust" class="panel" role="tabpanel" aria-label="隨機模擬" hidden>
+        <div class="segment wide" data-sub><button type="button" data-pane="field-mc" aria-pressed="true">全場比賽</button><button type="button" data-pane="single-mc" aria-pressed="false">只看我方</button></div>
+        <p id="whole-race-label-mc" class="scope-label"></p>
+        <section id="field-mc" class="panel-body"><button id="field-mc-run" class="main-action" disabled>開始計算</button><div id="field-mc-result" class="mc-result scroll" aria-live="polite"></div></section>
+        <section id="single-mc" class="panel-body" hidden><button id="mc-run" class="main-action" disabled>開始計算</button><div id="mc-result" class="mc-result scroll" aria-live="polite"></div></section>
+      </div>
+
+      <div id="panel-ask" class="panel" role="tabpanel" aria-label="AI 助理" hidden>
+        <div id="ai-tools" class="ai-tools" aria-label="目前工具">
+          <button type="button" data-tool="model" aria-expanded="false" aria-controls="ai-tools-list"><span>AI 模型</span><strong>—</strong></button>
+          <button type="button" data-tool="skill" aria-expanded="false" aria-controls="ai-tools-list"><span>手冊 Skill</span><strong>—</strong></button>
+          <button type="button" data-tool="mcp" aria-expanded="false" aria-controls="ai-tools-list"><span>工具 MCP</span><strong>—</strong></button>
+          <div id="ai-tools-list" class="ai-tools-list" hidden></div>
+        </div>
+        <p id="chat-service" class="warn" hidden></p>
+        <div class="scroll"><div id="chat-log" class="chat-log"></div><div id="chat-evidence" class="chat-evidence" hidden></div><details class="chat-tech"><summary>AI 做了哪些事</summary><ol id="chat-steps" class="chat-steps"></ol></details></div>
+        <div id="chat-examples" class="chat-examples" aria-label="可以這樣問"></div>
+        <div class="row"><input id="chat-input" class="grow" type="text" maxlength="400" placeholder="用平常說話的方式問" aria-label="輸入問題"><button id="chat-send" disabled>送出</button></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="view-data" class="view" aria-label="數據">
+    <section id="field-order" class="card" hidden><h2>當年實際名次</h2><div id="field-classification" class="scroll"></div><p id="order-source" class="source"></p></section>
+    <div class="data-side scroll">
+      <section class="card"><h2>當年特殊事件</h2><div id="race-events"></div><p id="events-source" class="source"></p></section>
+      <section class="card"><h2>系統猜得準不準</h2><div id="scorecard"></div><p id="score-source" class="source"></p></section>
+      <section class="card"><h2>照當年重跑一次，差多少</h2><div id="metrics" class="metrics"></div><p id="metrics-source" class="source"></p></section>
+      <section class="card"><h2>系統怎麼算</h2>
+        <p>數字都是程式算的，不是 AI 寫的。</p>
+        <table class="mc-table compare"><thead><tr><th>項目</th><th>怎麼算</th><th>用哪些資料</th></tr></thead><tbody>
+          <tr><td>現在進站會排第幾</td><td>看前後車差幾秒、最近 3 圈跑多快，再加上進站會多花的時間，推算出站後排第幾</td><td>這場到目前為止的每圈時間；進站多花的時間取自 2022–2024 的比賽</td></tr>
+          <tr><td>對手 5 圈內會不會進站</td><td>程式從過去的比賽找出規律（機器學習）：看輪胎種類、用了幾圈、還剩幾圈、停過幾次、最近有幾台車進站</td><td>2022–2024 的比賽</td></tr>
+          <tr><td>先進站能不能超過前車</td><td>數過去的比賽裡，這樣做成功幾次</td><td>大字是 2025–2026 的平均；車距差不多的次數取自 2022–2024</td></tr>
+          <tr><td>每圈要跑幾秒</td><td>程式從過去的比賽找出規律（機器學習）：從現在的速度，推之後每一圈會變快還是變慢</td><td>用 2022–2024 的比賽學習，用 2025 的比賽測試</td></tr>
+          <tr><td>模擬整場比賽</td><td>讓全部的車一圈一圈跑完。一圈要快 2 秒以上才能超車，不然就跟在後面</td><td>上面推出來的每圈秒數；「2 秒」是我們的假設</td></tr>
+          <tr><td>隨機模擬</td><td>把比賽重複跑 1000 次，每次的速度和進站快慢都有一點不同，看哪種換胎方式最常最快。全場版可以加入 Safety Car 和退賽</td><td>速度差多少取自 2024 的比賽；意外多常發生取自 2022–2024</td></tr>
+          <tr><td>AI 助理</td><td>四個 AI 分工：主管看問題、選手冊，資料員查資料，策略員計算，審查員檢查。數字由程式算、程式核對</td><td>同上，只看到目前這一圈為止</td></tr>
+        </tbody></table>
+        <p>前三項只能在路面乾的時候回答。下雨、Safety Car、紅旗時不回答。</p>
+        <p class="source"><b>資料來源</b>每圈時間與賽會公告：<a href="https://github.com/TracingInsights-Archive" target="_blank" rel="noopener">TracingInsights</a>、<a href="https://github.com/theOehrly/Fast-F1" target="_blank" rel="noopener">FastF1</a>（最初的紀錄來自 F1）；賽果：<a href="https://www.formula1.com/en/results" target="_blank" rel="noopener">F1 官方網站</a></p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog id="records" class="records" aria-labelledby="records-title"><div class="records-head"><h2 id="records-title">測試紀錄</h2><button id="records-close" type="button" class="secondary">關閉</button></div><div id="records-list" class="scroll"></div></dialog>
+<div id="notice" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/static/plain.js?v=app20261227h" defer></script><script src="/static/ui.js?v=app20261226h" defer></script><script src="/static/teams.js?v=app20261225h" defer></script><script src="/static/scene.js?v=app20261227b" defer></script><script src="/static/records.js?v=app20261226k" defer></script><script src="/static/app.js?v=app20261227h" defer></script><script src="/static/compare.js?v=app20261227b" defer></script><script src="/static/own_plan.js?v=app20261227b" defer></script><script src="/static/agent_flow.js?v=app20261227fix" defer></script><script src="/static/chat.js?v=app20261227f" defer></script><script type="module" src="/static/agent_flow_3d.js?v=app20261226h"></script><script src="/static/montecarlo.js?v=app20261227g" defer></script><script src="/static/field_montecarlo.js?v=app20261227g" defer></script>
+</body>
+</html>
