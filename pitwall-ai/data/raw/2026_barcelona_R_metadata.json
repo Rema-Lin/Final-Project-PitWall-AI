@@ -1,0 +1,84 @@
+{
+  "session_id": "2026_barcelona_R",
+  "season": 2026,
+  "race": "Barcelona",
+  "total_laps": 66,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "BOT",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "LIN",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "Barcelona Grand Prix",
+  "round": 7,
+  "source": "TracingInsights/2026 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights/2026/main/Barcelona%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:17:33.175229+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1238,
+  "clean_rows": 1010,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "track_not_supported: 這條賽道沒有已核對的規則與訓練資料",
+    "rules_not_verified: 這一年的規則（2026 新規）尚未核對，模型也沒學過這一年的車"
+  ],
+  "track": "barcelona",
+  "circuit": "Circuit de Barcelona-Catalunya",
+  "observed_total_laps": 66,
+  "scheduled_laps": 66,
+  "decision_total_laps": 66,
+  "distance_source": "https://www.formula1.com/en/racing/2026/barcelona-catalunya",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2026/races/1287/barcelona-catalunya/race-result",
+  "derived_rows": 1234,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "ALO",
+        "lap": 38,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "ALO",
+        "lap": 39,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "ANT",
+        "lap": 62,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "ANT",
+        "lap": 63,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

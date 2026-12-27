@@ -1,0 +1,69 @@
+{
+  "session_id": "2022_france_R",
+  "season": 2022,
+  "race": "France",
+  "total_laps": 53,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "BOT",
+    "GAS",
+    "HAM",
+    "LAT",
+    "LEC",
+    "MAG",
+    "MSC",
+    "NOR",
+    "OCO",
+    "PER",
+    "RIC",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER",
+    "VET",
+    "ZHO"
+  ],
+  "supported": true,
+  "event_name": "French Grand Prix",
+  "round": 12,
+  "source": "TracingInsights-Archive/2022 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2022/main/French%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:10:30.516663+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 958,
+  "clean_rows": 790,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [],
+  "track": "france",
+  "circuit": "Circuit Paul Ricard (Le Castellet)",
+  "observed_total_laps": 53,
+  "scheduled_laps": 53,
+  "decision_total_laps": 53,
+  "distance_source": "https://www.formula1.com/en/racing/2022/france",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2022/races/1116/france/race-result",
+  "derived_rows": 956,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "LEC",
+        "lap": 18,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "ZHO",
+        "lap": 48,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

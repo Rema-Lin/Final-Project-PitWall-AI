@@ -1,0 +1,83 @@
+{
+  "session_id": "2026_greatbritain_R",
+  "season": 2026,
+  "race": "Great Britain",
+  "total_laps": 52,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "BOT",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "LIN",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "British Grand Prix",
+  "round": 9,
+  "source": "TracingInsights/2026 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights/2026/main/British%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:17:46.818032+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1115,
+  "clean_rows": 824,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "rules_not_verified: 這一年的規則（2026 新規）尚未核對，模型也沒學過這一年的車"
+  ],
+  "track": "greatbritain",
+  "circuit": "Silverstone Circuit",
+  "observed_total_laps": 52,
+  "scheduled_laps": 52,
+  "decision_total_laps": 52,
+  "distance_source": "https://www.formula1.com/en/racing/2026/great-britain",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2026/races/1289/great-britain/race-result",
+  "derived_rows": 1111,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "HUL",
+        "lap": 37,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "HUL",
+        "lap": 38,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "VER",
+        "lap": 47,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "VER",
+        "lap": 48,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

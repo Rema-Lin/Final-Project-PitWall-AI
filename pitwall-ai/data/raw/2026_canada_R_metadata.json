@@ -1,0 +1,93 @@
+{
+  "session_id": "2026_canada_R",
+  "season": 2026,
+  "race": "Canada",
+  "total_laps": 68,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "BOT",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "Canadian Grand Prix",
+  "round": 5,
+  "source": "TracingInsights/2026 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights/2026/main/Canadian%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:17:19.041234+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1214,
+  "clean_rows": 934,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "rules_not_verified: 這一年的規則（2026 新規）尚未核對，模型也沒學過這一年的車",
+    "wet_tyres_used: 比賽中有車使用半雨胎或雨胎，乾地規則與模型不適用"
+  ],
+  "track": "canada",
+  "circuit": "Circuit Gilles Villeneuve (Montreal)",
+  "observed_total_laps": 68,
+  "scheduled_laps": 70,
+  "decision_total_laps": null,
+  "distance_source": "https://www.formula1.com/en/racing/2026/canada",
+  "distance_verified": false,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2026/races/1285/canada/race-result",
+  "derived_rows": 1208,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "ALB",
+        "lap": 12,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "ALB",
+        "lap": 13,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "NOR",
+        "lap": 39,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "NOR",
+        "lap": 40,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "RUS",
+        "lap": 30,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "RUS",
+        "lap": 31,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

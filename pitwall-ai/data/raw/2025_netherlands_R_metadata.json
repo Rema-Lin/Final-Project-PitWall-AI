@@ -1,0 +1,69 @@
+{
+  "session_id": "2025_netherlands_R",
+  "season": 2025,
+  "race": "Netherlands",
+  "total_laps": 72,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "NOR",
+    "OCO",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+  ],
+  "supported": true,
+  "event_name": "Dutch Grand Prix",
+  "round": 15,
+  "source": "TracingInsights-Archive/2025 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Dutch%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:16:08.003201+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1364,
+  "clean_rows": 1005,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [],
+  "track": "netherlands",
+  "circuit": "Circuit Zandvoort",
+  "observed_total_laps": 72,
+  "scheduled_laps": 72,
+  "decision_total_laps": 72,
+  "distance_source": "https://www.formula1.com/en/racing/2025/netherlands",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2025/races/1267/netherlands/race-result",
+  "derived_rows": 1362,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "HAM",
+        "lap": 23,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "NOR",
+        "lap": 65,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

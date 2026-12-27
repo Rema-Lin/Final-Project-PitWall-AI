@@ -1,0 +1,73 @@
+{
+  "session_id": "2023_singapore_R",
+  "season": 2023,
+  "race": "Singapore",
+  "total_laps": 62,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "BOT",
+    "GAS",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "MAG",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "SAR",
+    "TSU",
+    "VER",
+    "ZHO"
+  ],
+  "supported": true,
+  "event_name": "Singapore Grand Prix",
+  "round": 15,
+  "source": "TracingInsights-Archive/2023 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2023/main/Singapore%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:12:21.358566+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1088,
+  "clean_rows": 838,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [],
+  "track": "singapore",
+  "circuit": "Marina Bay Street Circuit",
+  "observed_total_laps": 62,
+  "scheduled_laps": 62,
+  "decision_total_laps": 62,
+  "distance_source": "https://www.formula1.com/en/racing/2023/singapore",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2023/races/1219/singapore/race-result",
+  "derived_rows": 1085,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "BOT",
+        "lap": 52,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "OCO",
+        "lap": 43,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "RUS",
+        "lap": 62,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

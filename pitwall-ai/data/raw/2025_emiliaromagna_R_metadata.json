@@ -1,0 +1,69 @@
+{
+  "session_id": "2025_emiliaromagna_R",
+  "season": 2025,
+  "race": "Emilia Romagna",
+  "total_laps": 63,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "NOR",
+    "OCO",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+  ],
+  "supported": true,
+  "event_name": "Emilia Romagna Grand Prix",
+  "round": 7,
+  "source": "TracingInsights-Archive/2025 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Emilia%20Romagna%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:15:26.647894+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1207,
+  "clean_rows": 942,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [],
+  "track": "emiliaromagna",
+  "circuit": "Autodromo Enzo e Dino Ferrari (Imola)",
+  "observed_total_laps": 63,
+  "scheduled_laps": 63,
+  "decision_total_laps": 63,
+  "distance_source": "https://www.formula1.com/en/racing/2025/emiliaromagna",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2025/races/1260/emilia-romagna/race-result",
+  "derived_rows": 1205,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "ANT",
+        "lap": 45,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "OCO",
+        "lap": 28,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

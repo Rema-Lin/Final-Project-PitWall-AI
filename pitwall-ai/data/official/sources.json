@@ -1,0 +1,1019 @@
+{
+ "2022_abudhabi_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:44.990557+00:00",
+  "distance_page_sha256": "8c4b7b1de333706a8e2d86dc3d508f009190269665f9a76e9b99511a4be848f6",
+  "distance_source": "https://www.formula1.com/en/racing/2022/united-arab-emirates",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2022/races/1138/abu-dhabi/race-result"
+ },
+ "2022_australia_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:53:52.868950+00:00",
+  "distance_page_sha256": "d0592f257c721f8a8790a9914a938f3759868c0300f1c13abea8dc057f1422cb",
+  "distance_source": "https://www.formula1.com/en/racing/2022/australia",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2022/races/1108/australia/race-result"
+ },
+ "2022_austria_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:53:54.713951+00:00",
+  "distance_page_sha256": "4fdee4a49c4fc8d042bc500eee301c1c4de72b76e326ecdde8727b69c7bc02e2",
+  "distance_source": "https://www.formula1.com/en/racing/2022/austria",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2022/races/1115/austria/race-result"
+ },
+ "2022_azerbaijan_R": {
+  "decision_total_laps": 51,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:53:56.255307+00:00",
+  "distance_page_sha256": "6eb837d8194c2ad0a6862c9a06121fd7b19ee29a7518ed51bf3e35476ea8e23a",
+  "distance_source": "https://www.formula1.com/en/racing/2022/azerbaijan",
+  "scheduled_laps": 51,
+  "url": "https://www.formula1.com/en/results/2022/races/1126/azerbaijan/race-result"
+ },
+ "2022_bahrain_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:53:58.028103+00:00",
+  "distance_page_sha256": "f94681dccfc54988bbb347ae86ebaf1915aec441eb42a427d70cfab87cfe0157",
+  "distance_source": "https://www.formula1.com/en/racing/2022/bahrain",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2022/races/1124/bahrain/race-result"
+ },
+ "2022_belgium_R": {
+  "decision_total_laps": 44,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:00.341793+00:00",
+  "distance_page_sha256": "55df46448a47e372d8250352b6c32152e783b78aeacb40c412e6d36735b598cf",
+  "distance_source": "https://www.formula1.com/en/racing/2022/belgium",
+  "scheduled_laps": 44,
+  "url": "https://www.formula1.com/en/results/2022/races/1118/belgium/race-result"
+ },
+ "2022_canada_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:02.561708+00:00",
+  "distance_page_sha256": "583e3d32922f0771bf1b1cc9418ddc026d9c06a561b3b7000967365f1b4a253f",
+  "distance_source": "https://www.formula1.com/en/racing/2022/canada",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2022/races/1113/canada/race-result"
+ },
+ "2022_emiliaromagna_R": {
+  "decision_total_laps": 63,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:46.580234+00:00",
+  "distance_page_sha256": "c5dcef59823406825e467f4f77c512429780b7b87a5e6942c6a49e394c02c84a",
+  "distance_source": "https://www.formula1.com/en/racing/2022/emiliaromagna",
+  "scheduled_laps": 63,
+  "url": "https://www.formula1.com/en/results/2022/races/1109/emilia-romagna/race-result"
+ },
+ "2022_france_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:12.793853+00:00",
+  "distance_page_sha256": "263346a007ed7b2fa03597b07d4349dc75e5f308b486575f338bd46a4d04a063",
+  "distance_source": "https://www.formula1.com/en/racing/2022/france",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2022/races/1116/france/race-result"
+ },
+ "2022_greatbritain_R": {
+  "decision_total_laps": 52,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:14.608582+00:00",
+  "distance_page_sha256": "f41c65a251e20b10e5696f9130ea27d3d9c9fda1d4460e31a1e3cb2e283b6240",
+  "distance_source": "https://www.formula1.com/en/racing/2022/great-britain",
+  "scheduled_laps": 52,
+  "url": "https://www.formula1.com/en/results/2022/races/1114/great-britain/race-result"
+ },
+ "2022_hungary_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:16.552445+00:00",
+  "distance_page_sha256": "dfac5ba05b0f518764cda2694edc64b8e4f9b230dabab2a6d8799539703c8d3c",
+  "distance_source": "https://www.formula1.com/en/racing/2022/hungary",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2022/races/1117/hungary/race-result"
+ },
+ "2022_italy_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:18.381110+00:00",
+  "distance_page_sha256": "81c84db263f45be04e7ad46f201671044f05241c124584dd4333efb949ab2535",
+  "distance_source": "https://www.formula1.com/en/racing/2022/italy",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2022/races/1120/italy/race-result"
+ },
+ "2022_japan_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "checked_by_hand",
+  "distance_fetched_at_utc": "2026-11-16T07:54:19.938008+00:00",
+  "distance_page_sha256": "56ab3a73fba5299f41cdd8a3b67fdcaf33042c1983df4d75902850c79980ea62",
+  "distance_source": "https://www.formula1.com/en/racing/2022/japan",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2022/races/1134/japan/race-result"
+ },
+ "2022_mexicocity_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:21.456373+00:00",
+  "distance_page_sha256": "364439b3ebd83ce220e2000262934a6e591ba41129b3293efae247e082520337",
+  "distance_source": "https://www.formula1.com/en/racing/2022/mexico",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2022/races/1136/mexico/race-result"
+ },
+ "2022_miami_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:23.682560+00:00",
+  "distance_page_sha256": "2588f4ce07b42be0c9c7b9713c9e1fcfad3b3746892cee629031483ce5d553e3",
+  "distance_source": "https://www.formula1.com/en/racing/2022/miami",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2022/races/1110/miami/race-result"
+ },
+ "2022_monaco_R": {
+  "decision_total_laps": null,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "distance_fetched_at_utc": "2026-11-16T07:54:24.960447+00:00",
+  "distance_page_sha256": "73857569950b76597372877106054b8ccd6eb5d48c0850b68fe4a90af7f857fc",
+  "distance_source": "https://www.formula1.com/en/racing/2022/monaco",
+  "scheduled_laps": 78,
+  "url": "https://www.formula1.com/en/results/2022/races/1112/monaco/race-result"
+ },
+ "2022_netherlands_R": {
+  "decision_total_laps": 72,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:26.958799+00:00",
+  "distance_page_sha256": "bcd71327ff78588f3c04c739260c846920c78339ffb20a00680837ce2487bde0",
+  "distance_source": "https://www.formula1.com/en/racing/2022/netherlands",
+  "scheduled_laps": 72,
+  "url": "https://www.formula1.com/en/results/2022/races/1119/netherlands/race-result"
+ },
+ "2022_saopaulo_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:28.616918+00:00",
+  "distance_page_sha256": "fa38c21eae55f80194d08174a4f69ad50ec66b28aab09892d72643d42cb5a5cf",
+  "distance_source": "https://www.formula1.com/en/racing/2022/brazil",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2022/races/1137/brazil/race-result"
+ },
+ "2022_saudiarabia_R": {
+  "decision_total_laps": 50,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:30.423929+00:00",
+  "distance_page_sha256": "b20c357f142d9623669a7d4c773f4d2e5c5e4fe52f7e0acc00419ef8033f7d8a",
+  "distance_source": "https://www.formula1.com/en/racing/2022/saudi-arabia",
+  "scheduled_laps": 50,
+  "url": "https://www.formula1.com/en/results/2022/races/1125/saudi-arabia/race-result"
+ },
+ "2022_singapore_R": {
+  "decision_total_laps": null,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "distance_fetched_at_utc": "2026-11-16T07:54:32.078403+00:00",
+  "distance_page_sha256": "ca49a47ffa7449ebf7cb1871e7b48cde0219fd1e8f6e10450dd0e532da23b683",
+  "distance_source": "https://www.formula1.com/en/racing/2022/singapore",
+  "scheduled_laps": 61,
+  "url": "https://www.formula1.com/en/results/2022/races/1133/singapore/race-result"
+ },
+ "2022_spain_R": {
+  "decision_total_laps": 66,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:33.558308+00:00",
+  "distance_page_sha256": "88c4fbd4279fd3ed74d1b020e858400bebf9d44fd84392480c5b0d288b6510fe",
+  "distance_source": "https://www.formula1.com/en/racing/2022/spain",
+  "scheduled_laps": 66,
+  "url": "https://www.formula1.com/en/results/2022/races/1111/spain/race-result"
+ },
+ "2022_unitedstates_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:35.053727+00:00",
+  "distance_page_sha256": "77d3452db44ea04650d2ebb29a1e496db430c0d4fc2053ed60556ccb7545a234",
+  "distance_source": "https://www.formula1.com/en/racing/2022/united-states",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2022/races/1135/united-states/race-result"
+ },
+ "2023_abudhabi_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:47.800759+00:00",
+  "distance_page_sha256": "de3889957d4fca21c8a1ad1ff95d735376ecfb88883233e110b2f75ad48ccbcc",
+  "distance_source": "https://www.formula1.com/en/racing/2023/united-arab-emirates",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2023/races/1226/abu-dhabi/race-result"
+ },
+ "2023_australia_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:44.717856+00:00",
+  "distance_page_sha256": "c4364f37d1bc6661a27582a0fd4a2ce49f9bfe5971bf890ff3b7400c258aada4",
+  "distance_source": "https://www.formula1.com/en/racing/2023/australia",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2023/races/1143/australia/race-result"
+ },
+ "2023_austria_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:46.411305+00:00",
+  "distance_page_sha256": "69cd09a2cd404f5f398e834f6efdd065a0b6be25b61962caa89c236b2fd18a67",
+  "distance_source": "https://www.formula1.com/en/racing/2023/austria",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2023/races/1213/austria/race-result"
+ },
+ "2023_azerbaijan_R": {
+  "decision_total_laps": 51,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:47.879494+00:00",
+  "distance_page_sha256": "4cd42d374082c962d6a4740047347727c9c66bd6e7f26a1e6db1369f83f60b1c",
+  "distance_source": "https://www.formula1.com/en/racing/2023/azerbaijan",
+  "scheduled_laps": 51,
+  "url": "https://www.formula1.com/en/results/2023/races/1207/azerbaijan/race-result"
+ },
+ "2023_bahrain_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:49.523345+00:00",
+  "distance_page_sha256": "b1382fc0e51d410bb7316c2329e972a262baf7a831ef60d891c2e4c33edb457f",
+  "distance_source": "https://www.formula1.com/en/racing/2023/bahrain",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2023/races/1141/bahrain/race-result"
+ },
+ "2023_belgium_R": {
+  "decision_total_laps": 44,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:51.216458+00:00",
+  "distance_page_sha256": "2d7d4b722f45c87a76a9eae9647b54357edeebaf1ac5fb4e58ec1021ae8544d0",
+  "distance_source": "https://www.formula1.com/en/racing/2023/belgium",
+  "scheduled_laps": 44,
+  "url": "https://www.formula1.com/en/results/2023/races/1216/belgium/race-result"
+ },
+ "2023_canada_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:53.494913+00:00",
+  "distance_page_sha256": "6711b1983ffda217df6c0f30a14dd9098af9d9ebde0f00db813c1d94cdbcc91b",
+  "distance_source": "https://www.formula1.com/en/racing/2023/canada",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2023/races/1212/canada/race-result"
+ },
+ "2023_greatbritain_R": {
+  "decision_total_laps": 52,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:55.016743+00:00",
+  "distance_page_sha256": "5941adf4a50ed023361b32cb7d875e3fcbef5802d88749330718fae8a5c96681",
+  "distance_source": "https://www.formula1.com/en/racing/2023/great-britain",
+  "scheduled_laps": 52,
+  "url": "https://www.formula1.com/en/results/2023/races/1214/great-britain/race-result"
+ },
+ "2023_hungary_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:56.540618+00:00",
+  "distance_page_sha256": "72135271a8ea229ca1ec33a3d48756c67cc8ab3b26f321dd79bb8b328a34972f",
+  "distance_source": "https://www.formula1.com/en/racing/2023/hungary",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2023/races/1215/hungary/race-result"
+ },
+ "2023_italy_R": {
+  "decision_total_laps": 51,
+  "distance_basis": "checked_by_hand",
+  "distance_fetched_at_utc": "2026-11-16T07:54:57.920008+00:00",
+  "distance_page_sha256": "f60e9442fa374a628093ca162a9c67b54a85644e08c19a174c1398168d1658cc",
+  "distance_source": "https://www.formula1.com/en/racing/2023/italy",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2023/races/1218/italy/race-result"
+ },
+ "2023_japan_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:54:59.170965+00:00",
+  "distance_page_sha256": "a4535e4024048f0fb97b685cdfce3317c85c16e4e85842edfd43736180dc7268",
+  "distance_source": "https://www.formula1.com/en/racing/2023/japan",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2023/races/1220/japan/race-result"
+ },
+ "2023_lasvegas_R": {
+  "decision_total_laps": 50,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:00.655446+00:00",
+  "distance_page_sha256": "e02606a12cdd540aa9416b4cbee7e8bb884ef23f1ea4b02501aba3bc9ab7f618",
+  "distance_source": "https://www.formula1.com/en/racing/2023/las-vegas",
+  "scheduled_laps": 50,
+  "url": "https://www.formula1.com/en/results/2023/races/1225/las-vegas/race-result"
+ },
+ "2023_mexicocity_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:02.366881+00:00",
+  "distance_page_sha256": "77269c4648d30dbd92d7d94527325070b3c9d4435615d4959ed3e045eef62f76",
+  "distance_source": "https://www.formula1.com/en/racing/2023/mexico",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2023/races/1223/mexico/race-result"
+ },
+ "2023_miami_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:03.861968+00:00",
+  "distance_page_sha256": "38f12eb22742958aa7358f29344a6e17ba7d203f021af890c0d5a2a25afaffee",
+  "distance_source": "https://www.formula1.com/en/racing/2023/miami",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2023/races/1208/miami/race-result"
+ },
+ "2023_monaco_R": {
+  "decision_total_laps": 78,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:05.344591+00:00",
+  "distance_page_sha256": "4c45bdd7c66700a9895689685032fef0717feb7012eec062df12555ce0bb6d8b",
+  "distance_source": "https://www.formula1.com/en/racing/2023/monaco",
+  "scheduled_laps": 78,
+  "url": "https://www.formula1.com/en/results/2023/races/1210/monaco/race-result"
+ },
+ "2023_netherlands_R": {
+  "decision_total_laps": 72,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:06.994994+00:00",
+  "distance_page_sha256": "f1a94cfb0d05187272c24054ab3d2b85983209d1a1e518e29267aa3164d479e8",
+  "distance_source": "https://www.formula1.com/en/racing/2023/netherlands",
+  "scheduled_laps": 72,
+  "url": "https://www.formula1.com/en/results/2023/races/1217/netherlands/race-result"
+ },
+ "2023_qatar_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:08.682578+00:00",
+  "distance_page_sha256": "ec08d76be934c74b8b86197e6576b74f47d04d1fc046e37f3aec066918c5e237",
+  "distance_source": "https://www.formula1.com/en/racing/2023/qatar",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2023/races/1221/qatar/race-result"
+ },
+ "2023_saopaulo_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:10.171100+00:00",
+  "distance_page_sha256": "dfd988904ede6fc7ebdc912bdca5ed163aecffd712cdbb47f2fbdf42d5bbf3e5",
+  "distance_source": "https://www.formula1.com/en/racing/2023/brazil",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2023/races/1224/brazil/race-result"
+ },
+ "2023_saudiarabia_R": {
+  "decision_total_laps": 50,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:11.909776+00:00",
+  "distance_page_sha256": "6feefde95f65c94f2b4833c64502105576b54b609e86ca870c78db85ee3c03c5",
+  "distance_source": "https://www.formula1.com/en/racing/2023/saudi-arabia",
+  "scheduled_laps": 50,
+  "url": "https://www.formula1.com/en/results/2023/races/1142/saudi-arabia/race-result"
+ },
+ "2023_singapore_R": {
+  "decision_total_laps": 62,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:13.483824+00:00",
+  "distance_page_sha256": "dbefc33c280b7693f7e38536df157613539434fd448478fdba427f539b79abbb",
+  "distance_source": "https://www.formula1.com/en/racing/2023/singapore",
+  "scheduled_laps": 62,
+  "url": "https://www.formula1.com/en/results/2023/races/1219/singapore/race-result"
+ },
+ "2023_spain_R": {
+  "decision_total_laps": 66,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:15.095324+00:00",
+  "distance_page_sha256": "d72ffd3f0cbda734d8b7f193296ea16c0a1660e53210af3a099a636296f39e46",
+  "distance_source": "https://www.formula1.com/en/racing/2023/spain",
+  "scheduled_laps": 66,
+  "url": "https://www.formula1.com/en/results/2023/races/1211/spain/race-result"
+ },
+ "2023_unitedstates_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:16.522295+00:00",
+  "distance_page_sha256": "d13d531297c222abe107baf6af9eee5b0609f47ff0a27be9c4c57a82ebbc142f",
+  "distance_source": "https://www.formula1.com/en/racing/2023/united-states",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2023/races/1222/united-states/race-result"
+ },
+ "2024_abudhabi_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:48.269047+00:00",
+  "distance_page_sha256": "9262b00339c59e9e7183787daf796c05198854a6cb3f799c3365aa772dde0558",
+  "distance_source": "https://www.formula1.com/en/racing/2024/united-arab-emirates",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2024/races/1252/abu-dhabi/race-result"
+ },
+ "2024_australia_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:26.041424+00:00",
+  "distance_page_sha256": "b5c790dd0c4f407ded1e01a1738baac2aca2efaa2ff95c9a63469c20968a0a37",
+  "distance_source": "https://www.formula1.com/en/racing/2024/australia",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2024/races/1231/australia/race-result"
+ },
+ "2024_austria_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:27.651366+00:00",
+  "distance_page_sha256": "1cacf53e5f0db2a6450de16fa20a8cc292c3b564463fa0533aa732e461cb898e",
+  "distance_source": "https://www.formula1.com/en/racing/2024/austria",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2024/races/1239/austria/race-result"
+ },
+ "2024_azerbaijan_R": {
+  "decision_total_laps": 51,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:29.243375+00:00",
+  "distance_page_sha256": "77b6e2b72da7174a07692fd49b012602aeebf7bf926151b46008d95b2d20faa9",
+  "distance_source": "https://www.formula1.com/en/racing/2024/azerbaijan",
+  "scheduled_laps": 51,
+  "url": "https://www.formula1.com/en/results/2024/races/1245/azerbaijan/race-result"
+ },
+ "2024_bahrain_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:30.703449+00:00",
+  "distance_page_sha256": "b6076a5702c556c03c64219766fe34902667af5bbb6987e481c93134c845ef6f",
+  "distance_source": "https://www.formula1.com/en/racing/2024/bahrain",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2024/races/1229/bahrain/race-result"
+ },
+ "2024_belgium_R": {
+  "decision_total_laps": 44,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:31.971292+00:00",
+  "distance_page_sha256": "2f3164fa2c95dd5d29fc31c75efad19f2297de8e52329cd5f3dc11965d7668e6",
+  "distance_source": "https://www.formula1.com/en/racing/2024/belgium",
+  "scheduled_laps": 44,
+  "url": "https://www.formula1.com/en/results/2024/races/1242/belgium/race-result"
+ },
+ "2024_canada_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:33.564256+00:00",
+  "distance_page_sha256": "16b9fa5073c98eef3932d5e62b90111f3c37744f50a120cede49731a4696ef5f",
+  "distance_source": "https://www.formula1.com/en/racing/2024/canada",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2024/races/1237/canada/race-result"
+ },
+ "2024_china_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:35.303252+00:00",
+  "distance_page_sha256": "05cd9632bb823a099dad3db8bfd9da39b882bf6313dfc859023c80a594242d8d",
+  "distance_source": "https://www.formula1.com/en/racing/2024/china",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2024/races/1233/china/race-result"
+ },
+ "2024_emiliaromagna_R": {
+  "decision_total_laps": 63,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:48.723184+00:00",
+  "distance_page_sha256": "d4908bb9b87ae4f5655db02b9c14f1adf94b4c031857e32b48bd452d9e6df6d6",
+  "distance_source": "https://www.formula1.com/en/racing/2024/emiliaromagna",
+  "scheduled_laps": 63,
+  "url": "https://www.formula1.com/en/results/2024/races/1235/emilia-romagna/race-result"
+ },
+ "2024_greatbritain_R": {
+  "decision_total_laps": 52,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:44.820149+00:00",
+  "distance_page_sha256": "47963bd89e3bedb370f29e4efe5a40f0e68cde2e66b25c73d35757a8bea4b52f",
+  "distance_source": "https://www.formula1.com/en/racing/2024/great-britain",
+  "scheduled_laps": 52,
+  "url": "https://www.formula1.com/en/results/2024/races/1240/great-britain/race-result"
+ },
+ "2024_hungary_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:46.570076+00:00",
+  "distance_page_sha256": "04f9d6f9c6621aa14ce195a252fa4e28ba99cab9bc283c15ba4102d6fabe28d0",
+  "distance_source": "https://www.formula1.com/en/racing/2024/hungary",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2024/races/1241/hungary/race-result"
+ },
+ "2024_italy_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:47.954836+00:00",
+  "distance_page_sha256": "dd0bd3a771947acccf67d27198b23586f8ec366a485fd29fabad491bba4f9ef7",
+  "distance_source": "https://www.formula1.com/en/racing/2024/italy",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2024/races/1244/italy/race-result"
+ },
+ "2024_japan_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:49.272627+00:00",
+  "distance_page_sha256": "cf69730a7cf41800a381916efffbaf8458d398b5bbb2e29f31827c4472d7b3e8",
+  "distance_source": "https://www.formula1.com/en/racing/2024/japan",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2024/races/1232/japan/race-result"
+ },
+ "2024_lasvegas_R": {
+  "decision_total_laps": 50,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:50.841081+00:00",
+  "distance_page_sha256": "a6ae3c7398868e013f223cf6e8c6e114b481f53b510694c1f87ccc5d08fc87be",
+  "distance_source": "https://www.formula1.com/en/racing/2024/las-vegas",
+  "scheduled_laps": 50,
+  "url": "https://www.formula1.com/en/results/2024/races/1250/las-vegas/race-result"
+ },
+ "2024_mexicocity_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:52.303744+00:00",
+  "distance_page_sha256": "fa85b2422f6e42bea2c130e956c09c7eb12c14795c035fa2a9f0e0c8ee9cc6dd",
+  "distance_source": "https://www.formula1.com/en/racing/2024/mexico",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2024/races/1248/mexico/race-result"
+ },
+ "2024_miami_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:54.269613+00:00",
+  "distance_page_sha256": "3699fee87ca767b10abf0573a942fce7056dafda29ea478f8bf34d971d24aed1",
+  "distance_source": "https://www.formula1.com/en/racing/2024/miami",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2024/races/1234/miami/race-result"
+ },
+ "2024_monaco_R": {
+  "decision_total_laps": 78,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:55.947191+00:00",
+  "distance_page_sha256": "02af11fbddbcce56aa705e6c7243434a65068a16f18bd1a824277341a91fcb74",
+  "distance_source": "https://www.formula1.com/en/racing/2024/monaco",
+  "scheduled_laps": 78,
+  "url": "https://www.formula1.com/en/results/2024/races/1236/monaco/race-result"
+ },
+ "2024_netherlands_R": {
+  "decision_total_laps": 72,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:58.406021+00:00",
+  "distance_page_sha256": "8a58622f74e79a6dfccf68036586fa685d04eb197a0642e31c8ce15f92aa9970",
+  "distance_source": "https://www.formula1.com/en/racing/2024/netherlands",
+  "scheduled_laps": 72,
+  "url": "https://www.formula1.com/en/results/2024/races/1243/netherlands/race-result"
+ },
+ "2024_qatar_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:55:59.969017+00:00",
+  "distance_page_sha256": "d95c9ea1e60a4cb709d4ac0b191358b902eccb1a79738bc3cab282ad72dcbb29",
+  "distance_source": "https://www.formula1.com/en/racing/2024/qatar",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2024/races/1251/qatar/race-result"
+ },
+ "2024_saopaulo_R": {
+  "decision_total_laps": null,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "distance_fetched_at_utc": "2026-11-16T07:56:00.915063+00:00",
+  "distance_page_sha256": "157bb5eb853c0755c7ca4b153a73fb17db11eb88913d5fc5bbf6fb090ca6b89b",
+  "distance_source": "https://www.formula1.com/en/racing/2024/brazil",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2024/races/1249/brazil/race-result"
+ },
+ "2024_saudiarabia_R": {
+  "decision_total_laps": 50,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:02.429541+00:00",
+  "distance_page_sha256": "b0a09c064bf0bef9398fd52b342e14e4866bc06dc5107749a57e7f884ac951c0",
+  "distance_source": "https://www.formula1.com/en/racing/2024/saudi-arabia",
+  "scheduled_laps": 50,
+  "url": "https://www.formula1.com/en/results/2024/races/1230/saudi-arabia/race-result"
+ },
+ "2024_singapore_R": {
+  "decision_total_laps": 62,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:03.948656+00:00",
+  "distance_page_sha256": "3341eb3f731a48969b2329e2a4d4de3d41c20ed81486ecd0b26b561747f1a0ad",
+  "distance_source": "https://www.formula1.com/en/racing/2024/singapore",
+  "scheduled_laps": 62,
+  "url": "https://www.formula1.com/en/results/2024/races/1246/singapore/race-result"
+ },
+ "2024_spain_R": {
+  "decision_total_laps": 66,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:05.408946+00:00",
+  "distance_page_sha256": "59fc42d2424915f02122e8c032c9ce841f8c2dfd2f617fdb302556cc50968597",
+  "distance_source": "https://www.formula1.com/en/racing/2024/spain",
+  "scheduled_laps": 66,
+  "url": "https://www.formula1.com/en/results/2024/races/1238/spain/race-result"
+ },
+ "2024_unitedstates_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:06.693773+00:00",
+  "distance_page_sha256": "d02c7713b26ca561ba36196beb489d0d69b24947ac9c6c918e3e613d25d96750",
+  "distance_source": "https://www.formula1.com/en/racing/2024/united-states",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2024/races/1247/united-states/race-result"
+ },
+ "2025_abudhabi_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:49.786995+00:00",
+  "distance_page_sha256": "148cdbd735f9634414cfd6715bbc94d7247e21eeb5f37000c7747a44737b67d1",
+  "distance_source": "https://www.formula1.com/en/racing/2025/united-arab-emirates",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2025/races/1276/abu-dhabi/race-result"
+ },
+ "2025_australia_R": {
+  "decision_total_laps": null,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "distance_fetched_at_utc": "2026-11-16T07:56:16.141340+00:00",
+  "distance_page_sha256": "2fb6d4eb8033dfcf38cb5f3b563e187b0f892669048b99644efb4f440049dac5",
+  "distance_source": "https://www.formula1.com/en/racing/2025/australia",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2025/races/1254/australia/race-result"
+ },
+ "2025_austria_R": {
+  "decision_total_laps": null,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "distance_fetched_at_utc": "2026-11-16T07:56:17.669548+00:00",
+  "distance_page_sha256": "750b637a704933dd5ee2db8d34d77328335767f321c558ff96a35fb01dd303b9",
+  "distance_source": "https://www.formula1.com/en/racing/2025/austria",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2025/races/1264/austria/race-result"
+ },
+ "2025_azerbaijan_R": {
+  "decision_total_laps": 51,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:19.129955+00:00",
+  "distance_page_sha256": "abd365a687221f8b0374fc2ab85663ffa2d1f3a99c15b6c3e37197c35d84463b",
+  "distance_source": "https://www.formula1.com/en/racing/2025/azerbaijan",
+  "scheduled_laps": 51,
+  "url": "https://www.formula1.com/en/results/2025/races/1269/azerbaijan/race-result"
+ },
+ "2025_bahrain_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "checked_by_hand",
+  "distance_fetched_at_utc": "2026-11-16T07:56:20.100870+00:00",
+  "distance_page_sha256": "e7bee78ce4209ee73d61858d2dc3b377fa2a34c419c5c8e39e9d41ff2e1d1fd3",
+  "distance_source": "https://www.formula1.com/en/racing/2025/bahrain",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result"
+ },
+ "2025_belgium_R": {
+  "decision_total_laps": 44,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:21.550332+00:00",
+  "distance_page_sha256": "6082915b3218efd88d7427d80061ed7000b76d3ba2a21107e0c86e91a91076ba",
+  "distance_source": "https://www.formula1.com/en/racing/2025/belgium",
+  "scheduled_laps": 44,
+  "url": "https://www.formula1.com/en/results/2025/races/1265/belgium/race-result"
+ },
+ "2025_canada_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:22.800252+00:00",
+  "distance_page_sha256": "58f1d898cae64ece59913273b6361cab808a0a0264fa52ee3da7dc41ce3c5811",
+  "distance_source": "https://www.formula1.com/en/racing/2025/canada",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2025/races/1263/canada/race-result"
+ },
+ "2025_china_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:24.565588+00:00",
+  "distance_page_sha256": "97a14175d2f48e8552e81c6033fe413985675b3953fb36ebbc81ba5b35a6a106",
+  "distance_source": "https://www.formula1.com/en/racing/2025/china",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2025/races/1255/china/race-result"
+ },
+ "2025_emiliaromagna_R": {
+  "decision_total_laps": 63,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:50.885505+00:00",
+  "distance_page_sha256": "71293750ff57231ad0592581bf59d8c2bc1aa504575c46e9a215b3523dc55b0e",
+  "distance_source": "https://www.formula1.com/en/racing/2025/emiliaromagna",
+  "scheduled_laps": 63,
+  "url": "https://www.formula1.com/en/results/2025/races/1260/emilia-romagna/race-result"
+ },
+ "2025_greatbritain_R": {
+  "decision_total_laps": 52,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:34.104042+00:00",
+  "distance_page_sha256": "52f0423f7840eff9a1587fbcf4e7079efcd49f034d8a14439395b21730ce9038",
+  "distance_source": "https://www.formula1.com/en/racing/2025/great-britain",
+  "scheduled_laps": 52,
+  "url": "https://www.formula1.com/en/results/2025/races/1277/great-britain/race-result"
+ },
+ "2025_hungary_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:35.406779+00:00",
+  "distance_page_sha256": "496eff26f97be4375b63ebaf029276b93881dac22422d2f6fb9a55bd17a26cfd",
+  "distance_source": "https://www.formula1.com/en/racing/2025/hungary",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2025/races/1266/hungary/race-result"
+ },
+ "2025_italy_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:36.883267+00:00",
+  "distance_page_sha256": "efddec8e25bc0750e033f9a707fc3459efd4b6fbfeaf08c89637135d700341f9",
+  "distance_source": "https://www.formula1.com/en/racing/2025/italy",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2025/races/1268/italy/race-result"
+ },
+ "2025_japan_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:38.463850+00:00",
+  "distance_page_sha256": "9ceded181d89998506af554308a01342078e5d5ab3e1c66157488f4cb359c746",
+  "distance_source": "https://www.formula1.com/en/racing/2025/japan",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2025/races/1256/japan/race-result"
+ },
+ "2025_lasvegas_R": {
+  "decision_total_laps": 50,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:39.694406+00:00",
+  "distance_page_sha256": "1ca91bd29a4188000e35ab559401ad5b74b063754faf7d441e47772bc98b2e9b",
+  "distance_source": "https://www.formula1.com/en/racing/2025/las-vegas",
+  "scheduled_laps": 50,
+  "url": "https://www.formula1.com/en/results/2025/races/1274/las-vegas/race-result"
+ },
+ "2025_mexicocity_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:41.121722+00:00",
+  "distance_page_sha256": "bf56586cb21c37296fecd488769a2b864af17d153bcb96c923cf45b57d77f975",
+  "distance_source": "https://www.formula1.com/en/racing/2025/mexico",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2025/races/1272/mexico/race-result"
+ },
+ "2025_miami_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:42.398969+00:00",
+  "distance_page_sha256": "67a7c62c4888ed2086af9c9758b2114478de639fe0524f190b111c0bec61cf3d",
+  "distance_source": "https://www.formula1.com/en/racing/2025/miami",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2025/races/1259/miami/race-result"
+ },
+ "2025_monaco_R": {
+  "decision_total_laps": 78,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:44.135637+00:00",
+  "distance_page_sha256": "4842b0f24a8067c4866c5db7cf886124a168d3467ebb5ab9c474cf0c35ffcc13",
+  "distance_source": "https://www.formula1.com/en/racing/2025/monaco",
+  "scheduled_laps": 78,
+  "url": "https://www.formula1.com/en/results/2025/races/1261/monaco/race-result"
+ },
+ "2025_netherlands_R": {
+  "decision_total_laps": 72,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:45.599966+00:00",
+  "distance_page_sha256": "d4c5caa1c0d1166d787de21f377feee8dc8e8c06d77d2ea0521b311b4b30b215",
+  "distance_source": "https://www.formula1.com/en/racing/2025/netherlands",
+  "scheduled_laps": 72,
+  "url": "https://www.formula1.com/en/results/2025/races/1267/netherlands/race-result"
+ },
+ "2025_qatar_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:47.192628+00:00",
+  "distance_page_sha256": "0c880afcc5941cde16cd6ca8d65e81f9803ba3f85058ab54f1ad26a935dce8b6",
+  "distance_source": "https://www.formula1.com/en/racing/2025/qatar",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2025/races/1275/qatar/race-result"
+ },
+ "2025_saopaulo_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "checked_by_hand",
+  "distance_fetched_at_utc": "2026-11-16T07:56:47.951256+00:00",
+  "distance_page_sha256": "cc23dcf483abc55c38c21114e21e4a72651ea782f35caf7f227894ec72ba7843",
+  "distance_source": "https://www.formula1.com/en/racing/2025/brazil",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2025/races/1273/brazil/race-result"
+ },
+ "2025_saudiarabia_R": {
+  "decision_total_laps": 50,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:49.466908+00:00",
+  "distance_page_sha256": "b71dfa53d4eed27c83876456b24bd9b331eafc6990447f6d8fb6b66348dc2c43",
+  "distance_source": "https://www.formula1.com/en/racing/2025/saudi-arabia",
+  "scheduled_laps": 50,
+  "url": "https://www.formula1.com/en/results/2025/races/1258/saudi-arabia/race-result"
+ },
+ "2025_singapore_R": {
+  "decision_total_laps": 62,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:50.921677+00:00",
+  "distance_page_sha256": "cce54161029a9c4e847777f1c72821cf5c28504c07499d380cba82592a3ba75f",
+  "distance_source": "https://www.formula1.com/en/racing/2025/singapore",
+  "scheduled_laps": 62,
+  "url": "https://www.formula1.com/en/results/2025/races/1270/singapore/race-result"
+ },
+ "2025_spain_R": {
+  "decision_total_laps": 66,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:52.583843+00:00",
+  "distance_page_sha256": "555218c08a5850bf35dbec73dd65c2b82e078e0664f537a7445a598b3d9656c2",
+  "distance_source": "https://www.formula1.com/en/racing/2025/spain",
+  "scheduled_laps": 66,
+  "url": "https://www.formula1.com/en/results/2025/races/1262/spain/race-result"
+ },
+ "2025_unitedstates_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:54.070202+00:00",
+  "distance_page_sha256": "f3d1bb51ff0578e153891949b5f2b92bce5a7e88c18bfa8a4a6f7b9f1cb9a50e",
+  "distance_source": "https://www.formula1.com/en/racing/2025/united-states",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2025/races/1271/united-states/race-result"
+ },
+ "2026_australia_R": {
+  "decision_total_laps": 58,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:55.491605+00:00",
+  "distance_page_sha256": "9ccb0bbea05258b4a4646e380b07d37aff1b7106887b3ab263f06f85aa049db2",
+  "distance_source": "https://www.formula1.com/en/racing/2026/australia",
+  "scheduled_laps": 58,
+  "url": "https://www.formula1.com/en/results/2026/races/1279/australia/race-result"
+ },
+ "2026_austria_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:56.970500+00:00",
+  "distance_page_sha256": "a8a4835da47dcb66268915147a1607bafce811805563b73912a5871b171d9dc9",
+  "distance_source": "https://www.formula1.com/en/racing/2026/austria",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2026/races/1288/austria/race-result"
+ },
+ "2026_azerbaijan_R": {
+  "decision_total_laps": 51,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:58.244567+00:00",
+  "distance_page_sha256": "858243f608aa592dfe272a6e22536b023065445b9e720180fff736e4f79521af",
+  "distance_source": "https://www.formula1.com/en/racing/2026/azerbaijan",
+  "scheduled_laps": 51,
+  "url": "https://www.formula1.com/en/results/2026/races/1295/azerbaijan/race-result"
+ },
+ "2026_barcelona_R": {
+  "decision_total_laps": 66,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:51.870915+00:00",
+  "distance_page_sha256": "37182a1c416179a6a092f7ea98964c209cdfec9f77106181c83e382e4934fdb1",
+  "distance_source": "https://www.formula1.com/en/racing/2026/barcelona-catalunya",
+  "scheduled_laps": 66,
+  "url": "https://www.formula1.com/en/results/2026/races/1287/barcelona-catalunya/race-result"
+ },
+ "2026_belgium_R": {
+  "decision_total_laps": 44,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:56:59.710521+00:00",
+  "distance_page_sha256": "8fb133c30ce56acbf799aefe754bb5ede0a607ee01074f159506d848b0f01109",
+  "distance_source": "https://www.formula1.com/en/racing/2026/belgium",
+  "scheduled_laps": 44,
+  "url": "https://www.formula1.com/en/results/2026/races/1290/belgium/race-result"
+ },
+ "2026_canada_R": {
+  "decision_total_laps": null,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "distance_fetched_at_utc": "2026-11-16T07:57:01.361250+00:00",
+  "distance_page_sha256": "c3cc7707b5f9232cba3e214fe4dde671be32a8bc84ae459d2d0d124df646b2ae",
+  "distance_source": "https://www.formula1.com/en/racing/2026/canada",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2026/races/1285/canada/race-result"
+ },
+ "2026_china_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:02.669008+00:00",
+  "distance_page_sha256": "b4b4378b2f2d8b9f958b5bb3932c699d15161134b13d3201b3544e896e27934a",
+  "distance_source": "https://www.formula1.com/en/racing/2026/china",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2026/races/1280/china/race-result"
+ },
+ "2026_greatbritain_R": {
+  "decision_total_laps": 52,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:03.918780+00:00",
+  "distance_page_sha256": "927089df9e4922de9025faa1b0b08e880abeb6666f7db4139de5bed7ab44a378",
+  "distance_source": "https://www.formula1.com/en/racing/2026/great-britain",
+  "scheduled_laps": 52,
+  "url": "https://www.formula1.com/en/results/2026/races/1289/great-britain/race-result"
+ },
+ "2026_hungary_R": {
+  "decision_total_laps": 70,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:05.506986+00:00",
+  "distance_page_sha256": "881bf5681e08a2c02c2c46f987a592761c60d00500e7d9ae0894e7737a1fad0f",
+  "distance_source": "https://www.formula1.com/en/racing/2026/hungary",
+  "scheduled_laps": 70,
+  "url": "https://www.formula1.com/en/results/2026/races/1291/hungary/race-result"
+ },
+ "2026_italy_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:06.858761+00:00",
+  "distance_page_sha256": "f0b18e7e4e129a69a5ef0d2d5c0a97ad7a1f10ec2f410722d4ed38c250a06694",
+  "distance_source": "https://www.formula1.com/en/racing/2026/italy",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2026/races/1293/italy/race-result"
+ },
+ "2026_japan_R": {
+  "decision_total_laps": 53,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:08.337043+00:00",
+  "distance_page_sha256": "c0c15e28a63be431af3fac5fd3209c1d1558cd2f98e38331fce7daec7d30672b",
+  "distance_source": "https://www.formula1.com/en/racing/2026/japan",
+  "scheduled_laps": 53,
+  "url": "https://www.formula1.com/en/results/2026/races/1281/japan/race-result"
+ },
+ "2026_kualalumpur_R": {
+  "decision_total_laps": null,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "distance_fetched_at_utc": "2026-11-16T07:58:53.342235+00:00",
+  "distance_page_sha256": "e80b473fdd5c7d8052d156129846b16bed89d304c35168b44a7db5a13ba1aff1",
+  "distance_source": "https://www.formula1.com/en/racing/2026/bahrain",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result"
+ },
+ "2026_madrid_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:58:54.815975+00:00",
+  "distance_page_sha256": "e82998665757c9bb58e37d76e46128b74bea8aa828e4cbb55b31015c514217d5",
+  "distance_source": "https://www.formula1.com/en/racing/2026/spain",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2026/races/1294/spain/race-result"
+ },
+ "2026_mexicocity_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:09.576100+00:00",
+  "distance_page_sha256": "974386c1b1f884469e55a1e287729d851abd82b7aed980213df87ccffa5d07b5",
+  "distance_source": "https://www.formula1.com/en/racing/2026/mexico",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2026/races/1298/mexico/race-result"
+ },
+ "2026_miami_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:11.006615+00:00",
+  "distance_page_sha256": "b9dab43f62b8f22f79985116928e16a11a2e138c40bbf23575458b0e82a886c9",
+  "distance_source": "https://www.formula1.com/en/racing/2026/miami",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2026/races/1284/miami/race-result"
+ },
+ "2026_monaco_R": {
+  "decision_total_laps": 78,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:12.436376+00:00",
+  "distance_page_sha256": "ebca8dd6a6c349be1a890c337680042e95a0e7133a89fed2991bfa0b6e13591d",
+  "distance_source": "https://www.formula1.com/en/racing/2026/monaco",
+  "scheduled_laps": 78,
+  "url": "https://www.formula1.com/en/results/2026/races/1286/monaco/race-result"
+ },
+ "2026_netherlands_R": {
+  "decision_total_laps": 72,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:13.847490+00:00",
+  "distance_page_sha256": "06ae2e81adfc497c380b166099116b13c0ee2e82548ebabcd040b9df1aa8a103",
+  "distance_source": "https://www.formula1.com/en/racing/2026/netherlands",
+  "scheduled_laps": 72,
+  "url": "https://www.formula1.com/en/results/2026/races/1292/netherlands/race-result"
+ },
+ "2026_qatar_R": {
+  "decision_total_laps": 57,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-12-23T06:09:32.799970+00:00",
+  "distance_page_sha256": "a4ae83b9115e8632777a61117fdf231ecee58f75dbd9ffafd7f116253de28002",
+  "distance_source": "https://www.formula1.com/en/racing/2026/qatar",
+  "scheduled_laps": 57,
+  "url": "https://www.formula1.com/en/results/2026/races/1301/qatar/race-result"
+ },
+ "2026_saopaulo_R": {
+  "decision_total_laps": 71,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:15.344092+00:00",
+  "distance_page_sha256": "371f852559278861cf803848bae696314a175d01392cce36991415ef690361fd",
+  "distance_source": "https://www.formula1.com/en/racing/2026/brazil",
+  "scheduled_laps": 71,
+  "url": "https://www.formula1.com/en/results/2026/races/1299/brazil/race-result"
+ },
+ "2026_singapore_R": {
+  "decision_total_laps": 62,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:16.793512+00:00",
+  "distance_page_sha256": "64f8d18571c4e1b021ad7022fa0e3cd5e586082dc19d61b840d3ecacfe2a89bb",
+  "distance_source": "https://www.formula1.com/en/racing/2026/singapore",
+  "scheduled_laps": 62,
+  "url": "https://www.formula1.com/en/results/2026/races/1296/singapore/race-result"
+ },
+ "2026_unitedstates_R": {
+  "decision_total_laps": 56,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "distance_fetched_at_utc": "2026-11-16T07:57:18.385693+00:00",
+  "distance_page_sha256": "3ed82312251fa22652333f7031f7789fb15b1d8bf38b0f5bd68e4a46f0463499",
+  "distance_source": "https://www.formula1.com/en/racing/2026/united-states",
+  "scheduled_laps": 56,
+  "url": "https://www.formula1.com/en/results/2026/races/1297/united-states/race-result"
+ }
+}

@@ -1,0 +1,73 @@
+{
+  "session_id": "2026_austria_R",
+  "season": 2026,
+  "race": "Austria",
+  "total_laps": 71,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "BOT",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "LIN",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "Austrian Grand Prix",
+  "round": 8,
+  "source": "TracingInsights/2026 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights/2026/main/Austrian%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:17:39.881291+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1340,
+  "clean_rows": 1157,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "rules_not_verified: 這一年的規則（2026 新規）尚未核對，模型也沒學過這一年的車"
+  ],
+  "track": "austria",
+  "circuit": "Red Bull Ring (Spielberg)",
+  "observed_total_laps": 71,
+  "scheduled_laps": 71,
+  "decision_total_laps": 71,
+  "distance_source": "https://www.formula1.com/en/racing/2026/austria",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2026/races/1288/austria/race-result",
+  "derived_rows": 1338,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "SAI",
+        "lap": 24,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "SAI",
+        "lap": 25,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

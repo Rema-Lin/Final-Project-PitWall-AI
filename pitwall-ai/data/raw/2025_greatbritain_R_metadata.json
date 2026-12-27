@@ -1,0 +1,71 @@
+{
+  "session_id": "2025_greatbritain_R",
+  "season": 2025,
+  "race": "Great Britain",
+  "total_laps": 52,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "NOR",
+    "OCO",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "British Grand Prix",
+  "round": 12,
+  "source": "TracingInsights-Archive/2025 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/British%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:15:56.232350+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 826,
+  "clean_rows": 141,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "wet_tyres_used: 比賽中有車使用半雨胎或雨胎，乾地規則與模型不適用"
+  ],
+  "track": "greatbritain",
+  "circuit": "Silverstone Circuit",
+  "observed_total_laps": 52,
+  "scheduled_laps": 52,
+  "decision_total_laps": 52,
+  "distance_source": "https://www.formula1.com/en/racing/2025/great-britain",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2025/races/1277/great-britain/race-result",
+  "derived_rows": 824,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "BOR",
+        "lap": 4,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "HAD",
+        "lap": 18,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "session_id": "2025_qatar_R",
+  "season": 2025,
+  "race": "Qatar",
+  "total_laps": 57,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "NOR",
+    "OCO",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "Qatar Grand Prix",
+  "round": 23,
+  "source": "TracingInsights-Archive/2025 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Qatar%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:16:41.662342+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1067,
+  "clean_rows": 922,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "special_rule: 2025 卡達站每組輪胎最多跑 25 圈（等於至少兩停），一般乾地規則不適用"
+  ],
+  "track": "qatar",
+  "circuit": "Lusail International Circuit",
+  "observed_total_laps": 57,
+  "scheduled_laps": 57,
+  "decision_total_laps": 57,
+  "distance_source": "https://www.formula1.com/en/racing/2025/qatar",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2025/races/1275/qatar/race-result",
+  "derived_rows": 1066,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "HUL",
+        "lap": 7,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

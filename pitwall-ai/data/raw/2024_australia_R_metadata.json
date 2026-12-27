@@ -1,0 +1,68 @@
+{
+  "session_id": "2024_australia_R",
+  "season": 2024,
+  "race": "Australia",
+  "total_laps": 58,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "BOT",
+    "GAS",
+    "HAM",
+    "HUL",
+    "LEC",
+    "MAG",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RIC",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER",
+    "ZHO"
+  ],
+  "supported": true,
+  "event_name": "Australian Grand Prix",
+  "round": 3,
+  "source": "TracingInsights-Archive/2024 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Australian%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:13:08.354580+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 998,
+  "clean_rows": 852,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [],
+  "track": "australia",
+  "circuit": "Albert Park Circuit (Melbourne)",
+  "observed_total_laps": 58,
+  "scheduled_laps": 58,
+  "decision_total_laps": 58,
+  "distance_source": "https://www.formula1.com/en/racing/2024/australia",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2024/races/1231/australia/race-result",
+  "derived_rows": 996,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "HAM",
+        "lap": 16,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "RUS",
+        "lap": 57,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

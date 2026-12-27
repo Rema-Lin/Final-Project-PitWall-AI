@@ -1,0 +1,66 @@
+{
+  "session_id": "2025_monaco_R",
+  "season": 2025,
+  "race": "Monaco",
+  "total_laps": 78,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "NOR",
+    "OCO",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "Monaco Grand Prix",
+  "round": 8,
+  "source": "TracingInsights-Archive/2025 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Monaco%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:15:32.469526+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1425,
+  "clean_rows": 1177,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "special_rule: 2025 摩納哥站規定至少進站兩次（至少用三組輪胎），一般乾地規則不適用"
+  ],
+  "track": "monaco",
+  "circuit": "Circuit de Monaco",
+  "observed_total_laps": 78,
+  "scheduled_laps": 78,
+  "decision_total_laps": 78,
+  "distance_source": "https://www.formula1.com/en/racing/2025/monaco",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2025/races/1261/monaco/race-result",
+  "derived_rows": 1424,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "ALO",
+        "lap": 37,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

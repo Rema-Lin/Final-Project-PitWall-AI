@@ -1,0 +1,71 @@
+{
+  "session_id": "2024_canada_R",
+  "season": 2024,
+  "race": "Canada",
+  "total_laps": 70,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "BOT",
+    "GAS",
+    "HAM",
+    "HUL",
+    "LEC",
+    "MAG",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RIC",
+    "RUS",
+    "SAI",
+    "SAR",
+    "STR",
+    "TSU",
+    "VER",
+    "ZHO"
+  ],
+  "supported": false,
+  "event_name": "Canadian Grand Prix",
+  "round": 9,
+  "source": "TracingInsights-Archive/2024 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Canadian%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:13:42.352366+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1272,
+  "clean_rows": 256,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "wet_tyres_used: 比賽中有車使用半雨胎或雨胎，乾地規則與模型不適用"
+  ],
+  "track": "canada",
+  "circuit": "Circuit Gilles Villeneuve (Montreal)",
+  "observed_total_laps": 70,
+  "scheduled_laps": 70,
+  "decision_total_laps": 70,
+  "distance_source": "https://www.formula1.com/en/racing/2024/canada",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2024/races/1237/canada/race-result",
+  "derived_rows": 1270,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "ALB",
+        "lap": 53,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "SAR",
+        "lap": 24,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

@@ -1,0 +1,56 @@
+# 本機環境與快取
+.venv/
+.python/
+.tools/
+.uv-cache/
+.install-cache/
+.setup-tmp/
+.runtime/
+.pytest_cache/
+.matplotlib-cache/
+__pycache__/
+*.pyc
+*.log
+
+# 金鑰與模型網址
+.env
+
+# 每次提問的紀錄，包含使用者的問題
+/pitwall-ai/reports/traces/
+
+# 登入狀態和測試紀錄
+/pitwall-ai/data/records.sqlite*
+
+# 執行程式就會重新產生
+/pitwall-ai/reports/verification/
+/pitwall-ai/reports/rebuild/
+clean_laps.parquet
+pitwall.sqlite
+
+# 只在本機看的檔案，不放上 GitHub（網站要用的圖在 frontend，不受影響）
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+/pitwall-ai/reports/**/*.svg
+/pitwall-ai/reports/**/*.html
+
+# F1 官網的網頁不公開，只放整理後的賽果（同名 .json）
+/pitwall-ai/data/official/*.html
+
+# 下載的原始檔：執行和測試都不會讀，來源網址在 data/manifest.json
+/pitwall-ai/data/raw/**/*_laptimes.json
+/pitwall-ai/data/raw/**/drivers.json
+/pitwall-ai/data/raw/**/weather.json
+/pitwall-ai/data/raw/**/*provenance.json
+/pitwall-ai/data/raw/*_weather.parquet
+/pitwall-ai/data/holdout_2026/
+fastf1_http_cache.sqlite

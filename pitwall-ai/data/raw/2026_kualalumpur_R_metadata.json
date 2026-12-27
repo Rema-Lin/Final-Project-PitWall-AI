@@ -1,0 +1,95 @@
+{
+  "session_id": "2026_kualalumpur_R",
+  "season": 2026,
+  "race": "Kuala Lumpur",
+  "total_laps": 55,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "BOT",
+    "COL",
+    "GAS",
+    "HAD",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "LIN",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "Bahrain Grand Prix",
+  "round": 16,
+  "source": "TracingInsights/2026 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights/2026/main/Bahrain%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-09T08:31:07.531724+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1148,
+  "clean_rows": 509,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "track_not_supported: 這條賽道沒有已核對的規則與訓練資料",
+    "rules_not_verified: 這一年的規則（2026 新規）尚未核對，模型也沒學過這一年的車",
+    "wet_tyres_used: 比賽中有車使用半雨胎或雨胎，乾地規則與模型不適用"
+  ],
+  "track": "kualalumpur",
+  "circuit": "Kuala Lumpur (2026 Bahrain Grand Prix, relocated)",
+  "observed_total_laps": 55,
+  "scheduled_laps": 56,
+  "decision_total_laps": null,
+  "distance_source": "https://www.formula1.com/en/racing/2026/bahrain",
+  "distance_verified": false,
+  "distance_basis": "race_shortened_or_extended_needs_manual_check",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result",
+  "derived_rows": 1142,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "ALB",
+        "lap": 42,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "ALB",
+        "lap": 43,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "BOT",
+        "lap": 8,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "BOT",
+        "lap": 9,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "RUS",
+        "lap": 50,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "RUS",
+        "lap": 51,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

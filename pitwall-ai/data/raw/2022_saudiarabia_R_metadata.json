@@ -1,0 +1,72 @@
+{
+  "session_id": "2022_saudiarabia_R",
+  "season": 2022,
+  "race": "Saudi Arabia",
+  "total_laps": 50,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "BOT",
+    "GAS",
+    "HAM",
+    "HUL",
+    "LAT",
+    "LEC",
+    "MAG",
+    "NOR",
+    "OCO",
+    "PER",
+    "RIC",
+    "RUS",
+    "SAI",
+    "STR",
+    "VER",
+    "ZHO"
+  ],
+  "supported": true,
+  "event_name": "Saudi Arabian Grand Prix",
+  "round": 2,
+  "source": "TracingInsights-Archive/2022 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights-Archive/2022/main/Saudi%20Arabian%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:09:31.240615+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 820,
+  "clean_rows": 598,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [],
+  "track": "saudiarabia",
+  "circuit": "Jeddah Corniche Circuit",
+  "observed_total_laps": 50,
+  "scheduled_laps": 50,
+  "decision_total_laps": 50,
+  "distance_source": "https://www.formula1.com/en/racing/2022/saudi-arabia",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2022/races/1125/saudi-arabia/race-result",
+  "derived_rows": 817,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "ALB",
+        "lap": 48,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "ALO",
+        "lap": 36,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "LAT",
+        "lap": 15,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

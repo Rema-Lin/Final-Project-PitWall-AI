@@ -1,0 +1,74 @@
+{
+  "session_id": "2026_netherlands_R",
+  "season": 2026,
+  "race": "Netherlands",
+  "total_laps": 72,
+  "drivers": [
+    "ALB",
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "BOT",
+    "COL",
+    "GAS",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "LIN",
+    "NOR",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+  ],
+  "supported": false,
+  "event_name": "Dutch Grand Prix",
+  "round": 12,
+  "source": "TracingInsights/2026 / FastF1-derived historical snapshot",
+  "api_path": "https://raw.githubusercontent.com/TracingInsights/2026/main/Dutch%20Grand%20Prix/Race/",
+  "fallback_reason": "Official historical F1 endpoint unavailable; public archive used.",
+  "fetched_at_utc": "2026-11-10T07:18:00.563740+00:00",
+  "fastf1_version": "3.9.2",
+  "telemetry_loaded": false,
+  "raw_rows": 1369,
+  "clean_rows": 960,
+  "weather_alignment": "last observation at or before lap start (backward asof)",
+  "rules_scope": "dry Grand Prix, two dry compounds; inventory and special-event rules unsupported",
+  "unsupported_reasons": [
+    "rules_not_verified: 這一年的規則（2026 新規）尚未核對，模型也沒學過這一年的車",
+    "red_flag: 比賽出現紅旗，紅旗期間的換胎規則尚未實作"
+  ],
+  "track": "netherlands",
+  "circuit": "Circuit Zandvoort",
+  "observed_total_laps": 72,
+  "scheduled_laps": 72,
+  "decision_total_laps": 72,
+  "distance_source": "https://www.formula1.com/en/racing/2026/netherlands",
+  "distance_verified": true,
+  "distance_basis": "announced_laps_equal_official_distance",
+  "classification_source": "Formula 1 official final race result",
+  "classification_source_url": "https://www.formula1.com/en/results/2026/races/1292/netherlands/race-result",
+  "derived_rows": 1367,
+  "timing_integrity": {
+    "method": "conservative_terminal_placeholder_v1",
+    "removed_rows": [
+      {
+        "driver": "OCO",
+        "lap": 53,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      },
+      {
+        "driver": "OCO",
+        "lap": 54,
+        "reason": "untimed_unpositioned_nonpit_terminal_placeholder"
+      }
+    ],
+    "raw_timing_preserved": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "signature": "243b5be0addbbc650ba61ebf9b578a2c0f433e89cfc83c7ad896cba5a189bf10",
+ "races": 113,
+ "rows": {
+  "pit_stops": 3883,
+  "stints": 6175,
+  "undercuts": 1142,
+  "safety_car_choices": 2717,
+  "race_results": 2298,
+  "safety_cars": 179
+ }
+}
