@@ -1,0 +1,18 @@
+{
+  "version": "final-test-v1",
+  "written_on": "2026-12-27",
+  "purpose": "2026 拉斯維加斯和阿布達比：做法凍結後才評分，而且只評分一次。",
+  "written_before": "這兩場評分之前。寫規則前只看過資料品質，沒有算過任何成績",
+  "sessions": {"2026_lasvegas_R": ["LAW"], "2026_abudhabi_R": ["LAW"]},
+  "sessions_note": "每場後面是整台拿掉的車",
+  "change": "configs/blind_protocol.json 原本規定缺資料就整場不收。這兩場都只有 LAW 缺圈速或輪胎（68% 和 62% 的圈），2026-12-27 改成拿掉 LAW、保留其他車。改規則的理由只有資料品質",
+  "without_the_car": "題目、名次和對手都不算這台車，系統和簡單規則用同一份資料。其他車的資料必須通過原本的完整度檢查",
+  "system": "網站現在使用的模型和設定。12/23 凍結的 21 個檔案裡有 4 個後來改過：fetch.py、strategy_scope.py、rules_dry.json 是為了加入卡達，classification.py 是為了公開版可以沒有原始網頁。所以評分前先確認現在的程式能重現已考過 45 場的成績，再重新凍結到 reports/blind/final_test_frozen.json",
+  "known_difference": {"2026_qatar_R": ["rival_pit", "race_order"]},
+  "known_difference_reason": "卡達每組輪胎最多 27 圈的規定是卡達評分後才加進系統的，只影響卡達這兩題",
+  "questions": "題目、真實答案和計分方式與 configs/blind_protocol.json 相同",
+  "simple_rules": "rejoin 用兩個：固定 23 秒，和用 2022–2024 年挑出來的固定秒數（reports/blind/walk_forward.json 裡 2025 年用的那個）。其他題和盲測相同",
+  "primary": "rejoin：系統和 2022–2024 年挑出來的固定秒數，平均差幾名",
+  "once": "只跑一次，結果好壞都照寫。不會因為結果修改系統",
+  "small_sample": "只有 2 場，加上 2026 卡達也只有 3 場，只當作確認，不單獨下結論"
+}

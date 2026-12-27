@@ -1,0 +1,424 @@
+{
+  "version": "conditional-weather-red-flag-v6",
+  "seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "races": [
+    "abudhabi",
+    "australia",
+    "austria",
+    "azerbaijan",
+    "bahrain",
+    "belgium",
+    "canada",
+    "china",
+    "emiliaromagna",
+    "france",
+    "greatbritain",
+    "hungary",
+    "italy",
+    "japan",
+    "lasvegas",
+    "mexicocity",
+    "miami",
+    "monaco",
+    "netherlands",
+    "qatar",
+    "saopaulo",
+    "saudiarabia",
+    "singapore",
+    "spain",
+    "unitedstates"
+  ],
+  "dry_compounds": [
+    "SOFT",
+    "MEDIUM",
+    "HARD"
+  ],
+  "minimum_distinct_compounds": 2,
+  "mandatory_race_compounds": [
+    "MEDIUM",
+    "HARD"
+  ],
+  "minimum_future_stint_laps": 3,
+  "max_candidate_count": 12000,
+  "pit_loss_assumptions_s": {
+    "abudhabi": 22.8,
+    "australia": 20.7,
+    "austria": 21.3,
+    "azerbaijan": 21.7,
+    "bahrain": 24.3,
+    "belgium": 18.5,
+    "canada": 19.8,
+    "china": 23.5,
+    "emiliaromagna": 28.2,
+    "france": 28.8,
+    "greatbritain": 21.8,
+    "hungary": 21.2,
+    "italy": 25.4,
+    "japan": 22.2,
+    "lasvegas": 22.5,
+    "mexicocity": 23.1,
+    "miami": 20.3,
+    "monaco": 21.2,
+    "netherlands": 22.7,
+    "qatar": 28.0,
+    "saopaulo": 22.1,
+    "saudiarabia": 21.0,
+    "singapore": 29.7,
+    "spain": 23.0,
+    "unitedstates": 21.0
+  },
+  "pit_loss_source": "Estimated per circuit from 2022-2024 development races with scripts.estimate_pit_loss: green-flag, dry-to-dry stops in dry weather; in-lap + out-lap minus twice the driver's median clean lap within five laps either side. n and IQR per circuit are in pit_loss_estimates (France has only 6 stops from 2022). Bahrain 24.3 s, Sao Paulo 22.1 s, Monza 25.4 s and Spa 18.5 s keep their earlier documented values (re-running gives within 0.1 s). Not an official circuit statistic; a ±3 s sensitivity is reported.",
+  "sc_assumptions": {
+    "SC": {
+      "pace_multiplier": 1.35,
+      "pit_loss_multiplier": 0.6
+    },
+    "VSC": {
+      "pace_multiplier": 1.2,
+      "pit_loss_multiplier": 0.7
+    },
+    "RED": {
+      "pace_multiplier": 1.0,
+      "pit_loss_multiplier": 0.0
+    }
+  },
+  "official_max_total_age_laps": null,
+  "official_max_age_note": "No universal per-compound lap ceiling is established by the cited Bahrain sporting clauses/event notes. Null is not a claim that tyres last indefinitely. Event-specific directives must be checked before adding another event.",
+  "event_compounds": {
+    "abudhabi": null,
+    "australia": null,
+    "austria": null,
+    "azerbaijan": null,
+    "bahrain": {
+      "HARD": "C1",
+      "MEDIUM": "C2",
+      "SOFT": "C3"
+    },
+    "belgium": null,
+    "canada": null,
+    "china": null,
+    "emiliaromagna": null,
+    "france": null,
+    "greatbritain": null,
+    "hungary": null,
+    "italy": null,
+    "japan": null,
+    "lasvegas": null,
+    "mexicocity": null,
+    "miami": null,
+    "monaco": null,
+    "netherlands": null,
+    "qatar": null,
+    "saopaulo": null,
+    "saudiarabia": null,
+    "singapore": null,
+    "spain": null,
+    "unitedstates": null
+  },
+  "scope": "Every 2022-2025 Grand Prix on the 25 circuits with 2022-2024 development data, normal dry races only: at least two distinct dry specifications. Races with intermediate/wet tyres, a red flag or a one-off tyre rule (special_event_rules) are kept for replay but fail closed for decisions; 2026 races (new rules) and 2026-only circuits (Kuala Lumpur, Madrid) are replay only. No invented FIA tyre-life ceiling. Separately reject future total ages beyond per-track/compound development data. Excludes actual tyre inventory, penalties and tyre pressure/camber compliance. Fresh replacement sets are an explicit unverified assumption. Three laps is only an automatic-search spacing preference; manual one-lap stints are permitted. Passing these checks is not full regulatory certification.",
+  "event_sources": {
+    "abudhabi": {},
+    "australia": {},
+    "austria": {},
+    "azerbaijan": {},
+    "bahrain": {
+      "2022": "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Event%20Notes.pdf",
+      "2023": "https://www.fia.com/sites/default/files/decision-document/2023%20Bahrain%20Grand%20Prix%20-%20Event%20Notes%20-%20Red%20Zone%20and%20Pirelli%20Preview.pdf",
+      "2024": "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Event%20Notes%20-%20Pirelli%20Preview.pdf",
+      "2025": "https://www.fia.com/system/files/decision-document/2025_bahrain_grand_prix_-_event_notes_-_pirelli_preview_v2.pdf"
+    },
+    "belgium": {},
+    "canada": {},
+    "china": {},
+    "emiliaromagna": {},
+    "france": {},
+    "greatbritain": {},
+    "hungary": {},
+    "italy": {},
+    "japan": {},
+    "lasvegas": {},
+    "mexicocity": {},
+    "miami": {},
+    "monaco": {},
+    "netherlands": {},
+    "qatar": {},
+    "saopaulo": {},
+    "saudiarabia": {},
+    "singapore": {},
+    "spain": {},
+    "unitedstates": {}
+  },
+  "sources": {
+    "2022": "https://www.fia.com/sites/default/files/2022_formula_1_sporting_regulations_-_iss_5_-_2022-03-15.pdf",
+    "2023": "https://www.fia.com/sites/default/files/fia_2023_formula_1_sporting_regulations_-_issue_4_-_2023-02-22.pdf",
+    "2024": "https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_3_-_2023-12-06.pdf",
+    "2025": "https://api.fia.com/system/files/documents/fia_2025_formula_1_sporting_regulations_-_issue_4_-_2025-02-26.pdf"
+  },
+  "track_names": {
+    "abudhabi": "Yas Marina Circuit",
+    "australia": "Albert Park Circuit (Melbourne)",
+    "austria": "Red Bull Ring (Spielberg)",
+    "azerbaijan": "Baku City Circuit",
+    "bahrain": "Bahrain International Circuit (Sakhir)",
+    "belgium": "Circuit de Spa-Francorchamps",
+    "canada": "Circuit Gilles Villeneuve (Montreal)",
+    "china": "Shanghai International Circuit",
+    "emiliaromagna": "Autodromo Enzo e Dino Ferrari (Imola)",
+    "france": "Circuit Paul Ricard (Le Castellet)",
+    "greatbritain": "Silverstone Circuit",
+    "hungary": "Hungaroring (Budapest)",
+    "italy": "Autodromo Nazionale Monza",
+    "japan": "Suzuka International Racing Course",
+    "lasvegas": "Las Vegas Strip Circuit",
+    "mexicocity": "Autódromo Hermanos Rodríguez",
+    "miami": "Miami International Autodrome",
+    "monaco": "Circuit de Monaco",
+    "netherlands": "Circuit Zandvoort",
+    "qatar": "Lusail International Circuit",
+    "saopaulo": "Autódromo José Carlos Pace (Interlagos)",
+    "saudiarabia": "Jeddah Corniche Circuit",
+    "singapore": "Marina Bay Street Circuit",
+    "spain": "Circuit de Barcelona-Catalunya",
+    "unitedstates": "Circuit of the Americas (Austin)"
+  },
+  "event_compounds_note": "Bahrain nominations were checked against FIA event notes. Pirelli nominations for the other circuits are not verified in this prototype; SOFT/MEDIUM/HARD labels are used as recorded in timing data.",
+  "pit_loss_estimates": {
+    "abudhabi": {
+      "median_s": 22.8,
+      "n": 86,
+      "iqr_s": [
+        21.7,
+        23.9
+      ],
+      "in_use_s": 22.8
+    },
+    "australia": {
+      "median_s": 20.7,
+      "n": 45,
+      "iqr_s": [
+        19.8,
+        21.6
+      ],
+      "in_use_s": 20.7
+    },
+    "austria": {
+      "median_s": 21.3,
+      "n": 98,
+      "iqr_s": [
+        20.4,
+        22.5
+      ],
+      "in_use_s": 21.3
+    },
+    "azerbaijan": {
+      "median_s": 21.7,
+      "n": 36,
+      "iqr_s": [
+        20.7,
+        23.5
+      ],
+      "in_use_s": 21.7
+    },
+    "bahrain": {
+      "median_s": 24.4,
+      "n": 114,
+      "iqr_s": [
+        23.6,
+        25.4
+      ],
+      "in_use_s": 24.3
+    },
+    "belgium": {
+      "median_s": 18.4,
+      "n": 93,
+      "iqr_s": [
+        17.7,
+        19.5
+      ],
+      "in_use_s": 18.5
+    },
+    "canada": {
+      "median_s": 19.8,
+      "n": 23,
+      "iqr_s": [
+        18.7,
+        20.8
+      ],
+      "in_use_s": 19.8
+    },
+    "china": {
+      "median_s": 23.5,
+      "n": 22,
+      "iqr_s": [
+        22.0,
+        24.0
+      ],
+      "in_use_s": 23.5
+    },
+    "emiliaromagna": {
+      "median_s": 28.2,
+      "n": 29,
+      "iqr_s": [
+        27.3,
+        28.9
+      ],
+      "in_use_s": 28.2
+    },
+    "france": {
+      "median_s": 28.8,
+      "n": 6,
+      "iqr_s": [
+        28.1,
+        31.0
+      ],
+      "in_use_s": 28.8
+    },
+    "greatbritain": {
+      "median_s": 21.8,
+      "n": 31,
+      "iqr_s": [
+        20.0,
+        23.3
+      ],
+      "in_use_s": 21.8
+    },
+    "hungary": {
+      "median_s": 21.2,
+      "n": 102,
+      "iqr_s": [
+        20.1,
+        22.9
+      ],
+      "in_use_s": 21.2
+    },
+    "italy": {
+      "median_s": 25.4,
+      "n": 74,
+      "iqr_s": [
+        24.6,
+        26.3
+      ],
+      "in_use_s": 25.4
+    },
+    "japan": {
+      "median_s": 22.2,
+      "n": 63,
+      "iqr_s": [
+        21.2,
+        23.7
+      ],
+      "in_use_s": 22.2
+    },
+    "lasvegas": {
+      "median_s": 22.5,
+      "n": 53,
+      "iqr_s": [
+        21.6,
+        24.7
+      ],
+      "in_use_s": 22.5
+    },
+    "mexicocity": {
+      "median_s": 23.1,
+      "n": 60,
+      "iqr_s": [
+        21.8,
+        24.2
+      ],
+      "in_use_s": 23.1
+    },
+    "miami": {
+      "median_s": 20.3,
+      "n": 46,
+      "iqr_s": [
+        19.4,
+        21.9
+      ],
+      "in_use_s": 20.3
+    },
+    "monaco": {
+      "median_s": 21.2,
+      "n": 16,
+      "iqr_s": [
+        19.4,
+        25.1
+      ],
+      "in_use_s": 21.2
+    },
+    "netherlands": {
+      "median_s": 22.7,
+      "n": 72,
+      "iqr_s": [
+        21.9,
+        24.1
+      ],
+      "in_use_s": 22.7
+    },
+    "qatar": {
+      "median_s": 28.0,
+      "n": 48,
+      "iqr_s": [
+        27.1,
+        29.0
+      ],
+      "in_use_s": 28.0
+    },
+    "saopaulo": {
+      "median_s": 22.1,
+      "n": 69,
+      "iqr_s": [
+        21.0,
+        22.7
+      ],
+      "in_use_s": 22.1
+    },
+    "saudiarabia": {
+      "median_s": 21.0,
+      "n": 19,
+      "iqr_s": [
+        20.1,
+        22.5
+      ],
+      "in_use_s": 21.0
+    },
+    "singapore": {
+      "median_s": 29.7,
+      "n": 27,
+      "iqr_s": [
+        28.6,
+        31.4
+      ],
+      "in_use_s": 29.7
+    },
+    "spain": {
+      "median_s": 23.0,
+      "n": 135,
+      "iqr_s": [
+        22.1,
+        24.1
+      ],
+      "in_use_s": 23.0
+    },
+    "unitedstates": {
+      "median_s": 21.0,
+      "n": 83,
+      "iqr_s": [
+        19.9,
+        22.6
+      ],
+      "in_use_s": 21.0
+    }
+  },
+  "special_event_rules": {
+    "2023_qatar_R": "special_rule: 2023 卡達站因輪胎安全限制，每組輪胎最多跑 18 圈（等於至少三停），一般乾地規則不適用",
+    "2025_monaco_R": "special_rule: 2025 摩納哥站規定至少進站兩次（至少用三組輪胎），一般乾地規則不適用",
+    "2025_qatar_R": "special_rule: 2025 卡達站每組輪胎最多跑 25 圈（等於至少兩停），一般乾地規則不適用",
+    "2026_qatar_R": "special_rule: 2026 卡達站每組輪胎最多跑 27 圈（等於至少兩停），一般乾地規則不適用"
+  },
+  "special_event_rules_note": "Races with a one-off tyre rule fail closed for decisions (replay only): the engine only knows the normal two-compound rule. Listed by session_id; add new ones here before enabling a race."
+}

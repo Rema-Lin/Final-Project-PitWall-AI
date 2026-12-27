@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pitwall": {
+      "type": "stdio",
+      "command": "D:\\PitwallAI_Final_project_test\\.venv\\Scripts\\python.exe",
+      "args": ["-X", "utf8", "-m", "mcp_server.server"],
+      "cwd": "D:\\PitwallAI_Final_project_test\\pitwall-ai",
+      "connectionTimeout": 180000
+    }
+  }
+}

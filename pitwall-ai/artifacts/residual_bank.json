@@ -1,0 +1,42 @@
+{
+  "created_at_utc": "2026-11-17T05:54:30.534878+00:00",
+  "sha256": "d7dc0d244f4457737941193060d00f0a5755b05c856f74d7b5f03485c39d5fe9",
+  "rows": 195342,
+  "sessions": 23,
+  "trajectories": 20731,
+  "fit_seasons": [
+    2022,
+    2023
+  ],
+  "residual_season": 2024,
+  "test_season_used": false,
+  "deployed_model_version": "cpu-prototype-06e8a176ddc4",
+  "selected_parameters": {
+    "same_set": {
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "best_iteration": 35,
+      "validation_mae_s": 0.7882872986221905
+    },
+    "new_set": {
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "best_iteration": 331,
+      "validation_mae_s": 0.750568958243936
+    }
+  },
+  "xgboost_mae_s": 0.7705,
+  "linear_mae_s": 0.8044,
+  "reproduces_validation_mae_s": 0.7705268033557745,
+  "reproduction_check": true,
+  "by_regime_mae_s": {
+    "same_set": 0.7883,
+    "new_set": 0.7506
+  },
+  "caveats": [
+    "2024 also selected the hyperparameters, so these residuals are somewhat optimistic.",
+    "Residuals come from the 2022-2023 stage-one model with the deployed hyperparameters, a proxy for the deployed 2022-2024 refit.",
+    "Dry laps only; residual dependence on compound and circuit is not modelled."
+  ],
+  "elapsed_s": 10.1
+}

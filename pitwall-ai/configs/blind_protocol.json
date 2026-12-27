@@ -1,0 +1,93 @@
+{
+  "version": "blind-protocol-v1",
+  "written_on": "2026-12-23",
+  "purpose": "盲測：只給決策當下看得到的資料，先回答，再對照當年真實結果。",
+  "splits": {
+    "development": {"seasons": [2022, 2023, 2024], "use": "訓練、校正、挑選做法"},
+    "seen_in_exploration": {"seasons": [2025, 2026], "use": "評分。做法定案前已看過這些比賽的初步成績，所以不算全新資料；沒有用來訓練或校正"},
+    "holdout": {"sessions": ["2026_lasvegas_R", "2026_qatar_R", "2026_abudhabi_R"], "use": "做法、模型、程式都凍結後才下載，只評分一次"}
+  },
+  "clock": "以所選車手跑完該圈的時刻為準，只用那一刻以前已完成的圈。還沒過線的車，用它最後一次過線推算。",
+  "not_asked_when": {
+    "early": "前 4 圈",
+    "wet": "該圈起點下雨，或看得到的車有人用雨胎",
+    "neutralised": "當下是安全車、VSC、紅旗，或剛跑完的那圈出現過",
+    "in_pit": "所選車正在進站",
+    "unknown_tyre": "缺少配方或胎齡",
+    "no_pace": "沒有可用圈速",
+    "too_late": "剩餘圈數不夠回答"
+  },
+  "questions": {
+    "rejoin": {
+      "title": "現在進站，出站後排第幾",
+      "asked": "每次真實的乾胎進站，在進站圈的前一圈結束時問",
+      "truth": "出站圈跑完時的真實名次（比該車更早跑完同一圈的車數＋1）",
+      "score": "平均差幾名（越小越好）",
+      "simple_rule": "目前車距＋固定 23 秒",
+      "main_sample": "問的時刻到出站圈結束之間沒有安全車、VSC、紅旗；其餘另外列出",
+      "also_reported": ["完全猜對", "差 1 名以內", "80% 範圍實際涵蓋率", "出站後 2 秒內是否有前車"]
+    },
+    "rival_pit": {
+      "title": "這台車 5 圈內會不會進站",
+      "asked": "每台車每一圈，以它自己過線的時刻問；剩餘超過 5 圈",
+      "truth": "接下來 5 圈內有沒有換胎。沒換胎就退賽的不計分",
+      "score": "Brier：機率與結果差距的平方平均（越小越好）",
+      "simple_rule": "只看配方與胎齡：2022–2024 同配方、同胎齡（每 4 圈一組）的進站比例",
+      "known_rule": "賽前公告每組胎圈數上限的比賽（data_pipeline/strategy_scope.py 的 EVENT_RULES），5 圈內會到上限的車視為 95% 會進站",
+      "also_reported": ["AUC", "各機率區間的實際進站比例"]
+    },
+    "undercut": {
+      "title": "先進站能不能超過前車",
+      "asked": "在前車後方 3.5 秒內結束一圈，下一圈就進站；前車晚 1–6 圈進站",
+      "truth": "前車進站兩圈後，誰先過線",
+      "score": "Brier（越小越好）",
+      "simple_rule": "不看車距，一律用 2022–2024 的平均成功率",
+      "main_sample": "期間沒有安全車、VSC、紅旗，兩車都用乾胎且沒有再進站；前車沒回應的次數另外列出",
+      "also_reported": ["各車距組的實際成功率"]
+    },
+    "race_order": {
+      "title": "整場完賽順序",
+      "asked": "每場在 25%、50%、75% 圈數各問一次，以領先車過線時刻為準；所有車用模型推估的最快策略跑完",
+      "truth": "官方完賽順序，只比較當下仍在場的車",
+      "score": "平均差幾名（越小越好）",
+      "simple_rule": "名次維持不變",
+      "fractions": [0.25, 0.5, 0.75]
+    }
+  },
+  "statistics": {"unit": "場", "resamples": 10000, "seed": 20261223, "interval": 0.95,
+                 "method": "以場為單位重抽，計算「系統誤差－簡單規則誤差」的 95% 區間"},
+  "verdicts": {
+    "advantage": "2025＋2026 合計的區間完全低於 0，且保留測試沒有比簡單規則差",
+    "not_confirmed": "2025＋2026 有優勢，但保留測試比簡單規則差",
+    "no_advantage": "其他情況。畫面改用簡單規則或直接註明沒有優勢"
+  },
+  "holdout_rules": {
+    "order": "先凍結再下載。凍結後改過任何一個檔案，就不能再評分。",
+    "once": "只跑一次，結果好壞都照寫。",
+    "completeness": "data_pipeline/completeness.py：缺檔案或欄位、完成圈數與官方不同、有完賽的車缺圈速或輪胎紀錄超過 5%、時間無法對齊，任一項成立就整場不收。車手沒起跑不算。只看資料品質，不看預測成績。",
+    "small_sample": "最多 3 場，區間很寬，只當作確認，不單獨下結論。"
+  },
+  "frozen_files": [
+    "configs/blind_protocol.json",
+    "configs/rules_dry.json",
+    "configs/field_sim.json",
+    "artifacts/short_term.joblib",
+    "artifacts/short_term_metadata.json",
+    "artifacts/pace_models.joblib",
+    "artifacts/model_metadata.json",
+    "ml/short_term.py",
+    "ml/models.py",
+    "ml/weather.py",
+    "simulator/short_term.py",
+    "simulator/field.py",
+    "simulator/engine.py",
+    "scripts/blind_backtest.py",
+    "data_pipeline/completeness.py",
+    "data_pipeline/decision.py",
+    "data_pipeline/classification.py",
+    "data_pipeline/fetch.py",
+    "data_pipeline/store.py",
+    "data_pipeline/strategy_scope.py",
+    "data_pipeline/tracks.py"
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "version": "short-term-7df165016b33",
+  "created_at_utc": "2026-12-23T06:00:23.555762+00:00",
+  "seasons": [
+    2022,
+    2023,
+    2024
+  ],
+  "races": 68,
+  "data_sha256": "bef2094f901b72c754484f31720af9dec97e2041959d3c9da9a0835d41acc1b7",
+  "sklearn": "1.9.1",
+  "pit_features": [
+    "tyre_age",
+    "progress",
+    "laps_left",
+    "stops_done",
+    "recent_stops",
+    "must_change",
+    "SOFT",
+    "MEDIUM",
+    "HARD"
+  ],
+  "recalibration": {
+    "1": [
+      -0.21115765856753377,
+      0.9342986360245796
+    ],
+    "5": [
+      -0.08831118573771754,
+      0.9457528184553262
+    ]
+  },
+  "tables": {
+    "rejoin": {
+      "own_error_s": [
+        -4.037,
+        -3.497,
+        -3.168,
+        -2.935,
+        -2.753,
+        -2.603,
+        -2.469,
+        -2.361,
+        -2.244,
+        -2.122,
+        -2.031,
+        -1.916,
+        -1.806,
+        -1.729,
+        -1.622,
+        -1.537,
+        -1.432,
+        -1.339,
+        -1.249,
+        -1.151,
+        -1.054,
+        -0.948,
+        -0.853,
+        -0.752,
+        -0.619,
+        -0.519,
+        -0.387,
+        -0.236,
+        -0.056,
+        0.11,
+        0.379,
+        0.615,
+        0.995,
+        1.346,
+        1.76,
+        2.678,
+        4.003,
+        6.344,
+        11.382
+      ],
+      "rival_sigma_s": 1.541,
+      "out_lap_share": 0.837,
+      "stops": 1496,
+      "rival_laps": 4201
+    },
+    "undercut": {
+      "bands": [
+        {
+          "low_s": 0.0,
+          "high_s": 1.0,
+          "cases": 69,
+          "successes": 54,
+          "rate": 0.7826,
+          "attempts": 201,
+          "answered_share": 0.3831
+        },
+        {
+          "low_s": 1.0,
+          "high_s": 1.5,
+          "cases": 37,
+          "successes": 21,
+          "rate": 0.5676,
+          "attempts": 94,
+          "answered_share": 0.4681
+        },
+        {
+          "low_s": 1.5,
+          "high_s": 2.0,
+          "cases": 38,
+          "successes": 18,
+          "rate": 0.4737,
+          "attempts": 109,
+          "answered_share": 0.4128
+        },
+        {
+          "low_s": 2.0,
+          "high_s": 2.5,
+          "cases": 40,
+          "successes": 12,
+          "rate": 0.3,
+          "attempts": 99,
+          "answered_share": 0.4545
+        },
+        {
+          "low_s": 2.5,
+          "high_s": 3.5,
+          "cases": 69,
+          "successes": 17,
+          "rate": 0.2464,
+          "attempts": 164,
+          "answered_share": 0.5488
+        }
+      ],
+      "base_rate": 0.4822,
+      "cases": 253,
+      "attempts": 667,
+      "answered": 301,
+      "response_laps": 6
+    },
+    "tyre_age_rule": {
+      "base": 0.17386,
+      "rates": {
+        "HARD|0": 0.01315,
+        "HARD|1": 0.02794,
+        "HARD|10": 0.20783,
+        "HARD|11": 0.22526,
+        "HARD|2": 0.05168,
+        "HARD|3": 0.12093,
+        "HARD|4": 0.16799,
+        "HARD|5": 0.17511,
+        "HARD|6": 0.19208,
+        "HARD|7": 0.15099,
+        "HARD|8": 0.13539,
+        "HARD|9": 0.1663,
+        "MEDIUM|0": 0.01551,
+        "MEDIUM|1": 0.12578,
+        "MEDIUM|10": 0.18326,
+        "MEDIUM|11": 0.22534,
+        "MEDIUM|2": 0.20545,
+        "MEDIUM|3": 0.28476,
+        "MEDIUM|4": 0.35169,
+        "MEDIUM|5": 0.31237,
+        "MEDIUM|6": 0.38926,
+        "MEDIUM|7": 0.45116,
+        "MEDIUM|8": 0.40555,
+        "MEDIUM|9": 0.24696,
+        "SOFT|0": 0.03703,
+        "SOFT|1": 0.13618,
+        "SOFT|10": 0.26705,
+        "SOFT|11": 0.32605,
+        "SOFT|2": 0.22156,
+        "SOFT|3": 0.34551,
+        "SOFT|4": 0.3795,
+        "SOFT|5": 0.44862,
+        "SOFT|6": 0.49145,
+        "SOFT|7": 0.50542,
+        "SOFT|8": 0.44955,
+        "SOFT|9": 0.30815
+      }
+    }
+  },
+  "development_leave_one_season_out": {
+    "2022": {
+      "rejoin": {
+        "cases": 449,
+        "mae_positions": 0.7951,
+        "simple_rule_mae": 1.3474,
+        "range_coverage": 0.8151
+      },
+      "rival_pit": {
+        "cases": 15336,
+        "brier": 0.12451,
+        "simple_rule_brier": 0.14298
+      },
+      "undercut": {
+        "cases": 67,
+        "brier": 0.27544,
+        "simple_rule_brier": 0.25
+      }
+    },
+    "2023": {
+      "rejoin": {
+        "cases": 508,
+        "mae_positions": 0.7421,
+        "simple_rule_mae": 1.2677,
+        "range_coverage": 0.8622
+      },
+      "rival_pit": {
+        "cases": 18042,
+        "brier": 0.11644,
+        "simple_rule_brier": 0.13672
+      },
+      "undercut": {
+        "cases": 92,
+        "brier": 0.20755,
+        "simple_rule_brier": 0.24948
+      }
+    },
+    "2024": {
+      "rejoin": {
+        "cases": 539,
+        "mae_positions": 0.8609,
+        "simple_rule_mae": 1.4601,
+        "range_coverage": 0.82
+      },
+      "rival_pit": {
+        "cases": 18801,
+        "brier": 0.10458,
+        "simple_rule_brier": 0.12333
+      },
+      "undercut": {
+        "cases": 94,
+        "brier": 0.1938,
+        "simple_rule_brier": 0.25524
+      }
+    }
+  },
+  "note": "Fitted on 2022-2024 only. Blind scores on later races are in reports/blind/blind_test.json."
+}

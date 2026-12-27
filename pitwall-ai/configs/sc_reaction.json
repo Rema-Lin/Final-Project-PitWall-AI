@@ -1,0 +1,12 @@
+{
+  "mode": "replan",
+  "min_gain_s": 6.0,
+  "rule": "replan_gain_6",
+  "selected_on_seasons": [
+    2022,
+    2023,
+    2024
+  ],
+  "source": "scripts.sc_reaction_study: highest per-car agreement with real pit stops during 2022-2024 SC/VSC events",
+  "created_at_utc": "2026-11-17T05:55:57.284112+00:00"
+}

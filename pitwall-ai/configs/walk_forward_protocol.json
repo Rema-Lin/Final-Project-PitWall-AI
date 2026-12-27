@@ -1,0 +1,31 @@
+{
+  "version": "walk-forward-v1",
+  "written_on": "2026-12-27",
+  "purpose": "只用過去的年份訓練，也由程式只看過去的年份挑做法，再考下一年。用來檢查「開發時看過成績」讓分數好看了多少。",
+  "written_before": "自動挑選的成績算出來之前。寫的時候已經看過 2022–2026 年的成績，也看過固定做法逐年測試的試跑。",
+  "test_seasons": [2023, 2024, 2025, 2026],
+  "train_on": "測試年以前的所有年份，從 2022 開始。模型、進站損失、機率校正、固定秒數都一樣",
+  "choose": {
+    "how": "在訓練年份裡輪流留出一年，選平均誤差最小的做法。同分選清單中較前面的",
+    "only_one_season": "訓練只有 2022 一年時，改把比賽分成 5 組輪流留出"
+  },
+  "candidates": {
+    "rejoin": {"pace_laps": [2, 3, 5], "pit_loss": ["overall", "circuit"], "answer": ["plain", "errors", "errors_and_rival_stops"]},
+    "rival_pit": {"model": ["logistic", "trees_2", "trees_4", "trees_6"], "inputs": ["without_recent_stops", "all"], "recalibrated": [false, true]},
+    "undercut": {"table": ["no_gap", "bands_3", "bands_5", "logistic"]}
+  },
+  "current": {
+    "rejoin": {"pace_laps": 3, "pit_loss": "circuit", "answer": "errors_and_rival_stops"},
+    "rival_pit": {"model": "trees_4", "inputs": "all", "recalibrated": true},
+    "undercut": {"table": "bands_5"}
+  },
+  "simple_rules": {
+    "rejoin": {"fixed_seconds_from": 5, "fixed_seconds_to": 35, "how": "目前車距加固定秒數，秒數用訓練年份挑"},
+    "rival_pit": "只看配方與胎齡的進站比例，用訓練年份算",
+    "undercut": "不看車距，一律用訓練年份的平均成功率"
+  },
+  "questions": "題目、真實答案和計分方式與 configs/blind_protocol.json 相同",
+  "primary": "rejoin：自動挑選的做法減固定秒數，四年合計的 95% 區間完全低於 0 才算比較好",
+  "also_reported": ["每一年的成績", "現在的做法", "看著測試成績挑的最好做法（刻意偷看，只用來估計偷看最多能好看多少）"],
+  "cannot_remove": "題目和候選做法的清單仍是看過成績的人訂的"
+}

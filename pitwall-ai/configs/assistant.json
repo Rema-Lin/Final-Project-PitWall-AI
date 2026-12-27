@@ -1,0 +1,8 @@
+{
+ "version": "assistant-2026-12-23",
+ "note": "舊助理的設定，只給重現評估的程式用；網站從 2026-12-27 起只用四個角色＋Skills（C4），不讀這個檔。2026-12-23 正式評估：查歷年 87.5%、如果 88.2%，都沒到 90%；改寫的 30 句有 7 句沒有根據（reports/assistant/explain_factcheck.json），所以三項都是關閉。",
+ "parse": {"history": false, "scenario": false, "other": true},
+ "commentary": "off",
+ "parse_timeout_s": 300,
+ "commentary_timeout_s": 300
+}

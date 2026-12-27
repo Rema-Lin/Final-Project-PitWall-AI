@@ -1,0 +1,3007 @@
+{
+ "created_at_utc": "2026-11-17T05:54:37.024869+00:00",
+ "fit_seasons": [
+  2022,
+  2023,
+  2024
+ ],
+ "test_season_used_for_fit": false,
+ "test_season": 2025,
+ "chosen_variant": "race_third_x_circuit",
+ "selection": {
+  "constant": {
+   "leave_one_season_out_deviance": 86.293,
+   "by_held_out_season": {
+    "2022": 29.413,
+    "2023": 25.352,
+    "2024": 31.528
+   }
+  },
+  "race_third": {
+   "leave_one_season_out_deviance": 86.808,
+   "by_held_out_season": {
+    "2022": 29.566,
+    "2023": 25.36,
+    "2024": 31.882
+   }
+  },
+  "race_third_x_circuit": {
+   "leave_one_season_out_deviance": 81.416,
+   "by_held_out_season": {
+    "2022": 26.963,
+    "2023": 23.945,
+    "2024": 30.509
+   }
+  }
+ },
+ "retirement_scheme": "latest_season",
+ "retirement_selection": {
+  "method": "forward-chained Poisson deviance of per-race retirement counts (fit on seasons before T, score T)",
+  "candidates": {
+   "pooled": "equal weights",
+   "half_life_2": "half-life 2 seasons",
+   "half_life_1": "half-life 1 seasons",
+   "half_life_0.5": "half-life 0.5 seasons",
+   "latest_season": "newest season only"
+  },
+  "folds": {
+   "2023": {
+    "train_seasons": [
+     2022
+    ],
+    "races": 22,
+    "observed_retirements": 59,
+    "informative": false,
+    "schemes": {
+     "pooled": {
+      "hazard_per_car_lap": 0.002897,
+      "poisson_deviance": 33.831,
+      "expected_retirements": 67.27
+     },
+     "half_life_2": {
+      "hazard_per_car_lap": 0.002897,
+      "poisson_deviance": 33.831,
+      "expected_retirements": 67.27
+     },
+     "half_life_1": {
+      "hazard_per_car_lap": 0.002897,
+      "poisson_deviance": 33.831,
+      "expected_retirements": 67.27
+     },
+     "half_life_0.5": {
+      "hazard_per_car_lap": 0.002897,
+      "poisson_deviance": 33.831,
+      "expected_retirements": 67.27
+     },
+     "latest_season": {
+      "hazard_per_car_lap": 0.002897,
+      "poisson_deviance": 33.831,
+      "expected_retirements": 67.27
+     }
+    }
+   },
+   "2024": {
+    "train_seasons": [
+     2022,
+     2023
+    ],
+    "races": 24,
+    "observed_retirements": 46,
+    "informative": true,
+    "schemes": {
+     "pooled": {
+      "hazard_per_car_lap": 0.002712,
+      "poisson_deviance": 40.694,
+      "expected_retirements": 65.05
+     },
+     "half_life_2": {
+      "hazard_per_car_lap": 0.002682,
+      "poisson_deviance": 40.274,
+      "expected_retirements": 64.32
+     },
+     "half_life_1": {
+      "hazard_per_car_lap": 0.002654,
+      "poisson_deviance": 39.895,
+      "expected_retirements": 63.65
+     },
+     "half_life_0.5": {
+      "hazard_per_car_lap": 0.002608,
+      "poisson_deviance": 39.301,
+      "expected_retirements": 62.55
+     },
+     "latest_season": {
+      "hazard_per_car_lap": 0.002541,
+      "poisson_deviance": 38.485,
+      "expected_retirements": 60.95
+     }
+    }
+   }
+  },
+  "total_deviance": {
+   "pooled": 74.525,
+   "half_life_2": 74.105,
+   "half_life_1": 73.726,
+   "half_life_0.5": 73.132,
+   "latest_season": 72.316
+  },
+  "chosen": "latest_season",
+  "informative_folds": [
+   "2024"
+  ],
+  "informative_races": 24,
+  "paired_race_bootstrap_vs_pooled": {
+   "resamples": 2000,
+   "seed": 20261116,
+   "schemes": {
+    "half_life_2": {
+     "share_resamples_better_than_pooled": 0.9845,
+     "deviance_difference_p5_p95": [
+      -0.712,
+      -0.105
+     ]
+    },
+    "half_life_1": {
+     "share_resamples_better_than_pooled": 0.983,
+     "deviance_difference_p5_p95": [
+      -1.366,
+      -0.189
+     ]
+    },
+    "half_life_0.5": {
+     "share_resamples_better_than_pooled": 0.979,
+     "deviance_difference_p5_p95": [
+      -2.406,
+      -0.299
+     ]
+    },
+    "latest_season": {
+     "share_resamples_better_than_pooled": 0.976,
+     "deviance_difference_p5_p95": [
+      -3.885,
+      -0.398
+     ]
+    }
+   }
+  },
+  "by_season": {
+   "2022": {
+    "races": 22,
+    "retirements": 62,
+    "dry_car_laps": 21399
+   },
+   "2023": {
+    "races": 22,
+    "retirements": 59,
+    "dry_car_laps": 23217
+   },
+   "2024": {
+    "races": 24,
+    "retirements": 46,
+    "dry_car_laps": 23985
+   }
+  },
+  "caveat": "Only folds with two or more training seasons separate the schemes; the choice rests on that many races and is weak evidence."
+ },
+ "definitions": {
+  "at_risk_lap": "lap L >= 2 whose previous lap was green and dry",
+  "event": "maximal run of SC/VSC laps starting on an at-risk lap; SC if any lap is SC",
+  "pace_multipliers": "front-three lap time / nearby clean green laps, clamped 1.0-2.0 (as in the hindsight replay)",
+  "retirement": "did not finish after completing at least one lap; dry laps only",
+  "excluded": "lap-1 incidents, restarts after a red flag, events on wet laps, red flags themselves"
+ },
+ "durations_laps_not_reaching_finish": {
+  "SC": [
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   6,
+   7,
+   7,
+   7,
+   8,
+   8,
+   8,
+   11
+  ],
+  "VSC": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3
+  ]
+ },
+ "races": [
+  {
+   "session_id": "2022_bahrain_R",
+   "season": 2022,
+   "track": "bahrain",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    18,
+    19,
+    13
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 45,
+     "bin": 2,
+     "laps": 6,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0024,
+      1.3213,
+      1.3834,
+      1.5779,
+      1.5173,
+      1.5085
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1106,
+   "retirements": [
+    {
+     "driver": "GAS",
+     "after_lap": 44
+    },
+    {
+     "driver": "PER",
+     "after_lap": 56
+    },
+    {
+     "driver": "VER",
+     "after_lap": 54
+    }
+   ]
+  },
+  {
+   "session_id": "2022_saudiarabia_R",
+   "season": 2022,
+   "track": "saudiarabia",
+   "total_laps": 50,
+   "at_risk_laps_by_third": [
+    15,
+    13,
+    13
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 16,
+     "bin": 0,
+     "laps": 5,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2701,
+      1.4714,
+      1.6889,
+      1.5745,
+      1.7427
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 38,
+     "bin": 2,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1733,
+      1.3643,
+      1.3562
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 804,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 47
+    },
+    {
+     "driver": "ALO",
+     "after_lap": 35
+    },
+    {
+     "driver": "BOT",
+     "after_lap": 36
+    },
+    {
+     "driver": "LAT",
+     "after_lap": 14
+    },
+    {
+     "driver": "RIC",
+     "after_lap": 36
+    }
+   ]
+  },
+  {
+   "session_id": "2022_australia_R",
+   "season": 2022,
+   "track": "australia",
+   "total_laps": 58,
+   "at_risk_laps_by_third": [
+    15,
+    15,
+    17
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 3,
+     "bin": 0,
+     "laps": 4,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2645,
+      1.5992,
+      1.5903,
+      1.7137
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 23,
+     "bin": 1,
+     "laps": 4,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0918,
+      1.7999,
+      1.7762,
+      1.9052
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 39,
+     "bin": 1,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2566,
+      1.1732
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1025,
+   "retirements": [
+    {
+     "driver": "SAI",
+     "after_lap": 1
+    },
+    {
+     "driver": "VER",
+     "after_lap": 38
+    },
+    {
+     "driver": "VET",
+     "after_lap": 22
+    }
+   ]
+  },
+  {
+   "session_id": "2022_emiliaromagna_R",
+   "season": 2022,
+   "track": "emiliaromagna",
+   "total_laps": 63,
+   "at_risk_laps_by_third": [
+    2,
+    21,
+    21
+   ],
+   "events": [],
+   "wet_laps": 18,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 801,
+   "retirements": []
+  },
+  {
+   "session_id": "2022_miami_R",
+   "season": 2022,
+   "track": "miami",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    18,
+    19,
+    12
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 40,
+     "bin": 2,
+     "laps": 7,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.2378,
+      1.7543,
+      1.755,
+      1.611,
+      1.5241,
+      1.6381
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1040,
+   "retirements": [
+    {
+     "driver": "GAS",
+     "after_lap": 45
+    },
+    {
+     "driver": "NOR",
+     "after_lap": 39
+    },
+    {
+     "driver": "VET",
+     "after_lap": 54
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 6
+    }
+   ]
+  },
+  {
+   "session_id": "2022_spain_R",
+   "season": 2022,
+   "track": "spain",
+   "total_laps": 66,
+   "at_risk_laps_by_third": [
+    21,
+    22,
+    22
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1212,
+   "retirements": [
+    {
+     "driver": "LEC",
+     "after_lap": 27
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 28
+    }
+   ]
+  },
+  {
+   "session_id": "2022_monaco_R",
+   "season": 2022,
+   "track": "monaco",
+   "total_laps": 64,
+   "at_risk_laps_by_third": [
+    0,
+    16,
+    21
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 26,
+     "bin": 1,
+     "laps": 4,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.1454,
+      1.5164,
+      1.4465
+     ]
+    }
+   ],
+   "wet_laps": 21,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 1,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 761,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 49
+    },
+    {
+     "driver": "MSC",
+     "after_lap": 24
+    }
+   ]
+  },
+  {
+   "session_id": "2022_azerbaijan_R",
+   "season": 2022,
+   "track": "azerbaijan",
+   "total_laps": 51,
+   "at_risk_laps_by_third": [
+    14,
+    16,
+    16
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 9,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0874,
+      1.2491
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 33,
+     "bin": 1,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2643,
+      1.3899
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 874,
+   "retirements": [
+    {
+     "driver": "LEC",
+     "after_lap": 21
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 31
+    },
+    {
+     "driver": "SAI",
+     "after_lap": 8
+    },
+    {
+     "driver": "STR",
+     "after_lap": 46
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 23
+    }
+   ]
+  },
+  {
+   "session_id": "2022_canada_R",
+   "season": 2022,
+   "track": "canada",
+   "total_laps": 70,
+   "at_risk_laps_by_third": [
+    19,
+    23,
+    16
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 9,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.3058,
+      1.3533
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 19,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.3699
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 48,
+     "bin": 2,
+     "laps": 7,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.2058,
+      1.4188,
+      1.5646,
+      1.6611,
+      1.6262,
+      1.8427
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1245,
+   "retirements": [
+    {
+     "driver": "MSC",
+     "after_lap": 18
+    },
+    {
+     "driver": "PER",
+     "after_lap": 7
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 47
+    }
+   ]
+  },
+  {
+   "session_id": "2022_greatbritain_R",
+   "season": 2022,
+   "track": "greatbritain",
+   "total_laps": 52,
+   "at_risk_laps_by_third": [
+    16,
+    17,
+    12
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 38,
+     "bin": 2,
+     "laps": 5,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.2841,
+      1.5247,
+      1.8175,
+      1.745
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 800,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 1
+    },
+    {
+     "driver": "BOT",
+     "after_lap": 20
+    },
+    {
+     "driver": "GAS",
+     "after_lap": 26
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 37
+    },
+    {
+     "driver": "RUS",
+     "after_lap": 1
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2022_austria_R",
+   "season": 2022,
+   "track": "austria",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    23,
+    24,
+    20
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 57,
+     "bin": 2,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.345,
+      1.1151
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1306,
+   "retirements": [
+    {
+     "driver": "LAT",
+     "after_lap": 48
+    },
+    {
+     "driver": "PER",
+     "after_lap": 24
+    },
+    {
+     "driver": "SAI",
+     "after_lap": 56
+    }
+   ]
+  },
+  {
+   "session_id": "2022_france_R",
+   "season": 2022,
+   "track": "france",
+   "total_laps": 53,
+   "at_risk_laps_by_third": [
+    17,
+    15,
+    15
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 18,
+     "bin": 0,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1857,
+      1.4578,
+      1.5194
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 49,
+     "bin": 2,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0051,
+      1.3365
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 941,
+   "retirements": [
+    {
+     "driver": "LAT",
+     "after_lap": 41
+    },
+    {
+     "driver": "LEC",
+     "after_lap": 17
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 38
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 18
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 47
+    }
+   ]
+  },
+  {
+   "session_id": "2022_hungary_R",
+   "season": 2022,
+   "track": "hungary",
+   "total_laps": 70,
+   "at_risk_laps_by_third": [
+    20,
+    23,
+    21
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 67,
+     "bin": 2,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.177
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 1363,
+   "retirements": [
+    {
+     "driver": "BOT",
+     "after_lap": 65
+    }
+   ]
+  },
+  {
+   "session_id": "2022_belgium_R",
+   "season": 2022,
+   "track": "belgium",
+   "total_laps": 44,
+   "at_risk_laps_by_third": [
+    11,
+    15,
+    14
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 2,
+     "bin": 0,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1698,
+      1.6429,
+      1.6346
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 773,
+   "retirements": [
+    {
+     "driver": "BOT",
+     "after_lap": 1
+    },
+    {
+     "driver": "HAM",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2022_netherlands_R",
+   "season": 2022,
+   "track": "netherlands",
+   "total_laps": 72,
+   "at_risk_laps_by_third": [
+    23,
+    23,
+    16
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 47,
+     "bin": 1,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.356,
+      1.3048
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 55,
+     "bin": 2,
+     "laps": 6,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0024,
+      1.1672,
+      1.1775,
+      1.2142,
+      1.719,
+      1.6485
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1373,
+   "retirements": [
+    {
+     "driver": "BOT",
+     "after_lap": 53
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 43
+    }
+   ]
+  },
+  {
+   "session_id": "2022_italy_R",
+   "season": 2022,
+   "track": "italy",
+   "total_laps": 53,
+   "at_risk_laps_by_third": [
+    16,
+    18,
+    11
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 12,
+     "bin": 0,
+     "laps": 1,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.259
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 47,
+     "bin": 2,
+     "laps": 7,
+     "reaches_finish": true,
+     "pace_multipliers": [
+      1.0059,
+      1.4133,
+      1.6136,
+      1.1784,
+      1.3739,
+      1.6798,
+      1.5183
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 953,
+   "retirements": [
+    {
+     "driver": "ALO",
+     "after_lap": 31
+    },
+    {
+     "driver": "RIC",
+     "after_lap": 45
+    },
+    {
+     "driver": "STR",
+     "after_lap": 39
+    },
+    {
+     "driver": "VET",
+     "after_lap": 10
+    }
+   ]
+  },
+  {
+   "session_id": "2022_singapore_R",
+   "season": 2022,
+   "track": "singapore",
+   "total_laps": 59,
+   "at_risk_laps_by_third": [
+    0,
+    1,
+    19
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 36,
+     "bin": 1,
+     "laps": 4,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.3391,
+      1.5945,
+      1.6112,
+      1.3602
+     ]
+    }
+   ],
+   "wet_laps": 34,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 4,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 348,
+   "retirements": [
+    {
+     "driver": "TSU",
+     "after_lap": 34
+    }
+   ]
+  },
+  {
+   "session_id": "2022_japan_R",
+   "season": 2022,
+   "track": "japan",
+   "total_laps": 28,
+   "at_risk_laps_by_third": [
+    0,
+    0,
+    0
+   ],
+   "events": [],
+   "wet_laps": 28,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 0,
+   "retirements": []
+  },
+  {
+   "session_id": "2022_unitedstates_R",
+   "season": 2022,
+   "track": "unitedstates",
+   "total_laps": 56,
+   "at_risk_laps_by_third": [
+    17,
+    12,
+    18
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 18,
+     "bin": 0,
+     "laps": 8,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1679,
+      1.5624,
+      1.5239,
+      1.5793,
+      1.2041,
+      1.6863,
+      1.7015,
+      1.5449
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 973,
+   "retirements": [
+    {
+     "driver": "BOT",
+     "after_lap": 16
+    },
+    {
+     "driver": "SAI",
+     "after_lap": 1
+    },
+    {
+     "driver": "STR",
+     "after_lap": 21
+    }
+   ]
+  },
+  {
+   "session_id": "2022_mexicocity_R",
+   "season": 2022,
+   "track": "mexicocity",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    23,
+    24,
+    23
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1360,
+   "retirements": [
+    {
+     "driver": "ALO",
+     "after_lap": 63
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 50
+    }
+   ]
+  },
+  {
+   "session_id": "2022_saopaulo_R",
+   "season": 2022,
+   "track": "saopaulo",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    17,
+    24,
+    15
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 52,
+     "bin": 2,
+     "laps": 8,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.2592,
+      1.3524,
+      1.5577,
+      1.6189,
+      1.5713,
+      1.5893,
+      1.6349
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 1241,
+   "retirements": [
+    {
+     "driver": "MAG",
+     "after_lap": 1
+    },
+    {
+     "driver": "NOR",
+     "after_lap": 50
+    },
+    {
+     "driver": "RIC",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2022_abudhabi_R",
+   "season": 2022,
+   "track": "abudhabi",
+   "total_laps": 58,
+   "at_risk_laps_by_third": [
+    19,
+    19,
+    19
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1100,
+   "retirements": [
+    {
+     "driver": "ALO",
+     "after_lap": 27
+    },
+    {
+     "driver": "HAM",
+     "after_lap": 55
+    },
+    {
+     "driver": "LAT",
+     "after_lap": 55
+    }
+   ]
+  },
+  {
+   "session_id": "2023_bahrain_R",
+   "season": 2023,
+   "track": "bahrain",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    18,
+    19,
+    17
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 40,
+     "bin": 2,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.2733
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1038,
+   "retirements": [
+    {
+     "driver": "LEC",
+     "after_lap": 39
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 41
+    },
+    {
+     "driver": "PIA",
+     "after_lap": 13
+    }
+   ]
+  },
+  {
+   "session_id": "2023_saudiarabia_R",
+   "season": 2023,
+   "track": "saudiarabia",
+   "total_laps": 50,
+   "at_risk_laps_by_third": [
+    16,
+    13,
+    16
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 17,
+     "bin": 0,
+     "laps": 4,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.4059,
+      1.5044,
+      1.6823
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 924,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 27
+    },
+    {
+     "driver": "STR",
+     "after_lap": 16
+    }
+   ]
+  },
+  {
+   "session_id": "2023_australia_R",
+   "season": 2023,
+   "track": "australia",
+   "total_laps": 58,
+   "at_risk_laps_by_third": [
+    12,
+    19,
+    16
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 7,
+     "bin": 0,
+     "laps": 1,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1401
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 18,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2124,
+      1.2434
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 54,
+     "bin": 2,
+     "laps": 1,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1775
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 3,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 984,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 6
+    },
+    {
+     "driver": "DEV",
+     "after_lap": 56
+    },
+    {
+     "driver": "GAS",
+     "after_lap": 56
+    },
+    {
+     "driver": "LEC",
+     "after_lap": 1
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 52
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 56
+    },
+    {
+     "driver": "RUS",
+     "after_lap": 17
+    },
+    {
+     "driver": "SAR",
+     "after_lap": 56
+    }
+   ]
+  },
+  {
+   "session_id": "2023_azerbaijan_R",
+   "season": 2023,
+   "track": "azerbaijan",
+   "total_laps": 51,
+   "at_risk_laps_by_third": [
+    12,
+    17,
+    17
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 10,
+     "bin": 0,
+     "laps": 4,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.3816,
+      1.338,
+      1.5484
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 943,
+   "retirements": [
+    {
+     "driver": "DEV",
+     "after_lap": 9
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 36
+    }
+   ]
+  },
+  {
+   "session_id": "2023_miami_R",
+   "season": 2023,
+   "track": "miami",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    18,
+    19,
+    19
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1118,
+   "retirements": []
+  },
+  {
+   "session_id": "2023_monaco_R",
+   "season": 2023,
+   "track": "monaco",
+   "total_laps": 78,
+   "at_risk_laps_by_third": [
+    25,
+    26,
+    3
+   ],
+   "events": [],
+   "wet_laps": 24,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1060,
+   "retirements": [
+    {
+     "driver": "STR",
+     "after_lap": 53
+    }
+   ]
+  },
+  {
+   "session_id": "2023_spain_R",
+   "season": 2023,
+   "track": "spain",
+   "total_laps": 66,
+   "at_risk_laps_by_third": [
+    21,
+    22,
+    22
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1292,
+   "retirements": []
+  },
+  {
+   "session_id": "2023_canada_R",
+   "season": 2023,
+   "track": "canada",
+   "total_laps": 70,
+   "at_risk_laps_by_third": [
+    16,
+    23,
+    23
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 7,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0044,
+      1.2032
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 12,
+     "bin": 0,
+     "laps": 5,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1918,
+      1.716,
+      1.6085,
+      1.4871,
+      1.7398
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1298,
+   "retirements": [
+    {
+     "driver": "RUS",
+     "after_lap": 54
+    },
+    {
+     "driver": "SAR",
+     "after_lap": 6
+    }
+   ]
+  },
+  {
+   "session_id": "2023_austria_R",
+   "season": 2023,
+   "track": "austria",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    18,
+    24,
+    23
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 14,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.071,
+      1.3295
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 1334,
+   "retirements": [
+    {
+     "driver": "HUL",
+     "after_lap": 12
+    }
+   ]
+  },
+  {
+   "session_id": "2023_greatbritain_R",
+   "season": 2023,
+   "track": "greatbritain",
+   "total_laps": 52,
+   "at_risk_laps_by_third": [
+    17,
+    14,
+    13
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 32,
+     "bin": 1,
+     "laps": 7,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.001,
+      1.3913,
+      1.4268,
+      1.603,
+      1.6058,
+      1.5866,
+      1.5587
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 953,
+   "retirements": [
+    {
+     "driver": "GAS",
+     "after_lap": 46
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 31
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 9
+    }
+   ]
+  },
+  {
+   "session_id": "2023_hungary_R",
+   "season": 2023,
+   "track": "hungary",
+   "total_laps": 70,
+   "at_risk_laps_by_third": [
+    23,
+    23,
+    23
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1235,
+   "retirements": [
+    {
+     "driver": "GAS",
+     "after_lap": 1
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 2
+    },
+    {
+     "driver": "SAR",
+     "after_lap": 67
+    }
+   ]
+  },
+  {
+   "session_id": "2023_belgium_R",
+   "season": 2023,
+   "track": "belgium",
+   "total_laps": 44,
+   "at_risk_laps_by_third": [
+    14,
+    15,
+    14
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 798,
+   "retirements": [
+    {
+     "driver": "PIA",
+     "after_lap": 1
+    },
+    {
+     "driver": "SAI",
+     "after_lap": 23
+    }
+   ]
+  },
+  {
+   "session_id": "2023_netherlands_R",
+   "season": 2023,
+   "track": "netherlands",
+   "total_laps": 72,
+   "at_risk_laps_by_third": [
+    9,
+    24,
+    13
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 16,
+     "bin": 0,
+     "laps": 6,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1206,
+      1.5723,
+      1.6672,
+      1.5601,
+      1.5215,
+      1.6682
+     ]
+    }
+   ],
+   "wet_laps": 20,
+   "red_flag_laps": 2,
+   "events_on_wet_laps_excluded": 1,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 957,
+   "retirements": [
+    {
+     "driver": "LEC",
+     "after_lap": 41
+    },
+    {
+     "driver": "SAR",
+     "after_lap": 14
+    }
+   ]
+  },
+  {
+   "session_id": "2023_italy_R",
+   "season": 2023,
+   "track": "italy",
+   "total_laps": 51,
+   "at_risk_laps_by_third": [
+    16,
+    17,
+    17
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 938,
+   "retirements": [
+    {
+     "driver": "OCO",
+     "after_lap": 39
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2023_singapore_R",
+   "season": 2023,
+   "track": "singapore",
+   "total_laps": 62,
+   "at_risk_laps_by_third": [
+    19,
+    19,
+    17
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 20,
+     "bin": 0,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2003,
+      1.6115,
+      1.4966
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 43,
+     "bin": 2,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0014,
+      1.3959,
+      1.2252
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1070,
+   "retirements": [
+    {
+     "driver": "BOT",
+     "after_lap": 51
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 42
+    },
+    {
+     "driver": "RUS",
+     "after_lap": 61
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2023_japan_R",
+   "season": 2023,
+   "track": "japan",
+   "total_laps": 53,
+   "at_risk_laps_by_third": [
+    11,
+    18,
+    17
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 13,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0047,
+      1.2148
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 865,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 26
+    },
+    {
+     "driver": "BOT",
+     "after_lap": 7
+    },
+    {
+     "driver": "PER",
+     "after_lap": 15
+    },
+    {
+     "driver": "SAR",
+     "after_lap": 22
+    },
+    {
+     "driver": "STR",
+     "after_lap": 20
+    }
+   ]
+  },
+  {
+   "session_id": "2023_qatar_R",
+   "season": 2023,
+   "track": "qatar",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    14,
+    19,
+    19
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 989,
+   "retirements": [
+    {
+     "driver": "HAM",
+     "after_lap": 1
+    },
+    {
+     "driver": "SAR",
+     "after_lap": 40
+    }
+   ]
+  },
+  {
+   "session_id": "2023_unitedstates_R",
+   "season": 2023,
+   "track": "unitedstates",
+   "total_laps": 56,
+   "at_risk_laps_by_third": [
+    18,
+    19,
+    18
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 997,
+   "retirements": [
+    {
+     "driver": "ALO",
+     "after_lap": 49
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 6
+    },
+    {
+     "driver": "PIA",
+     "after_lap": 10
+    }
+   ]
+  },
+  {
+   "session_id": "2023_mexicocity_R",
+   "season": 2023,
+   "track": "mexicocity",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    21,
+    21,
+    23
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 4,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0013,
+      1.2515
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 33,
+     "bin": 1,
+     "laps": 1,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1891
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 1,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1265,
+   "retirements": [
+    {
+     "driver": "ALO",
+     "after_lap": 47
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 31
+    },
+    {
+     "driver": "PER",
+     "after_lap": 1
+    },
+    {
+     "driver": "STR",
+     "after_lap": 66
+    }
+   ]
+  },
+  {
+   "session_id": "2023_saopaulo_R",
+   "season": 2023,
+   "track": "saopaulo",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    21,
+    24,
+    23
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 1095,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 1
+    },
+    {
+     "driver": "BOT",
+     "after_lap": 39
+    },
+    {
+     "driver": "LEC",
+     "after_lap": 1
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 1
+    },
+    {
+     "driver": "RUS",
+     "after_lap": 57
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 22
+    }
+   ]
+  },
+  {
+   "session_id": "2023_lasvegas_R",
+   "season": 2023,
+   "track": "lasvegas",
+   "total_laps": 50,
+   "at_risk_laps_by_third": [
+    10,
+    14,
+    16
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 26,
+     "bin": 1,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.161,
+      1.6269,
+      1.6947
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 926,
+   "retirements": [
+    {
+     "driver": "HUL",
+     "after_lap": 45
+    },
+    {
+     "driver": "NOR",
+     "after_lap": 2
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 46
+    }
+   ]
+  },
+  {
+   "session_id": "2023_abudhabi_R",
+   "season": 2023,
+   "track": "abudhabi",
+   "total_laps": 58,
+   "at_risk_laps_by_third": [
+    19,
+    19,
+    19
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1138,
+   "retirements": [
+    {
+     "driver": "SAI",
+     "after_lap": 57
+    }
+   ]
+  },
+  {
+   "session_id": "2024_bahrain_R",
+   "season": 2024,
+   "track": "bahrain",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    18,
+    19,
+    19
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1109,
+   "retirements": []
+  },
+  {
+   "session_id": "2024_saudiarabia_R",
+   "season": 2024,
+   "track": "saudiarabia",
+   "total_laps": 50,
+   "at_risk_laps_by_third": [
+    13,
+    17,
+    16
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 7,
+     "bin": 0,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.3465,
+      1.8252,
+      1.7093
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 882,
+   "retirements": [
+    {
+     "driver": "GAS",
+     "after_lap": 1
+    },
+    {
+     "driver": "STR",
+     "after_lap": 5
+    }
+   ]
+  },
+  {
+   "session_id": "2024_australia_R",
+   "season": 2024,
+   "track": "australia",
+   "total_laps": 58,
+   "at_risk_laps_by_third": [
+    18,
+    19,
+    18
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 17,
+     "bin": 0,
+     "laps": 1,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.1888
+     ]
+    },
+    {
+     "kind": "VSC",
+     "start_lap": 57,
+     "bin": 2,
+     "laps": 2,
+     "reaches_finish": true,
+     "pace_multipliers": [
+      1.0069,
+      1.3764
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 980,
+   "retirements": [
+    {
+     "driver": "HAM",
+     "after_lap": 15
+    },
+    {
+     "driver": "RUS",
+     "after_lap": 56
+    },
+    {
+     "driver": "VER",
+     "after_lap": 4
+    }
+   ]
+  },
+  {
+   "session_id": "2024_japan_R",
+   "season": 2024,
+   "track": "japan",
+   "total_laps": 53,
+   "at_risk_laps_by_third": [
+    16,
+    18,
+    17
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 890,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 1
+    },
+    {
+     "driver": "RIC",
+     "after_lap": 1
+    },
+    {
+     "driver": "ZHO",
+     "after_lap": 12
+    }
+   ]
+  },
+  {
+   "session_id": "2024_china_R",
+   "season": 2024,
+   "track": "china",
+   "total_laps": 56,
+   "at_risk_laps_by_third": [
+    18,
+    8,
+    18
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 21,
+     "bin": 1,
+     "laps": 11,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0324,
+      1.3345,
+      1.312,
+      1.3409,
+      1.4228,
+      1.5763,
+      1.0989,
+      1.5277,
+      1.4807,
+      1.415,
+      1.4942
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1013,
+   "retirements": [
+    {
+     "driver": "BOT",
+     "after_lap": 19
+    },
+    {
+     "driver": "RIC",
+     "after_lap": 33
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 26
+    }
+   ]
+  },
+  {
+   "session_id": "2024_miami_R",
+   "season": 2024,
+   "track": "miami",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    18,
+    12,
+    19
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 22,
+     "bin": 1,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0001,
+      1.1562
+     ]
+    },
+    {
+     "kind": "SC",
+     "start_lap": 28,
+     "bin": 1,
+     "laps": 5,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0721,
+      1.5774,
+      1.3579,
+      1.112,
+      1.6931
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1091,
+   "retirements": [
+    {
+     "driver": "SAR",
+     "after_lap": 27
+    }
+   ]
+  },
+  {
+   "session_id": "2024_emiliaromagna_R",
+   "season": 2024,
+   "track": "emiliaromagna",
+   "total_laps": 63,
+   "at_risk_laps_by_third": [
+    20,
+    21,
+    21
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1219,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 51
+    }
+   ]
+  },
+  {
+   "session_id": "2024_monaco_R",
+   "season": 2024,
+   "track": "monaco",
+   "total_laps": 78,
+   "at_risk_laps_by_third": [
+    23,
+    26,
+    26
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 1,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1221,
+   "retirements": [
+    {
+     "driver": "HUL",
+     "after_lap": 1
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 1
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 1
+    },
+    {
+     "driver": "PER",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2024_canada_R",
+   "season": 2024,
+   "track": "canada",
+   "total_laps": 70,
+   "at_risk_laps_by_third": [
+    0,
+    2,
+    17
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 53,
+     "bin": 2,
+     "laps": 6,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0,
+      1.285,
+      1.5963,
+      1.5949,
+      1.5104,
+      1.7593
+     ]
+    }
+   ],
+   "wet_laps": 44,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 1,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 417,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 52
+    },
+    {
+     "driver": "PER",
+     "after_lap": 52
+    },
+    {
+     "driver": "SAI",
+     "after_lap": 53
+    }
+   ]
+  },
+  {
+   "session_id": "2024_spain_R",
+   "season": 2024,
+   "track": "spain",
+   "total_laps": 66,
+   "at_risk_laps_by_third": [
+    21,
+    22,
+    22
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1290,
+   "retirements": []
+  },
+  {
+   "session_id": "2024_austria_R",
+   "season": 2024,
+   "track": "austria",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    23,
+    24,
+    22
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 65,
+     "bin": 2,
+     "laps": 1,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.0077
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1386,
+   "retirements": [
+    {
+     "driver": "NOR",
+     "after_lap": 64
+    }
+   ]
+  },
+  {
+   "session_id": "2024_greatbritain_R",
+   "season": 2024,
+   "track": "greatbritain",
+   "total_laps": 52,
+   "at_risk_laps_by_third": [
+    17,
+    9,
+    13
+   ],
+   "events": [],
+   "wet_laps": 12,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 719,
+   "retirements": [
+    {
+     "driver": "GAS",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2024_hungary_R",
+   "season": 2024,
+   "track": "hungary",
+   "total_laps": 70,
+   "at_risk_laps_by_third": [
+    23,
+    23,
+    23
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1336,
+   "retirements": [
+    {
+     "driver": "GAS",
+     "after_lap": 33
+    }
+   ]
+  },
+  {
+   "session_id": "2024_belgium_R",
+   "season": 2024,
+   "track": "belgium",
+   "total_laps": 44,
+   "at_risk_laps_by_third": [
+    14,
+    15,
+    14
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 822,
+   "retirements": [
+    {
+     "driver": "ZHO",
+     "after_lap": 5
+    }
+   ]
+  },
+  {
+   "session_id": "2024_netherlands_R",
+   "season": 2024,
+   "track": "netherlands",
+   "total_laps": 72,
+   "at_risk_laps_by_third": [
+    23,
+    24,
+    24
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1406,
+   "retirements": []
+  },
+  {
+   "session_id": "2024_italy_R",
+   "season": 2024,
+   "track": "italy",
+   "total_laps": 53,
+   "at_risk_laps_by_third": [
+    17,
+    18,
+    17
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 989,
+   "retirements": [
+    {
+     "driver": "TSU",
+     "after_lap": 7
+    }
+   ]
+  },
+  {
+   "session_id": "2024_azerbaijan_R",
+   "season": 2024,
+   "track": "azerbaijan",
+   "total_laps": 51,
+   "at_risk_laps_by_third": [
+    16,
+    17,
+    16
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 50,
+     "bin": 2,
+     "laps": 2,
+     "reaches_finish": true,
+     "pace_multipliers": [
+      1.0508,
+      1.4265
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 955,
+   "retirements": [
+    {
+     "driver": "PER",
+     "after_lap": 49
+    },
+    {
+     "driver": "SAI",
+     "after_lap": 49
+    },
+    {
+     "driver": "STR",
+     "after_lap": 45
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 14
+    }
+   ]
+  },
+  {
+   "session_id": "2024_singapore_R",
+   "season": 2024,
+   "track": "singapore",
+   "total_laps": 62,
+   "at_risk_laps_by_third": [
+    20,
+    21,
+    20
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1159,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 15
+    },
+    {
+     "driver": "MAG",
+     "after_lap": 57
+    }
+   ]
+  },
+  {
+   "session_id": "2024_unitedstates_R",
+   "season": 2024,
+   "track": "unitedstates",
+   "total_laps": 56,
+   "at_risk_laps_by_third": [
+    15,
+    19,
+    18
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 3,
+     "bin": 0,
+     "laps": 3,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2297,
+      1.5161,
+      1.677
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1039,
+   "retirements": [
+    {
+     "driver": "HAM",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2024_mexicocity_R",
+   "season": 2024,
+   "track": "mexicocity",
+   "total_laps": 71,
+   "at_risk_laps_by_third": [
+    17,
+    24,
+    23
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 1198,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 1
+    },
+    {
+     "driver": "ALO",
+     "after_lap": 15
+    },
+    {
+     "driver": "TSU",
+     "after_lap": 1
+    }
+   ]
+  },
+  {
+   "session_id": "2024_saopaulo_R",
+   "season": 2024,
+   "track": "saopaulo",
+   "total_laps": 69,
+   "at_risk_laps_by_third": [
+    0,
+    0,
+    0
+   ],
+   "events": [],
+   "wet_laps": 69,
+   "red_flag_laps": 1,
+   "events_on_wet_laps_excluded": 3,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 0,
+   "retirements": []
+  },
+  {
+   "session_id": "2024_lasvegas_R",
+   "season": 2024,
+   "track": "lasvegas",
+   "total_laps": 50,
+   "at_risk_laps_by_third": [
+    16,
+    17,
+    16
+   ],
+   "events": [],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 920,
+   "retirements": [
+    {
+     "driver": "ALB",
+     "after_lap": 25
+    },
+    {
+     "driver": "GAS",
+     "after_lap": 15
+    }
+   ]
+  },
+  {
+   "session_id": "2024_qatar_R",
+   "season": 2024,
+   "track": "qatar",
+   "total_laps": 57,
+   "at_risk_laps_by_third": [
+    14,
+    16,
+    14
+   ],
+   "events": [
+    {
+     "kind": "SC",
+     "start_lap": 35,
+     "bin": 1,
+     "laps": 8,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.3959,
+      null,
+      null,
+      1.0,
+      1.7097,
+      1.188,
+      1.6264,
+      1.7705
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": true,
+   "dry_car_laps": 926,
+   "retirements": [
+    {
+     "driver": "COL",
+     "after_lap": 1
+    },
+    {
+     "driver": "HUL",
+     "after_lap": 39
+    },
+    {
+     "driver": "OCO",
+     "after_lap": 1
+    },
+    {
+     "driver": "PER",
+     "after_lap": 38
+    },
+    {
+     "driver": "STR",
+     "after_lap": 8
+    }
+   ]
+  },
+  {
+   "session_id": "2024_abudhabi_R",
+   "season": 2024,
+   "track": "abudhabi",
+   "total_laps": 58,
+   "at_risk_laps_by_third": [
+    17,
+    19,
+    19
+   ],
+   "events": [
+    {
+     "kind": "VSC",
+     "start_lap": 2,
+     "bin": 0,
+     "laps": 2,
+     "reaches_finish": false,
+     "pace_multipliers": [
+      1.2298,
+      1.1525
+     ]
+    }
+   ],
+   "wet_laps": 0,
+   "red_flag_laps": 0,
+   "events_on_wet_laps_excluded": 0,
+   "restarts_after_red_excluded": 0,
+   "lap1_flagged_excluded": false,
+   "dry_car_laps": 1018,
+   "retirements": [
+    {
+     "driver": "BOT",
+     "after_lap": 30
+    },
+    {
+     "driver": "COL",
+     "after_lap": 26
+    },
+    {
+     "driver": "LAW",
+     "after_lap": 55
+    },
+    {
+     "driver": "PER",
+     "after_lap": 1
+    }
+   ]
+  }
+ ]
+}

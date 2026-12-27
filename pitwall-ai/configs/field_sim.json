@@ -1,0 +1,21 @@
+{
+  "version": "field-v1-2026-11-09",
+  "follow_gap_s": 0.5,
+  "overtake_pace_advantage_s": 2.0,
+  "attacker_time_loss_s": 0.2,
+  "defender_time_loss_s": 0.4,
+  "sc_train_gap_s": 1.0,
+  "sc_close_per_lap_s": 30.0,
+  "points": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+  "search": {
+    "first_stop_window": null,
+    "max_stops": 2,
+    "top_by_time": 40,
+    "refine_top": 5,
+    "refine_radius": 3,
+    "max_simulations": 900
+  },
+  "sensitivity": {"pit_loss_shift_s": [-3.0, 3.0], "overtake_shift_s": [-0.3, 0.3]},
+  "parameter_source": "Prototype traffic parameters for Bahrain. overtake_pace_advantage_s is chosen by scripts.field_backtest on 2022-2024 hindsight replays (development seasons); the other values are uncalibrated assumptions. See reports/field_backtest.json.",
+  "scope": "Lap-by-lap crossing-time simulation of every classified car. Cars that catch another car need a pace advantage above the threshold to pass, otherwise they follow at follow_gap_s. Position changes through pit stops are free. SC laps forbid overtaking and close gaps toward a train; VSC laps forbid overtaking. No DRS trains, blue-flag losses, tyre warm-up, damage, penalties or random incidents."
+}
