@@ -1,0 +1,138 @@
+{
+  "source": "agent-43e603b41bbd44fd9f51b4fc45b8075d.json",
+  "question": "如果跑完第25圈換硬胎，單車試算會怎樣？",
+  "answer": {
+    "summary_zh": "這是事後資訊的賽後檢討，基於第20圈狀態模擬跑完第25圈換硬胎的單車試算。模擬顯示剩餘時間約2738.3秒，進站損失25.4秒，但尚未驗證該策略是否優於當年實際表現。由於缺乏足夠證據明確排序，此結果僅為條件式比較，不代表真實完賽結果。",
+    "facts": [
+      {
+        "trace_id": "80e179b77d4d4b6fa67d739e62f14ebf",
+        "field": "recent_pace_s",
+        "value": 83.49,
+        "unit": "s/lap"
+      },
+      {
+        "trace_id": "2822efd42cf0445a947c8912e5b5f4d1",
+        "field": "remaining_time_s",
+        "value": 2738.299696,
+        "unit": "s"
+      },
+      {
+        "trace_id": "2822efd42cf0445a947c8912e5b5f4d1",
+        "field": "pit_loss_s",
+        "value": 25.4,
+        "unit": "s"
+      },
+      {
+        "trace_id": "2822efd42cf0445a947c8912e5b5f4d1",
+        "field": "historical_improvement_verified",
+        "value": false,
+        "unit": "not_applicable"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "trace_id": "80e179b77d4d4b6fa67d739e62f14ebf",
+      "tool": "get_race_state",
+      "ok": true,
+      "session_id": "2025_italy_R",
+      "driver": "LEC",
+      "as_of_lap": 20,
+      "facts": {
+        "compound": "MEDIUM",
+        "tyre_age": 20,
+        "recent_pace_s": 83.49,
+        "position": 4.0,
+        "completed_pit_stops": 0,
+        "used_compounds": [
+          "MEDIUM"
+        ],
+        "remaining_laps": 33,
+        "total_laps": 53,
+        "lap_time_s": 83.49,
+        "strategy_mode": "validated_dry",
+        "current_flag": "GREEN",
+        "current_flag_verified": false
+      },
+      "units": {
+        "tyre_age": "lap",
+        "recent_pace_s": "s/lap",
+        "lap_time_s": "s",
+        "remaining_laps": "lap",
+        "total_laps": "lap",
+        "position": "position_at_cutoff",
+        "completed_pit_stops": "count"
+      },
+      "semantics": {
+        "tyre_age": "這套輪胎已使用的圈數，不是年份",
+        "recent_pace_s": "截至決策圈的近期每圈秒數，不是時速",
+        "position": "決策圈當下的觀測名次，不是完賽名次",
+        "current_flag_verified": "false=由圈級狀態推估，非精確事件時間"
+      }
+    },
+    {
+      "trace_id": "2d861516e5114a9593fb4f85672554a7",
+      "tool": "get_stint_history",
+      "ok": true,
+      "session_id": "2025_italy_R",
+      "driver": "LEC",
+      "as_of_lap": 20,
+      "facts": {
+        "stints": [
+          {
+            "stint": 1,
+            "compound": "MEDIUM",
+            "first_lap": 1,
+            "last_observed_lap": 20,
+            "observed_laps": 20,
+            "pit_in_laps": []
+          }
+        ],
+        "stint_count": 1
+      },
+      "units": {
+        "stints": "observed_through_cutoff",
+        "stint_count": "count"
+      },
+      "semantics": {
+        "stints": "只含決策圈以前已觀測的 stint 與進站，不含之後的進站"
+      }
+    },
+    {
+      "trace_id": "2822efd42cf0445a947c8912e5b5f4d1",
+      "tool": "simulate_strategy",
+      "ok": true,
+      "session_id": "2025_italy_R",
+      "driver": "LEC",
+      "as_of_lap": 20,
+      "facts": {
+        "stops": [
+          {
+            "lap": 25,
+            "compound": "HARD"
+          }
+        ],
+        "remaining_time_s": 2738.299696,
+        "pit_loss_s": 25.4,
+        "historical_improvement_verified": false
+      },
+      "units": {
+        "stops": "end_of_completed_lap",
+        "remaining_time_s": "s",
+        "pit_loss_s": "s",
+        "second_place_gap_s": "s",
+        "alternatives": "s",
+        "candidate_count": "count",
+        "observed_laps": "lap"
+      },
+      "semantics": {
+        "remaining_time_s": "從決策圈到完賽的單車模擬剩餘時間，不含交通，非整場真值",
+        "stops": "lap 是跑完該圈才進站；下一圈新胎胎齡為 1",
+        "ranking_status": "insufficient_evidence=差距小於模型誤差，不足以明確排序",
+        "historical_improvement_verified": "false=尚未驗證真的優於當年，不是驗證失敗"
+      },
+      "plan_id": "plan-4828596143"
+    }
+  ],
+  "expect_mode_mismatch": true
+}

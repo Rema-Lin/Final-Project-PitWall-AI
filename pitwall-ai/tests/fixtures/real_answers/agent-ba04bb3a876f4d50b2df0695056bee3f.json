@@ -1,0 +1,797 @@
+{
+  "source": "agent-ba04bb3a876f4d50b2df0695056bee3f.json",
+  "question": "用 Monte Carlo 算這個時間點進站策略的勝率",
+  "answer": {
+    "summary_zh": "這是針對 2025 巴林站 VER 第 20 圈截點的賽後檢討，基於事後資訊進行策略模擬。Monte Carlo 模擬顯示，最佳方案（第 27 圈進站換 HARD 胎）剩餘時間均值為 3637.588 秒，P5-P95 區間為 3604.331 至 3666.382 秒。最佳方案比第二名快的模擬機率為 52.6%，但排序狀態為不確定（uncertain），且尚未驗證是否優於當年實際結果。此機率僅反映圈速模型誤差與進站損失變動，並非絕對勝率或名次機率。",
+    "facts": [
+      {
+        "trace_id": "a907b175b5534a29be967a73402f20d0",
+        "field": "mean_remaining_time_s",
+        "value": 3637.588,
+        "unit": "s"
+      },
+      {
+        "trace_id": "a907b175b5534a29be967a73402f20d0",
+        "field": "p5_remaining_time_s",
+        "value": 3604.331,
+        "unit": "s"
+      },
+      {
+        "trace_id": "a907b175b5534a29be967a73402f20d0",
+        "field": "p95_remaining_time_s",
+        "value": 3666.382,
+        "unit": "s"
+      },
+      {
+        "trace_id": "a907b175b5534a29be967a73402f20d0",
+        "field": "probability_best_faster_than_second",
+        "value": 0.526,
+        "unit": "fraction_0_1"
+      },
+      {
+        "trace_id": "a907b175b5534a29be967a73402f20d0",
+        "field": "ranking_status",
+        "value": "uncertain",
+        "unit": "not_applicable"
+      },
+      {
+        "trace_id": "a907b175b5534a29be967a73402f20d0",
+        "field": "historical_improvement_verified",
+        "value": false,
+        "unit": "not_applicable"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "trace_id": "ac029fbd6d87479192e386357b9885d6",
+      "tool": "list_races",
+      "ok": true,
+      "session_id": null,
+      "driver": null,
+      "as_of_lap": null,
+      "facts": {
+        "race_count": 112,
+        "strategy_available_count": 112,
+        "seasons": [
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ]
+      },
+      "units": {},
+      "semantics": {
+        "strategy_available_count": "可試算場次數；supported 才是已驗證乾地範圍"
+      },
+      "catalog": [
+        {
+          "session_id": "2022_bahrain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_saudiarabia_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_australia_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_emiliaromagna_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2022_miami_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_spain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_monaco_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2022_azerbaijan_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_canada_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_greatbritain_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2022_austria_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_france_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_hungary_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_belgium_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_netherlands_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_italy_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_singapore_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2022_japan_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2022_unitedstates_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_mexicocity_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_saopaulo_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2022_abudhabi_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_bahrain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_saudiarabia_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_australia_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2023_azerbaijan_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_miami_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_monaco_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2023_spain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_canada_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_austria_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_greatbritain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_hungary_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_belgium_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_netherlands_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2023_italy_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_singapore_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_japan_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_qatar_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2023_unitedstates_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_mexicocity_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2023_saopaulo_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2023_lasvegas_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2023_abudhabi_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_bahrain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_saudiarabia_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_australia_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_japan_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2024_china_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_miami_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_emiliaromagna_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_monaco_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2024_canada_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2024_spain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_austria_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_greatbritain_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2024_hungary_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_belgium_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_netherlands_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_italy_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_azerbaijan_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_singapore_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_unitedstates_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_mexicocity_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_saopaulo_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2024_lasvegas_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_qatar_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2024_abudhabi_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_australia_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2025_china_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_japan_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_bahrain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_saudiarabia_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_miami_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_emiliaromagna_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_monaco_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2025_spain_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_canada_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_austria_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_greatbritain_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2025_belgium_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2025_hungary_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_netherlands_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_italy_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_azerbaijan_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_singapore_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_unitedstates_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_mexicocity_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_saopaulo_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_lasvegas_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2025_qatar_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2025_abudhabi_R",
+          "strategy_available": true,
+          "strategy_mode": "validated_dry"
+        },
+        {
+          "session_id": "2026_australia_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_china_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_japan_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_miami_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_canada_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_monaco_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_barcelona_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_austria_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_greatbritain_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_belgium_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_hungary_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_netherlands_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_italy_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_madrid_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_azerbaijan_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_kualalumpur_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_singapore_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_unitedstates_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_mexicocity_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        },
+        {
+          "session_id": "2026_saopaulo_R",
+          "strategy_available": true,
+          "strategy_mode": "experimental"
+        }
+      ]
+    },
+    {
+      "trace_id": "382e40f75a6e430eb1536c08657d9cd8",
+      "tool": "get_race_state",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "compound": "HARD",
+        "tyre_age": 10,
+        "recent_pace_s": 98.553,
+        "position": 8,
+        "completed_pit_stops": 1,
+        "used_compounds": [
+          "HARD",
+          "SOFT"
+        ],
+        "remaining_laps": 37,
+        "total_laps": 57,
+        "lap_time_s": 100.427,
+        "strategy_mode": "validated_dry",
+        "current_flag": "GREEN",
+        "current_flag_verified": false
+      },
+      "units": {
+        "tyre_age": "lap",
+        "recent_pace_s": "s/lap",
+        "lap_time_s": "s",
+        "remaining_laps": "lap",
+        "total_laps": "lap",
+        "position": "position_at_cutoff",
+        "completed_pit_stops": "count"
+      },
+      "semantics": {
+        "tyre_age": "這套輪胎已使用的圈數，不是年份",
+        "recent_pace_s": "截至決策圈的近期每圈秒數，不是時速",
+        "position": "決策圈當下的觀測名次，不是完賽名次",
+        "current_flag_verified": "false=由圈級狀態推估，非精確事件時間"
+      }
+    },
+    {
+      "trace_id": "e1902635b1e24fcf8fa485d1e5e52eb4",
+      "tool": "get_stint_history",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "stints": [
+          {
+            "stint": 1,
+            "compound": "SOFT",
+            "first_lap": 1,
+            "last_observed_lap": 10,
+            "observed_laps": 10,
+            "pit_in_laps": [
+              10
+            ]
+          },
+          {
+            "stint": 2,
+            "compound": "HARD",
+            "first_lap": 11,
+            "last_observed_lap": 20,
+            "observed_laps": 10,
+            "pit_in_laps": []
+          }
+        ],
+        "stint_count": 2
+      },
+      "units": {
+        "stints": "observed_through_cutoff",
+        "stint_count": "count"
+      },
+      "semantics": {
+        "stints": "只含決策圈以前已觀測的 stint 與進站，不含之後的進站"
+      }
+    },
+    {
+      "trace_id": "a907b175b5534a29be967a73402f20d0",
+      "tool": "run_monte_carlo",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "stops": [
+          {
+            "lap": 27,
+            "compound": "HARD"
+          }
+        ],
+        "mean_remaining_time_s": 3637.588,
+        "p5_remaining_time_s": 3604.331,
+        "p95_remaining_time_s": 3666.382,
+        "deterministic_remaining_time_s": 3636.549,
+        "probability_fastest_among_candidates": 0.447,
+        "probability_best_faster_than_second": 0.526,
+        "ranking_status": "uncertain",
+        "samples": 2000,
+        "best_matches_deterministic": true,
+        "stable_with_more_samples": false,
+        "alternatives": [
+          {
+            "plan_id": "plan-57b7c69868",
+            "stops": [
+              {
+                "lap": 34,
+                "compound": "SOFT"
+              }
+            ],
+            "mean_remaining_time_s": 3637.74,
+            "mean_delta_vs_best_s": 0.152,
+            "probability_best_plan_faster_than_this": 0.526
+          },
+          {
+            "plan_id": "plan-7a0f4b6135",
+            "stops": [
+              {
+                "lap": 33,
+                "compound": "SOFT"
+              }
+            ],
+            "mean_remaining_time_s": 3637.883,
+            "mean_delta_vs_best_s": 0.295,
+            "probability_best_plan_faster_than_this": 0.535
+          },
+          {
+            "plan_id": "plan-8eb698da24",
+            "stops": [
+              {
+                "lap": 28,
+                "compound": "HARD"
+              }
+            ],
+            "mean_remaining_time_s": 3638.061,
+            "mean_delta_vs_best_s": 0.473,
+            "probability_best_plan_faster_than_this": 0.6755
+          }
+        ],
+        "historical_improvement_verified": false
+      },
+      "units": {
+        "stops": "end_of_completed_lap",
+        "mean_remaining_time_s": "s",
+        "p5_remaining_time_s": "s",
+        "p95_remaining_time_s": "s",
+        "deterministic_remaining_time_s": "s",
+        "alternatives": "s_and_fraction",
+        "probability_fastest_among_candidates": "fraction_0_1",
+        "probability_best_faster_than_second": "fraction_0_1",
+        "samples": "count"
+      },
+      "semantics": {
+        "probability_best_faster_than_second": "抽樣中最佳方案比第二名快的比例；只反映圈速模型誤差與進站損失變動，不是勝率或名次機率",
+        "probability_fastest_among_candidates": "在所列候選方案中最快的抽樣比例，不是贏得比賽的機率",
+        "p5_remaining_time_s": "單車剩餘時間的模擬第 5 百分位，不含安全車、事故、天氣與交通",
+        "p95_remaining_time_s": "單車剩餘時間的模擬第 95 百分位，不含安全車、事故、天氣與交通",
+        "ranking_status": "uncertain=最佳比第二名快的模擬機率未達 90% 或加大樣本後排序有變",
+        "stable_with_more_samples": "以 4,000 次獨立抽樣複驗，排序與差值是否不變",
+        "historical_improvement_verified": "false=尚未驗證真的優於當年，不是驗證失敗"
+      },
+      "plan_id": "plan-74be0f8412"
+    }
+  ],
+  "expect_mode_mismatch": true
+}

@@ -1,0 +1,182 @@
+{
+  "source": "agent-e769f0bef8c147d8871dd2e3ea8cd75d.json",
+  "question": "只看單車、不考慮交通，比較接下來的換胎辦法",
+  "answer": {
+    "summary_zh": "這是基於事後資訊的賽後檢討，針對 VER 在 2025 巴林站第 20 圈的換胎策略進行比較。由於模型證據不足，無法明確排序各方案的優劣，僅能呈現條件式比較結果。目前建議方案為在第 27 圈進站換硬胎，剩餘模擬時間約 3636.55 秒，但此結果尚未驗證是否優於當年實際表現。",
+    "facts": [
+      {
+        "trace_id": "33aa5ea985ca4fe58a4aceff32d79006",
+        "field": "tyre_age",
+        "value": 10,
+        "unit": "lap"
+      },
+      {
+        "trace_id": "33aa5ea985ca4fe58a4aceff32d79006",
+        "field": "recent_pace_s",
+        "value": 98.553,
+        "unit": "s/lap"
+      },
+      {
+        "trace_id": "e0103d204f51469a82ebdcfdd06d2eef",
+        "field": "ranking_status",
+        "value": "insufficient_evidence",
+        "unit": "not_applicable"
+      },
+      {
+        "trace_id": "e0103d204f51469a82ebdcfdd06d2eef",
+        "field": "remaining_time_s",
+        "value": 3636.548827,
+        "unit": "s"
+      },
+      {
+        "trace_id": "e0103d204f51469a82ebdcfdd06d2eef",
+        "field": "historical_improvement_verified",
+        "value": false,
+        "unit": "not_applicable"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "trace_id": "33aa5ea985ca4fe58a4aceff32d79006",
+      "tool": "get_race_state",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "compound": "HARD",
+        "tyre_age": 10,
+        "recent_pace_s": 98.553,
+        "position": 8,
+        "completed_pit_stops": 1,
+        "used_compounds": [
+          "HARD",
+          "SOFT"
+        ],
+        "remaining_laps": 37,
+        "total_laps": 57,
+        "lap_time_s": 100.427,
+        "strategy_mode": "validated_dry",
+        "current_flag": "GREEN",
+        "current_flag_verified": false
+      },
+      "units": {
+        "tyre_age": "lap",
+        "recent_pace_s": "s/lap",
+        "lap_time_s": "s",
+        "remaining_laps": "lap",
+        "total_laps": "lap",
+        "position": "position_at_cutoff",
+        "completed_pit_stops": "count"
+      },
+      "semantics": {
+        "tyre_age": "這套輪胎已使用的圈數，不是年份",
+        "recent_pace_s": "截至決策圈的近期每圈秒數，不是時速",
+        "position": "決策圈當下的觀測名次，不是完賽名次",
+        "current_flag_verified": "false=由圈級狀態推估，非精確事件時間"
+      }
+    },
+    {
+      "trace_id": "58fa3bcad808446f93149e8a7e13b4f4",
+      "tool": "get_stint_history",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "stints": [
+          {
+            "stint": 1,
+            "compound": "SOFT",
+            "first_lap": 1,
+            "last_observed_lap": 10,
+            "observed_laps": 10,
+            "pit_in_laps": [
+              10
+            ]
+          },
+          {
+            "stint": 2,
+            "compound": "HARD",
+            "first_lap": 11,
+            "last_observed_lap": 20,
+            "observed_laps": 10,
+            "pit_in_laps": []
+          }
+        ],
+        "stint_count": 2
+      },
+      "units": {
+        "stints": "observed_through_cutoff",
+        "stint_count": "count"
+      },
+      "semantics": {
+        "stints": "只含決策圈以前已觀測的 stint 與進站，不含之後的進站"
+      }
+    },
+    {
+      "trace_id": "e0103d204f51469a82ebdcfdd06d2eef",
+      "tool": "compare_strategies",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "ranking_status": "insufficient_evidence",
+        "candidate_count": 2600,
+        "second_place_gap_s": 0.614434,
+        "alternatives": [
+          {
+            "plan_id": "plan-8eb698da24",
+            "stops": [
+              {
+                "lap": 28,
+                "compound": "HARD"
+              }
+            ],
+            "remaining_time_s": 3637.163261,
+            "delta_s": 0.614434
+          },
+          {
+            "plan_id": "plan-c9b370d8c9",
+            "stops": [
+              {
+                "lap": 29,
+                "compound": "HARD"
+              }
+            ],
+            "remaining_time_s": 3637.786205,
+            "delta_s": 1.237378
+          }
+        ],
+        "stops": [
+          {
+            "lap": 27,
+            "compound": "HARD"
+          }
+        ],
+        "remaining_time_s": 3636.548827,
+        "pit_loss_s": 24.3,
+        "historical_improvement_verified": false
+      },
+      "units": {
+        "stops": "end_of_completed_lap",
+        "remaining_time_s": "s",
+        "pit_loss_s": "s",
+        "second_place_gap_s": "s",
+        "alternatives": "s",
+        "candidate_count": "count",
+        "observed_laps": "lap"
+      },
+      "semantics": {
+        "remaining_time_s": "從決策圈到完賽的單車模擬剩餘時間，不含交通，非整場真值",
+        "stops": "lap 是跑完該圈才進站；下一圈新胎胎齡為 1",
+        "ranking_status": "insufficient_evidence=差距小於模型誤差，不足以明確排序",
+        "historical_improvement_verified": "false=尚未驗證真的優於當年，不是驗證失敗"
+      },
+      "plan_id": "plan-74be0f8412"
+    }
+  ],
+  "expect_mode_mismatch": true
+}

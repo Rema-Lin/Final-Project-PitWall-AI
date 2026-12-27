@@ -1,0 +1,178 @@
+{
+  "source": "agent-8e9dadedaf8b40ada09e412a13b422e0.json",
+  "question": "做賽後檢討：用對手後來實際的進站，含交通最快的策略是什麼？",
+  "answer": {
+    "summary_zh": "含全場交通的模擬：跑完第 32 圈換硬胎，從決策圈到完賽約 3760.685 秒，其中交通損失 0.0 秒。這是賽後檢討，使用了對手之後的實際進站資料，不是當時可做的決策。這是模擬，尚未驗證優於當年實際策略。",
+    "facts": [
+      {
+        "trace_id": "02c705afbcf04dc1b7183cc5361cbb8c",
+        "field": "stops",
+        "value": [
+          {
+            "lap": 32,
+            "compound": "HARD"
+          }
+        ],
+        "unit": "end_of_completed_lap"
+      },
+      {
+        "trace_id": "02c705afbcf04dc1b7183cc5361cbb8c",
+        "field": "race_time_from_cutoff_s",
+        "value": 3760.685,
+        "unit": "s"
+      },
+      {
+        "trace_id": "02c705afbcf04dc1b7183cc5361cbb8c",
+        "field": "traffic_loss_s",
+        "value": 0.0,
+        "unit": "s"
+      },
+      {
+        "trace_id": "02c705afbcf04dc1b7183cc5361cbb8c",
+        "field": "mode",
+        "value": "hindsight_review",
+        "unit": "not_applicable"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "trace_id": "f81ead9ba1fb4ca78cfd459b32b9da9f",
+      "tool": "get_race_state",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "compound": "HARD",
+        "tyre_age": 10,
+        "recent_pace_s": 98.553,
+        "position": 8,
+        "completed_pit_stops": 1,
+        "used_compounds": [
+          "HARD",
+          "SOFT"
+        ],
+        "remaining_laps": 37,
+        "total_laps": 57,
+        "lap_time_s": 100.427,
+        "strategy_mode": "validated_dry",
+        "current_flag": "GREEN",
+        "current_flag_verified": true
+      },
+      "units": {
+        "tyre_age": "lap",
+        "recent_pace_s": "s/lap",
+        "lap_time_s": "s",
+        "remaining_laps": "lap",
+        "total_laps": "lap",
+        "position": "position_at_cutoff",
+        "completed_pit_stops": "count"
+      },
+      "semantics": {
+        "tyre_age": "這套輪胎已使用的圈數，不是年份",
+        "recent_pace_s": "截至決策圈的近期每圈秒數，不是時速",
+        "position": "決策圈當下的觀測名次，不是完賽名次",
+        "current_flag_verified": "false=由圈級狀態推估，非精確事件時間"
+      }
+    },
+    {
+      "trace_id": "4f37643be7aa44ad8547faee87e989d2",
+      "tool": "get_stint_history",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "stints": [
+          {
+            "stint": 1,
+            "compound": "SOFT",
+            "first_lap": 1,
+            "last_observed_lap": 10,
+            "observed_laps": 10,
+            "pit_in_laps": [
+              10
+            ]
+          },
+          {
+            "stint": 2,
+            "compound": "HARD",
+            "first_lap": 11,
+            "last_observed_lap": 20,
+            "observed_laps": 10,
+            "pit_in_laps": []
+          }
+        ],
+        "stint_count": 2
+      },
+      "units": {
+        "stints": "observed_through_cutoff",
+        "stint_count": "count"
+      },
+      "semantics": {
+        "stints": "只含決策圈以前已觀測的 stint 與進站，不含之後的進站"
+      }
+    },
+    {
+      "trace_id": "02c705afbcf04dc1b7183cc5361cbb8c",
+      "tool": "optimize_race_time",
+      "ok": true,
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "as_of_lap": 20,
+      "facts": {
+        "stops": [
+          {
+            "lap": 32,
+            "compound": "HARD"
+          }
+        ],
+        "race_time_from_cutoff_s": 3760.685,
+        "pure_model_time_s": 3785.279,
+        "pit_loss_s": 14.58,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -24.595,
+        "position": 8,
+        "gap_ahead_s": 3.089,
+        "saving_vs_time_best_s": 10.629,
+        "mode": "hindsight_review",
+        "field_complete": true,
+        "excluded_car_count": 0,
+        "historical_improvement_verified": false,
+        "ranking_status": "clear",
+        "minimum_sensitivity_margin_s": 8.214,
+        "base_second_best_gap_s": 10.629,
+        "strategy_mode": "validated_dry"
+      },
+      "units": {
+        "stops": "end_of_completed_lap",
+        "race_time_from_cutoff_s": "s",
+        "pure_model_time_s": "s",
+        "pit_loss_s": "s",
+        "traffic_loss_s": "s",
+        "sc_bunching_s": "s",
+        "gap_ahead_s": "s",
+        "saving_vs_time_best_s": "s",
+        "delta_vs_time_best_s": "s",
+        "minimum_sensitivity_margin_s": "s",
+        "base_second_best_gap_s": "s",
+        "position": "reference_position",
+        "excluded_car_count": "count"
+      },
+      "semantics": {
+        "race_time_from_cutoff_s": "從決策圈到完賽、含交通損失的模擬時間，不是真實結果",
+        "sc_bunching_s": "安全車收攏車距造成的時間差；工具已計算，負數代表模擬時間縮短，不要自行相減",
+        "gap_ahead_s": "模擬完賽時與前車的時間差，不是出站時的車距",
+        "position": "模擬完賽參考名次，不是歷史名次或發車位",
+        "base_second_best_gap_s": "基準參數下與次佳方案的差距，不可代替所有敏感度情境",
+        "minimum_sensitivity_margin_s": "所列敏感度情境中的最小領先秒數",
+        "mode": "hindsight_review 使用對手之後的實際資料，只能賽後檢討；decision_time 才是當時可得資訊",
+        "field_complete": "false=部分車輛狀態未知而被排除，名次與交通為條件式比較",
+        "historical_improvement_verified": "false=尚未驗證，不是驗證失敗"
+      },
+      "plan_id": "plan-07387b7a19"
+    }
+  ],
+  "expect_mode_mismatch": false
+}
