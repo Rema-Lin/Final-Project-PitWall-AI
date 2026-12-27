@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "problems": [],
+  "checked_at_utc": "2026-11-13T02:52:22.680745+00:00",
+  "inspector": "@modelcontextprotocol/inspector@2.13.0 (official)",
+  "server": "python -m mcp_server.server (stdio)",
+  "config": "configs\\mcp_inspector.json",
+  "cli": {
+    "tools": [
+      "compare_strategies",
+      "get_race_state",
+      "get_stint_history",
+      "list_races",
+      "optimize_race_time",
+      "predict_lap_times",
+      "render_scenario",
+      "run_field_monte_carlo",
+      "run_monte_carlo",
+      "simulate_field",
+      "simulate_strategy"
+    ],
+    "tool_count": 11,
+    "strict_schema_exit_code": 0,
+    "strict_schema_stderr": "",
+    "resources": [
+      "pitwall://races",
+      "pitwall://model-evaluation",
+      "pitwall://rules",
+      "pitwall://skills"
+    ],
+    "prompts": [
+      "race_engineer_briefing"
+    ],
+    "field_monte_carlo_via_inspector": {
+      "samples": 200,
+      "ranking_status": "uncertain",
+      "probability_best_faster_than_second": 0.53,
+      "best_plan_id": "plan-40ba73dfd7"
+    },
+    "elapsed_s": {
+      "tools_list": 3.53,
+      "get_race_state": 3.27,
+      "run_monte_carlo": 3.72,
+      "run_field_monte_carlo": 6.12,
+      "rejected_future_lap": 3.09,
+      "resources_list": 2.96,
+      "resources_read_skills": 3.01,
+      "prompts_list": 2.93,
+      "prompts_get": 3.18
+    }
+  },
+  "web": {
+    "connect_seconds": 2.4,
+    "server_name": true,
+    "protocol": "MCP 2025-11-25",
+    "tools_listed_in_ui": [
+      "compare_strategies",
+      "get_race_state",
+      "get_stint_history",
+      "list_races",
+      "optimize_race_time",
+      "predict_lap_times",
+      "render_scenario",
+      "run_field_monte_carlo",
+      "run_monte_carlo",
+      "simulate_field",
+      "simulate_strategy"
+    ],
+    "get_race_state": {
+      "tool": "get_race_state",
+      "arguments": {
+        "Session Id": "2025_bahrain_R",
+        "Driver": "VER",
+        "As Of Lap": "20"
+      },
+      "seconds": 1.8
+    },
+    "run_field_monte_carlo": {
+      "tool": "run_field_monte_carlo",
+      "arguments": {
+        "Session Id": "2025_bahrain_R",
+        "Driver": "VER",
+        "As Of Lap": "20",
+        "Samples": 200
+      },
+      "seconds": 4.7
+    },
+    "resources_page": [
+      "Servers",
+      "Tools",
+      "Prompts",
+      "Resources",
+      "Paginated",
+      "URIs (4)",
+      "available_races",
+      "model_evaluation",
+      "rules",
+      "skill_catalog",
+      "Templates (0)",
+      "Protocol",
+      "Console",
+      "Clear",
+      "Export"
+    ],
+    "resource_read": "pitwall://skills",
+    "prompt_page": [
+      "Servers",
+      "Tools",
+      "Prompts",
+      "Resources",
+      "Paginated",
+      "race_engineer_briefingEvidence-first briefing temp",
+      "session_id *",
+      "driver *",
+      "as_of_lap *",
+      "Get Prompt",
+      "Protocol",
+      "Console",
+      "Clear",
+      "Export"
+    ],
+    "prompt_get": "race_engineer_briefing",
+    "console_errors": []
+  },
+  "screenshots": [
+    {
+      "file": "01_connected.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "02_tools_list.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "03_tool_get_race_state.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "04_tool_run_field_monte_carlo.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "05_resource_skills.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "06_prompt_briefing.png",
+      "selector": null,
+      "box": null
+    }
+  ],
+  "web_workaround": "FlushRelay adds SSE ': keepalive' comments because this machine holds back the first chunk of streamed browser responses; nothing else is changed.",
+  "elapsed_s": 54.7
+}

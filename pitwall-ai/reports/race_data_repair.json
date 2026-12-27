@@ -1,0 +1,19 @@
+{
+  "version": "race-integrity-v1",
+  "sessions": [
+    {
+      "session_id": "2026_qatar_R",
+      "changed": false,
+      "removed_this_run": [],
+      "observed_total_laps": 57,
+      "scheduled_laps": 57,
+      "decision_total_laps": 57,
+      "official_verified": true,
+      "processed_sha256_before": "7ec36a48bd059a9ca26631fb4b843ceb9f7227b2756f6744eb7123963c4ed7e3",
+      "processed_sha256_after": "7ec36a48bd059a9ca26631fb4b843ceb9f7227b2756f6744eb7123963c4ed7e3"
+    }
+  ],
+  "raw_timing_preserved": true,
+  "models_retrained": false,
+  "note": "Existing model/backtest reports predate repaired data; no accuracy claim is recomputed by this repair."
+}

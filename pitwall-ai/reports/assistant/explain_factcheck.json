@@ -1,0 +1,101 @@
+{
+ "checked_at": "2026-12-23",
+ "source": "reports/assistant/eval_frozen.json",
+ "method": "沒看過系統的代理，用每圈資料、賽會訊息與官方賽果逐句核對；主要錯處另外抽查過。",
+ "ai": {
+  "questions": 17,
+  "sentences": 30,
+  "supported": 20,
+  "unsupported": 7,
+  "misleading": 3
+ },
+ "key_facts": {
+  "total": 54,
+  "ai": 22,
+  "program": 10,
+  "both": 24,
+  "strict": {
+   "ai": 16,
+   "program": 8,
+   "both": 18
+  },
+  "note": "寬鬆：主要意思有講到就算；嚴格：進站、名次、結果都要講到。"
+ },
+ "passed": false,
+ "unsupported": [
+  {
+   "id": "E05",
+   "text": "紀錄上 COL 沒有掉名次，是進 4 名。",
+   "record": "只有第 9–13 圈是這樣；之後從第 2 掉到第 10 完賽。",
+   "from_program": true
+  },
+  {
+   "id": "E06",
+   "text": "其中 3 台當時還沒換胎。",
+   "record": "VER、SAI、ANT 第 7 圈都換過，只有 NOR 還沒。",
+   "from_program": true
+  },
+  {
+   "id": "E11",
+   "text": "僅跑了 2 圈就在第 55 圈再進站",
+   "record": "第 54 圈換上，第 55 圈換下，只跑 1 圈；2 是胎齡。",
+   "from_program": false
+  },
+  {
+   "id": "E12",
+   "text": "紀錄上名次沒有變。",
+   "record": "只有第 1–3 圈是這樣；NOR 從第 5 到冠軍。",
+   "from_program": true
+  },
+  {
+   "id": "E18",
+   "text": "其中 1 台當時還沒換胎。",
+   "record": "VER 第 6 圈、ANT 第 26 圈都換過。",
+   "from_program": true
+  },
+  {
+   "id": "E20",
+   "text": "等於沒有損失時間。",
+   "record": "領先 RUS 從 22.7 秒變 2.9 秒。",
+   "from_program": false
+  },
+  {
+   "id": "E20",
+   "text": "HAM 靠虛擬安全車期間的第三次進站保住了位置。",
+   "record": "紀錄只有前後都第 1，看不出原因。",
+   "from_program": false
+  }
+ ],
+ "misleading": [
+  {
+   "id": "E07",
+   "text": "第 23 圈虛擬安全車期間 NOR 沒有進站，從第 4 變第 3。",
+   "record": "是 VER 進站讓出來的，那時虛擬安全車已結束。"
+  },
+  {
+   "id": "E09",
+   "text": "SAI 第 39 圈進站後 LEC 前進 1 名，第 40 圈結束排第 1",
+   "record": "LEC 第 38 圈本來就是第 1。"
+  },
+  {
+   "id": "E14",
+   "text": "RUS 在第 30–32 圈安全車期間沒有進站，從第 4 掉到第 5。",
+   "record": "超過他的 NOR 那時也沒進站。"
+  }
+ ],
+ "program_answer": {
+  "unsupported": 8,
+  "misleading": 2,
+  "fixed_after": [
+   "還沒換胎：改成前面都沒換過才這樣說（E13、E17、E18）",
+   "更正句補上是哪幾圈（E05、E12）",
+   "跑到第幾名不再當成完賽名次更正（E05）",
+   "2026 年四場的紅旗訊息沒認出來，寫成安全車（E04）",
+   "進維修道那圈的名次交換不再算賽道超車（E09）",
+   "比較兩位車手時補上最後一次換位（E12）"
+  ],
+  "not_fixed": [
+   "E04：沒提到使用者問的第 43 圈進站"
+  ]
+ }
+}

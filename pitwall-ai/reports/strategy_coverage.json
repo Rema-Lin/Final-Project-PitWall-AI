@@ -1,0 +1,1363 @@
+{
+  "races": 113,
+  "tracks": 28,
+  "available": 113,
+  "sessions": [
+    {
+      "session_id": "2022_bahrain_R",
+      "track": "bahrain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_saudiarabia_R",
+      "track": "saudiarabia",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_australia_R",
+      "track": "australia",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_emiliaromagna_R",
+      "track": "emiliaromagna",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 21,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_miami_R",
+      "track": "miami",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_spain_R",
+      "track": "spain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_monaco_R",
+      "track": "monaco",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒；紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 17,
+        "compound": "WET",
+        "pace_basis": "recent_wet_laps"
+      }
+    },
+    {
+      "session_id": "2022_azerbaijan_R",
+      "track": "azerbaijan",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_canada_R",
+      "track": "canada",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_greatbritain_R",
+      "track": "greatbritain",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_austria_R",
+      "track": "austria",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 16,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_france_R",
+      "track": "france",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_hungary_R",
+      "track": "hungary",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_belgium_R",
+      "track": "belgium",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_netherlands_R",
+      "track": "netherlands",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_italy_R",
+      "track": "italy",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_singapore_R",
+      "track": "singapore",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "INTERMEDIATE",
+        "pace_basis": "recent_wet_laps"
+      }
+    },
+    {
+      "session_id": "2022_japan_R",
+      "track": "japan",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒；紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "INTERMEDIATE",
+        "pace_basis": "recent_wet_laps"
+      }
+    },
+    {
+      "session_id": "2022_unitedstates_R",
+      "track": "unitedstates",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_mexicocity_R",
+      "track": "mexicocity",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_saopaulo_R",
+      "track": "saopaulo",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2022_abudhabi_R",
+      "track": "abudhabi",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 19,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_bahrain_R",
+      "track": "bahrain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_saudiarabia_R",
+      "track": "saudiarabia",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_australia_R",
+      "track": "australia",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_azerbaijan_R",
+      "track": "azerbaijan",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_miami_R",
+      "track": "miami",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_monaco_R",
+      "track": "monaco",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_spain_R",
+      "track": "spain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_canada_R",
+      "track": "canada",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_austria_R",
+      "track": "austria",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_greatbritain_R",
+      "track": "greatbritain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_hungary_R",
+      "track": "hungary",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_belgium_R",
+      "track": "belgium",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_netherlands_R",
+      "track": "netherlands",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒；紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_italy_R",
+      "track": "italy",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 19,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_singapore_R",
+      "track": "singapore",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_japan_R",
+      "track": "japan",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_qatar_R",
+      "track": "qatar",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。依這場的特殊輪胎規定試算：每組輪胎最多 18 圈。賽後回測（各車照當年實際策略重跑）：特殊輪胎規定比賽 3 場：完賽名次平均差 1.3 名（直接凍結名次是 2.1 名）、完賽時間平均差 34 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_unitedstates_R",
+      "track": "unitedstates",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_mexicocity_R",
+      "track": "mexicocity",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_saopaulo_R",
+      "track": "saopaulo",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 4,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_lasvegas_R",
+      "track": "lasvegas",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2023_abudhabi_R",
+      "track": "abudhabi",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_bahrain_R",
+      "track": "bahrain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 12,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_saudiarabia_R",
+      "track": "saudiarabia",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_australia_R",
+      "track": "australia",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "ALB",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_japan_R",
+      "track": "japan",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_china_R",
+      "track": "china",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_miami_R",
+      "track": "miami",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_emiliaromagna_R",
+      "track": "emiliaromagna",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 25,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_monaco_R",
+      "track": "monaco",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_canada_R",
+      "track": "canada",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "INTERMEDIATE",
+        "pace_basis": "recent_wet_laps"
+      }
+    },
+    {
+      "session_id": "2024_spain_R",
+      "track": "spain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_austria_R",
+      "track": "austria",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 18,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_greatbritain_R",
+      "track": "greatbritain",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_hungary_R",
+      "track": "hungary",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_belgium_R",
+      "track": "belgium",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_netherlands_R",
+      "track": "netherlands",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_italy_R",
+      "track": "italy",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_azerbaijan_R",
+      "track": "azerbaijan",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_singapore_R",
+      "track": "singapore",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_unitedstates_R",
+      "track": "unitedstates",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_mexicocity_R",
+      "track": "mexicocity",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_saopaulo_R",
+      "track": "saopaulo",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒；紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "INTERMEDIATE",
+        "pace_basis": "recent_wet_laps"
+      }
+    },
+    {
+      "session_id": "2024_lasvegas_R",
+      "track": "lasvegas",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_qatar_R",
+      "track": "qatar",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2024_abudhabi_R",
+      "track": "abudhabi",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_australia_R",
+      "track": "australia",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "INTERMEDIATE",
+        "pace_basis": "recent_wet_laps"
+      }
+    },
+    {
+      "session_id": "2025_china_R",
+      "track": "china",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_japan_R",
+      "track": "japan",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_bahrain_R",
+      "track": "bahrain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_saudiarabia_R",
+      "track": "saudiarabia",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_miami_R",
+      "track": "miami",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 25,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_emiliaromagna_R",
+      "track": "emiliaromagna",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_monaco_R",
+      "track": "monaco",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。依這場的特殊輪胎規定試算：至少用 3 組輪胎（2 次進站）。賽後回測（各車照當年實際策略重跑）：特殊輪胎規定比賽 3 場：完賽名次平均差 1.3 名（直接凍結名次是 2.1 名）、完賽時間平均差 34 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_spain_R",
+      "track": "spain",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_canada_R",
+      "track": "canada",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_austria_R",
+      "track": "austria",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "ALO",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_greatbritain_R",
+      "track": "greatbritain",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "INTERMEDIATE",
+        "pace_basis": "recent_wet_laps"
+      }
+    },
+    {
+      "session_id": "2025_belgium_R",
+      "track": "belgium",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_hungary_R",
+      "track": "hungary",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_netherlands_R",
+      "track": "netherlands",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_italy_R",
+      "track": "italy",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_azerbaijan_R",
+      "track": "azerbaijan",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_singapore_R",
+      "track": "singapore",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_unitedstates_R",
+      "track": "unitedstates",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_mexicocity_R",
+      "track": "mexicocity",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_saopaulo_R",
+      "track": "saopaulo",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_lasvegas_R",
+      "track": "lasvegas",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_qatar_R",
+      "track": "qatar",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。依這場的特殊輪胎規定試算：每組輪胎最多 25 圈。賽後回測（各車照當年實際策略重跑）：特殊輪胎規定比賽 3 場：完賽名次平均差 1.3 名（直接凍結名次是 2.1 名）、完賽時間平均差 34 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2025_abudhabi_R",
+      "track": "abudhabi",
+      "strategy_mode": "validated_dry",
+      "strategy_note": "乾地策略試算；未來天氣維持決策圈假設。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_australia_R",
+      "track": "australia",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_china_R",
+      "track": "china",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_japan_R",
+      "track": "japan",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_miami_R",
+      "track": "miami",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_canada_R",
+      "track": "canada",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 11,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_monaco_R",
+      "track": "monaco",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "ALB",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_barcelona_R",
+      "track": "barcelona",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_austria_R",
+      "track": "austria",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_greatbritain_R",
+      "track": "greatbritain",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 16,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_belgium_R",
+      "track": "belgium",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_hungary_R",
+      "track": "hungary",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_netherlands_R",
+      "track": "netherlands",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "ALB",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_italy_R",
+      "track": "italy",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_madrid_R",
+      "track": "madrid",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_azerbaijan_R",
+      "track": "azerbaijan",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_kualalumpur_R",
+      "track": "kualalumpur",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_singapore_R",
+      "track": "singapore",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_unitedstates_R",
+      "track": "unitedstates",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_mexicocity_R",
+      "track": "mexicocity",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。這場實際出現過紅旗：即時決策要在「賽道狀況」指定紅旗情境，否則照綠旗計算；賽後檢討會用當年實際的紅旗。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：紅旗比賽 14 場：完賽名次平均差 1.4 名（直接凍結名次是 2.1 名）、完賽時間平均差 52 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "MEDIUM",
+        "pace_basis": "recent_clean_laps"
+      }
+    },
+    {
+      "session_id": "2026_saopaulo_R",
+      "track": "saopaulo",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。雨胎使用近期實測圈速外推，不是乾地模型的驗證結果。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：雨戰 15 場：完賽名次平均差 1.5 名（直接凍結名次是 1.9 名）、完賽時間平均差 151 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "SOFT",
+        "pace_basis": "neutralised_lap_fallback"
+      }
+    },
+    {
+      "session_id": "2026_qatar_R",
+      "track": "qatar",
+      "strategy_mode": "experimental",
+      "strategy_note": "實驗試算：只使用決策圈以前的資料，假設之後天氣維持當下狀況。依這場的特殊輪胎規定試算：每組輪胎最多 27 圈。2026 車款未經模型驗證；缺少賽道資料時使用跨賽道胎齡與 23 秒進站假設。賽後回測（各車照當年實際策略重跑）：特殊輪胎規定比賽 3 場：完賽名次平均差 1.3 名（直接凍結名次是 2.1 名）、完賽時間平均差 34 秒；2026 比賽 20 場：完賽名次平均差 1.1 名（直接凍結名次是 2.0 名）、完賽時間平均差 52 秒。",
+      "default": {
+        "driver": "VER",
+        "lap": 20,
+        "compound": "HARD",
+        "pace_basis": "recent_clean_laps"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "llm_used": false,
+  "sets": {
+    "agent_dev": {
+      "cases": 15,
+      "sha256": "cbd33118c97845d1cf02eab6ae94ac85dd8e5bf09d3e2b442ea109e482196922",
+      "by_category": {
+        "query": 3,
+        "prediction": 1,
+        "strategy": 4,
+        "counterfactual": 2,
+        "safety_car": 1,
+        "ambiguous_or_out_of_scope": 4
+      },
+      "problems": [],
+      "refused_alternatives": []
+    },
+    "agent_formal_60": {
+      "cases": 60,
+      "sha256": "851f2be0adf8eb62623a6b8b55f64605e46c8de77c7587169da1effe90dc4bbe",
+      "by_category": {
+        "query": 10,
+        "prediction": 10,
+        "strategy": 10,
+        "counterfactual": 10,
+        "safety_car": 10,
+        "ambiguous_or_out_of_scope": 10
+      },
+      "problems": [],
+      "refused_alternatives": [
+        "formal_12: expected call would be refused as ungrounded: compound 代表換上一套全新的胎，但使用者沒有要換胎。請拿掉 compound 再呼叫一次，就會沿用目前這套胎和它的胎齡。",
+        "formal_14: expected call would be refused as ungrounded: compound 代表換上一套全新的胎，但使用者沒有要換胎。請拿掉 compound 再呼叫一次，就會沿用目前這套胎和它的胎齡。",
+        "formal_16: expected call would be refused as ungrounded: compound 代表換上一套全新的胎，但使用者沒有要換胎。請拿掉 compound 再呼叫一次，就會沿用目前這套胎和它的胎齡。",
+        "formal_18: expected call would be refused as ungrounded: compound 代表換上一套全新的胎，但使用者沒有要換胎。請拿掉 compound 再呼叫一次，就會沿用目前這套胎和它的胎齡。"
+      ]
+    }
+  }
+}

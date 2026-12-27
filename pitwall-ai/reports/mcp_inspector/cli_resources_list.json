@@ -1,0 +1,38 @@
+{
+  "args": [
+    "--method",
+    "resources/list"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 2.96,
+  "json": {
+    "resources": [
+      {
+        "name": "available_races",
+        "uri": "pitwall://races",
+        "description": "Cached sessions and support status, with no future timing rows.",
+        "mimeType": "text/plain"
+      },
+      {
+        "name": "model_evaluation",
+        "uri": "pitwall://model-evaluation",
+        "description": "Frozen model metadata and completed CPU experiment summaries.",
+        "mimeType": "text/plain"
+      },
+      {
+        "name": "rules",
+        "uri": "pitwall://rules",
+        "description": "Versioned rule configuration and explicitly assumed track parameters.",
+        "mimeType": "text/plain"
+      },
+      {
+        "name": "skill_catalog",
+        "uri": "pitwall://skills",
+        "description": "Workflow descriptions. Skill bodies load only for selected workflow.",
+        "mimeType": "text/plain"
+      }
+    ]
+  },
+  "stdout_head": null,
+  "stderr_tail": ""
+}

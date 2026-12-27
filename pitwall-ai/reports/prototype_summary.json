@@ -1,0 +1,964 @@
+{
+  "proposal": "F1_PitWall_AI_完整更新版計畫書_v2.pdf, 2026-11-06",
+  "date_asia_taipei": "2026-12-27",
+  "runtime": "CPU",
+  "gpu_used": false,
+  "llm_used": false,
+  "races": 113,
+  "supported_races": 71,
+  "tracks": [
+    "Abu Dhabi",
+    "Australia",
+    "Austria",
+    "Azerbaijan",
+    "Bahrain",
+    "Barcelona",
+    "Belgium",
+    "Canada",
+    "China",
+    "Emilia Romagna",
+    "France",
+    "Great Britain",
+    "Hungary",
+    "Italy",
+    "Japan",
+    "Kuala Lumpur",
+    "Las Vegas",
+    "Madrid",
+    "Mexico City",
+    "Miami",
+    "Monaco",
+    "Netherlands",
+    "Qatar",
+    "Sao Paulo",
+    "Saudi Arabia",
+    "Singapore",
+    "Spain",
+    "United States"
+  ],
+  "experimental_races": {
+    "2022_emiliaromagna_R": [
+      "wet"
+    ],
+    "2022_monaco_R": [
+      "wet",
+      "red_flag"
+    ],
+    "2022_greatbritain_R": [
+      "red_flag"
+    ],
+    "2022_singapore_R": [
+      "wet"
+    ],
+    "2022_japan_R": [
+      "wet",
+      "red_flag"
+    ],
+    "2023_australia_R": [
+      "red_flag"
+    ],
+    "2023_monaco_R": [
+      "wet"
+    ],
+    "2023_netherlands_R": [
+      "wet",
+      "red_flag"
+    ],
+    "2023_qatar_R": [
+      "special_rule"
+    ],
+    "2023_mexicocity_R": [
+      "red_flag"
+    ],
+    "2023_saopaulo_R": [
+      "red_flag"
+    ],
+    "2024_japan_R": [
+      "red_flag"
+    ],
+    "2024_monaco_R": [
+      "red_flag"
+    ],
+    "2024_canada_R": [
+      "wet"
+    ],
+    "2024_greatbritain_R": [
+      "wet"
+    ],
+    "2024_saopaulo_R": [
+      "wet",
+      "red_flag"
+    ],
+    "2025_australia_R": [
+      "wet"
+    ],
+    "2025_monaco_R": [
+      "special_rule"
+    ],
+    "2025_greatbritain_R": [
+      "wet"
+    ],
+    "2025_belgium_R": [
+      "wet"
+    ],
+    "2025_qatar_R": [
+      "special_rule"
+    ],
+    "2026_australia_R": [
+      "season_2026"
+    ],
+    "2026_china_R": [
+      "season_2026"
+    ],
+    "2026_japan_R": [
+      "season_2026"
+    ],
+    "2026_miami_R": [
+      "season_2026"
+    ],
+    "2026_canada_R": [
+      "wet",
+      "season_2026"
+    ],
+    "2026_monaco_R": [
+      "red_flag",
+      "season_2026"
+    ],
+    "2026_barcelona_R": [
+      "season_2026"
+    ],
+    "2026_austria_R": [
+      "season_2026"
+    ],
+    "2026_greatbritain_R": [
+      "season_2026"
+    ],
+    "2026_belgium_R": [
+      "season_2026"
+    ],
+    "2026_hungary_R": [
+      "season_2026"
+    ],
+    "2026_netherlands_R": [
+      "red_flag",
+      "season_2026"
+    ],
+    "2026_italy_R": [
+      "red_flag",
+      "season_2026"
+    ],
+    "2026_madrid_R": [
+      "season_2026"
+    ],
+    "2026_azerbaijan_R": [
+      "season_2026"
+    ],
+    "2026_kualalumpur_R": [
+      "wet",
+      "season_2026"
+    ],
+    "2026_singapore_R": [
+      "season_2026"
+    ],
+    "2026_unitedstates_R": [
+      "season_2026"
+    ],
+    "2026_mexicocity_R": [
+      "red_flag",
+      "season_2026"
+    ],
+    "2026_saopaulo_R": [
+      "wet",
+      "season_2026"
+    ],
+    "2026_qatar_R": [
+      "special_rule",
+      "season_2026"
+    ]
+  },
+  "test_races": 24,
+  "b0_mae_s": 0.5479790969823162,
+  "linear_mae_s": 0.5614562459550054,
+  "xgboost_mae_s": 0.5160769682532864,
+  "improvement_pct": 8.08242459294961,
+  "improvement_vs_b0_pct": 5.8217784044524,
+  "decision_mae_s": 0.6914,
+  "decision_legacy_mae_s": 1.0664,
+  "decision_b0_mae_s": 1.0969,
+  "after_stop_mae_s": 0.7686,
+  "after_stop_legacy_mae_s": 1.5063,
+  "next_lap_mae_s": 0.41914927652310097,
+  "next_lap_legacy_mae_s": 0.41577743287489866,
+  "next_lap_b0_mae_s": 0.44872311462680775,
+  "compound_vs_medium_first_5_laps_s": {
+    "SOFT": -0.134,
+    "HARD": 0.15
+  },
+  "experimental_backtest": {
+    "wet": {
+      "label": "雨戰（用過半雨胎／全雨胎）",
+      "races": 15,
+      "cases": 141,
+      "mae_positions": 1.5025,
+      "frozen_mae_positions": 1.8922,
+      "mae_race_time_s": 150.765
+    },
+    "red_flag": {
+      "label": "出現紅旗",
+      "races": 14,
+      "cases": 143,
+      "mae_positions": 1.3863,
+      "frozen_mae_positions": 2.0804,
+      "mae_race_time_s": 51.849
+    },
+    "special_rule": {
+      "label": "特殊輪胎規定（卡達胎齡上限、摩納哥三組胎）",
+      "races": 4,
+      "cases": 40,
+      "mae_positions": 1.0789,
+      "frozen_mae_positions": 1.9276,
+      "mae_race_time_s": 28.685
+    },
+    "season_2026": {
+      "label": "2026 新車規",
+      "races": 21,
+      "cases": 204,
+      "mae_positions": 1.0634,
+      "frozen_mae_positions": 1.9717,
+      "mae_race_time_s": 49.559
+    }
+  },
+  "analysis_runs": 201,
+  "analysis_successes": 201,
+  "analysis_p50_s": 0.16608660004567355,
+  "analysis_p95_s": 0.43278080003801733,
+  "process_sampled_rss_max_mib": 248.76171875,
+  "replay_features": [
+    "historical_lap_time_clock",
+    "real_own_and_system_cars_together",
+    "pit_entry_tyre_change_exit",
+    "play_pause_speed_seek",
+    "fixed_SC_VSC_RED"
+  ],
+  "training_elapsed_s": 86.27921209996566,
+  "seasons": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "supported_tracks": [
+    "abudhabi",
+    "australia",
+    "austria",
+    "azerbaijan",
+    "bahrain",
+    "belgium",
+    "canada",
+    "china",
+    "emiliaromagna",
+    "france",
+    "greatbritain",
+    "hungary",
+    "italy",
+    "japan",
+    "lasvegas",
+    "mexicocity",
+    "miami",
+    "netherlands",
+    "qatar",
+    "saopaulo",
+    "saudiarabia",
+    "singapore",
+    "spain",
+    "unitedstates"
+  ],
+  "conclusion": "CPU end-to-end pilot works on 71 validated dry 2022-2025 races on 24 circuits. The main answers are three short-term questions (rejoin position, rival stops, undercut), scored in reports/blind. The whole-race search for the shortest finish time, including traffic from a whole-field simulation, did not beat keeping the current order and is a scenario comparison, not a forecast; the pace model prices fresh SOFT/MEDIUM/HARD sets against the frozen decision-lap pace. Wet, red-flag, one-off tyre-rule and 2026 races run as labelled experimental trials with their own hindsight accuracy; future tyre ages beyond the model domain fail closed. Superiority over the actual historical strategy remains unproven.",
+  "tyre_age_support": {
+    "version": "development-upper-age-v3-full-calendar",
+    "source_sessions": [
+      "2022_abudhabi_R",
+      "2022_australia_R",
+      "2022_austria_R",
+      "2022_azerbaijan_R",
+      "2022_bahrain_R",
+      "2022_belgium_R",
+      "2022_canada_R",
+      "2022_emiliaromagna_R",
+      "2022_france_R",
+      "2022_greatbritain_R",
+      "2022_hungary_R",
+      "2022_italy_R",
+      "2022_mexicocity_R",
+      "2022_miami_R",
+      "2022_monaco_R",
+      "2022_netherlands_R",
+      "2022_saopaulo_R",
+      "2022_saudiarabia_R",
+      "2022_singapore_R",
+      "2022_spain_R",
+      "2022_unitedstates_R",
+      "2023_abudhabi_R",
+      "2023_australia_R",
+      "2023_austria_R",
+      "2023_azerbaijan_R",
+      "2023_bahrain_R",
+      "2023_belgium_R",
+      "2023_canada_R",
+      "2023_greatbritain_R",
+      "2023_hungary_R",
+      "2023_italy_R",
+      "2023_japan_R",
+      "2023_lasvegas_R",
+      "2023_mexicocity_R",
+      "2023_miami_R",
+      "2023_monaco_R",
+      "2023_netherlands_R",
+      "2023_qatar_R",
+      "2023_saopaulo_R",
+      "2023_saudiarabia_R",
+      "2023_singapore_R",
+      "2023_spain_R",
+      "2023_unitedstates_R",
+      "2024_abudhabi_R",
+      "2024_australia_R",
+      "2024_austria_R",
+      "2024_azerbaijan_R",
+      "2024_bahrain_R",
+      "2024_belgium_R",
+      "2024_canada_R",
+      "2024_china_R",
+      "2024_emiliaromagna_R",
+      "2024_greatbritain_R",
+      "2024_hungary_R",
+      "2024_italy_R",
+      "2024_japan_R",
+      "2024_lasvegas_R",
+      "2024_mexicocity_R",
+      "2024_miami_R",
+      "2024_monaco_R",
+      "2024_netherlands_R",
+      "2024_qatar_R",
+      "2024_saudiarabia_R",
+      "2024_singapore_R",
+      "2024_spain_R",
+      "2024_unitedstates_R"
+    ],
+    "by_race": {
+      "abudhabi": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 45,
+          "track_max_observed_age": 45,
+          "observations": 1970,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 29,
+          "track_max_observed_age": 29,
+          "observations": 867,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 24,
+          "observations": 66,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "australia": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 56,
+          "track_max_observed_age": 56,
+          "observations": 1920,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 36,
+          "track_max_observed_age": 36,
+          "observations": 407,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 6,
+          "observations": 16,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "austria": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 37,
+          "track_max_observed_age": 37,
+          "observations": 1834,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 33,
+          "track_max_observed_age": 33,
+          "observations": 1336,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 10,
+          "observations": 7,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "azerbaijan": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 51,
+          "track_max_observed_age": 51,
+          "observations": 1850,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 19,
+          "track_max_observed_age": 19,
+          "observations": 469,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 15,
+          "observations": 12,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "bahrain": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 30,
+          "observations": 1324,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 23,
+          "track_max_observed_age": 23,
+          "observations": 296,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 24,
+          "track_max_observed_age": 24,
+          "observations": 1073,
+          "source": "this_track"
+        }
+      },
+      "belgium": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 34,
+          "track_max_observed_age": 34,
+          "observations": 601,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 32,
+          "track_max_observed_age": 32,
+          "observations": 897,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 29,
+          "track_max_observed_age": 29,
+          "observations": 396,
+          "source": "this_track"
+        }
+      },
+      "canada": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 63,
+          "track_max_observed_age": 63,
+          "observations": 1532,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 38,
+          "track_max_observed_age": 38,
+          "observations": 703,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 9,
+          "observations": 6,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "china": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 39,
+          "track_max_observed_age": 39,
+          "observations": 413,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 29,
+          "track_max_observed_age": 29,
+          "observations": 259,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 19,
+          "observations": 52,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "emiliaromagna": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 54,
+          "track_max_observed_age": 54,
+          "observations": 711,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 48,
+          "track_max_observed_age": 48,
+          "observations": 1095,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 13,
+          "observations": 51,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "france": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 37,
+          "track_max_observed_age": 37,
+          "observations": 483,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 35,
+          "track_max_observed_age": 35,
+          "observations": 287,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": null,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": null,
+          "observations": 0,
+          "source": "cross_track_typical_no_track_data"
+        }
+      },
+      "greatbritain": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 31,
+          "track_max_observed_age": 31,
+          "observations": 301,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 34,
+          "track_max_observed_age": 34,
+          "observations": 1049,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 30,
+          "observations": 537,
+          "source": "this_track"
+        }
+      },
+      "hungary": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 41,
+          "track_max_observed_age": 41,
+          "observations": 1670,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 43,
+          "track_max_observed_age": 43,
+          "observations": 1287,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 18,
+          "observations": 191,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "italy": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 43,
+          "track_max_observed_age": 43,
+          "observations": 1399,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 34,
+          "track_max_observed_age": 34,
+          "observations": 953,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 24,
+          "observations": 144,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "japan": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 30,
+          "observations": 888,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 24,
+          "track_max_observed_age": 24,
+          "observations": 419,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 18,
+          "observations": 93,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "lasvegas": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 35,
+          "track_max_observed_age": 35,
+          "observations": 1133,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 26,
+          "track_max_observed_age": 26,
+          "observations": 292,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 9,
+          "observations": 6,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "mexicocity": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 50,
+          "track_max_observed_age": 50,
+          "observations": 1308,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 48,
+          "track_max_observed_age": 48,
+          "observations": 1626,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 37,
+          "track_max_observed_age": 37,
+          "observations": 402,
+          "source": "this_track"
+        }
+      },
+      "miami": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 54,
+          "track_max_observed_age": 54,
+          "observations": 1663,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 36,
+          "track_max_observed_age": 36,
+          "observations": 1032,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 29,
+          "observations": 62,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "monaco": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 78,
+          "track_max_observed_age": 78,
+          "observations": 1502,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 77,
+          "track_max_observed_age": 77,
+          "observations": 931,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 28,
+          "observations": 62,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "netherlands": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 57,
+          "track_max_observed_age": 57,
+          "observations": 1043,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 32,
+          "track_max_observed_age": 32,
+          "observations": 1021,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 49,
+          "track_max_observed_age": 49,
+          "observations": 986,
+          "source": "this_track"
+        }
+      },
+      "qatar": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 30,
+          "observations": 537,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 35,
+          "track_max_observed_age": 35,
+          "observations": 860,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 19,
+          "observations": 52,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "saopaulo": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 44,
+          "track_max_observed_age": 11,
+          "observations": 10,
+          "source": "cross_track_typical_sparse_track_data"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 31,
+          "track_max_observed_age": 31,
+          "observations": 784,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 34,
+          "track_max_observed_age": 34,
+          "observations": 1050,
+          "source": "this_track"
+        }
+      },
+      "saudiarabia": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 49,
+          "track_max_observed_age": 49,
+          "observations": 1425,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 40,
+          "track_max_observed_age": 40,
+          "observations": 664,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 19,
+          "observations": 77,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      },
+      "singapore": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 49,
+          "track_max_observed_age": 49,
+          "observations": 982,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 40,
+          "track_max_observed_age": 40,
+          "observations": 975,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 31,
+          "track_max_observed_age": 31,
+          "observations": 213,
+          "source": "this_track"
+        }
+      },
+      "spain": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 50,
+          "track_max_observed_age": 50,
+          "observations": 887,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 35,
+          "track_max_observed_age": 35,
+          "observations": 1230,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 27,
+          "track_max_observed_age": 27,
+          "observations": 1276,
+          "source": "this_track"
+        }
+      },
+      "unitedstates": {
+        "HARD": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 40,
+          "track_max_observed_age": 40,
+          "observations": 1363,
+          "source": "this_track"
+        },
+        "MEDIUM": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 38,
+          "track_max_observed_age": 38,
+          "observations": 1133,
+          "source": "this_track"
+        },
+        "SOFT": {
+          "min_observed_age": 2.0,
+          "max_total_age_laps": 30,
+          "track_max_observed_age": 8,
+          "observations": 11,
+          "source": "cross_track_typical_sparse_track_data"
+        }
+      }
+    },
+    "pooled": {
+      "HARD": {
+        "max_total_age_laps": 44,
+        "overall_max_age_laps": 78,
+        "well_observed_tracks": 24,
+        "observations": 28749
+      },
+      "MEDIUM": {
+        "max_total_age_laps": 35,
+        "overall_max_age_laps": 77,
+        "well_observed_tracks": 25,
+        "observations": 20872
+      },
+      "SOFT": {
+        "max_total_age_laps": 30,
+        "overall_max_age_laps": 49,
+        "well_observed_tracks": 8,
+        "observations": 6841
+      }
+    },
+    "min_track_observations": 200,
+    "policy": "Reject future total tyre age above the per-track/compound development maximum; a track/compound with fewer than 200 clean laps uses the larger of its own maximum and the median of the per-track maxima of tracks with at least 200 laps of that compound (not the all-track extreme). This is a model-domain ceiling, not FIA law or a safe tyre-life estimate.",
+    "fresh_tyre_note": "Age 1 remains a normal-pace approximation: clean training rows exclude out-laps and may start at age 2. No warm-up model is claimed."
+  },
+  "limitations": [
+    "All 2022-2026 Grands Prix are cached, but 2025 is the only held-out season and each circuit has one to three development seasons; no claim for 2026 cars or 2026-only circuits.",
+    "RQ3 (model size) was measured with one agent only; RQ4 (Skills and four roles) has development-set results only (15 questions per agent type). The formal 720 runs and human ratings are not done. The numbers in this summary come from code, not from an LLM.",
+    "Pit loss is estimated from development-race in/out laps; SC/VSC parameters for user scenarios are assumed.",
+    "Verified Bahrain dry-rule/nominations subset; other circuits' Pirelli nominations, actual tyre stock and full regulatory compliance remain unverified.",
+    "Monte Carlo compares our plans inside the simulator; it gives no win probability. There are no true counterfactual race outcomes, and rivals do not react to our strategy.",
+    "Headless-browser checks on a temporary port; not a full visual QA across browsers."
+  ],
+  "sources": [
+    "reports/ml_evaluation.json",
+    "reports/integration_benchmark.json",
+    "reports/field_backtest.json",
+    "reports/experimental_backtest.json",
+    "data/manifest.json"
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "generated_at": "2026-12-27T15:04:55.788674+08:00",
+  "question": "local model size",
+  "questions": 60,
+  "repeat": 3,
+  "architecture": "C1",
+  "targets": {
+    "tool_and_arguments": 0.95,
+    "model_success": 0.9,
+    "total_p95_s": 30
+  },
+  "models": [
+    {
+      "model": "Qwen3-4B",
+      "size": "4B",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 106,
+      "model_success": 0.5889,
+      "tool_and_arguments": 0.7111,
+      "refuse_or_ask": 0.75,
+      "total_p50_s": 2.147,
+      "total_p95_s": 24.762,
+      "before_correction": {
+        "right": 118,
+        "tool_and_arguments": 0.7778
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": true
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "size": "8B",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 116,
+      "model_success": 0.6444,
+      "tool_and_arguments": 0.8167,
+      "refuse_or_ask": 0.875,
+      "total_p50_s": 4.355,
+      "total_p95_s": 31.338,
+      "before_correction": {
+        "right": 127,
+        "tool_and_arguments": 0.8833
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": false
+      }
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "size": "9B",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 135,
+      "model_success": 0.75,
+      "tool_and_arguments": 0.8611,
+      "refuse_or_ask": 0.6667,
+      "total_p50_s": 4.517,
+      "total_p95_s": 9.197,
+      "before_correction": {
+        "right": 146,
+        "tool_and_arguments": 0.9222
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": true
+      }
+    },
+    {
+      "model": "Qwen3.5-27B",
+      "size": "27B",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 159,
+      "model_success": 0.8833,
+      "tool_and_arguments": 0.9167,
+      "refuse_or_ask": 1.0,
+      "total_p50_s": 10.122,
+      "total_p95_s": 22.51,
+      "before_correction": {
+        "right": 171,
+        "tool_and_arguments": 0.9833
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": true
+      }
+    },
+    {
+      "model": "Qwen3.6-27B",
+      "size": "27B",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 162,
+      "model_success": 0.9,
+      "tool_and_arguments": 0.9333,
+      "refuse_or_ask": 1.0,
+      "total_p50_s": 9.93,
+      "total_p95_s": 19.172,
+      "before_correction": {
+        "right": 174,
+        "tool_and_arguments": 1.0
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": true,
+        "total_p95_s": true
+      }
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "size": "27B",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 161,
+      "model_success": 0.8944,
+      "tool_and_arguments": 0.9167,
+      "refuse_or_ask": 1.0,
+      "total_p50_s": 9.922,
+      "total_p95_s": 20.144,
+      "before_correction": {
+        "right": 173,
+        "tool_and_arguments": 0.9833
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": true
+      }
+    },
+    {
+      "model": "Qwen3.5-35B-A3B",
+      "size": "35B（每次用 3B）",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 159,
+      "model_success": 0.8833,
+      "tool_and_arguments": 0.9167,
+      "refuse_or_ask": 1.0,
+      "total_p50_s": 3.771,
+      "total_p95_s": 8.932,
+      "before_correction": {
+        "right": 171,
+        "tool_and_arguments": 0.9833
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": true
+      }
+    },
+    {
+      "model": "Qwen3.6-35B-A3B",
+      "size": "35B（每次用 3B）",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 152,
+      "model_success": 0.8444,
+      "tool_and_arguments": 0.9222,
+      "refuse_or_ask": 1.0,
+      "total_p50_s": 4.362,
+      "total_p95_s": 34.579,
+      "before_correction": {
+        "right": 161,
+        "tool_and_arguments": 0.9722
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": false
+      }
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "size": "35B（每次用 3B）",
+      "compression": "Q4_K_M",
+      "source": "reports/qwen_compare/results.json",
+      "runs": 180,
+      "right": 159,
+      "model_success": 0.8833,
+      "tool_and_arguments": 0.9056,
+      "refuse_or_ask": 1.0,
+      "total_p50_s": 3.863,
+      "total_p95_s": 15.57,
+      "before_correction": {
+        "right": 171,
+        "tool_and_arguments": 0.9722
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": false,
+        "total_p95_s": true
+      }
+    },
+    {
+      "model": "Qwen4-35B-A3B（網站使用）",
+      "size": "35B（每次用 3B）",
+      "compression": "Q5_K_XL",
+      "source": "reports/qwen_compare/results_round2.json",
+      "runs": 180,
+      "right": 162,
+      "model_success": 0.9,
+      "tool_and_arguments": 0.9333,
+      "refuse_or_ask": 1.0,
+      "total_p50_s": 4.278,
+      "total_p95_s": 7.741,
+      "before_correction": {
+        "right": 173,
+        "tool_and_arguments": 1.0
+      },
+      "meets_targets": {
+        "tool_and_arguments": false,
+        "model_success": true,
+        "total_p95_s": true
+      }
+    }
+  ],
+  "size_pairs": {
+    "Qwen3-8B - Qwen3-4B": {
+      "paired_cases": 60,
+      "difference": 0.0556,
+      "ci95": [
+        -0.0667,
+        0.1833
+      ],
+      "method": "paired by question; cluster bootstrap over questions",
+      "verdict": "tie",
+      "note": "同為 Qwen3"
+    },
+    "Qwen3.5-27B - Qwen3.5-9B": {
+      "paired_cases": 60,
+      "difference": 0.1333,
+      "ci95": [
+        0.0444,
+        0.2278
+      ],
+      "method": "paired by question; cluster bootstrap over questions",
+      "verdict": "better",
+      "note": "同為 Qwen3.5"
+    },
+    "Qwen3.5-27B - Qwen3-4B": {
+      "paired_cases": 60,
+      "difference": 0.2944,
+      "ci95": [
+        0.1667,
+        0.4222
+      ],
+      "method": "paired by question; cluster bootstrap over questions",
+      "verdict": "better",
+      "note": "版本也不同"
+    }
+  },
+  "not_tested": [
+    "2B",
+    "14B"
+  ]
+}

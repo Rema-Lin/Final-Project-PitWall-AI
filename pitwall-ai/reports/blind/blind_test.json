@@ -1,0 +1,2128 @@
+{
+ "protocol_version": "blind-protocol-v1",
+ "model_version": "short-term-7df165016b33",
+ "created_at_utc": "2026-12-23T06:09:54.962463+00:00",
+ "pooled": {
+  "races": 44,
+  "rejoin": {
+   "races": 42,
+   "cases": 826,
+   "system": 0.7349,
+   "simple_rule": 1.2772,
+   "difference": -0.5424,
+   "difference_95": [
+    -0.6994,
+    -0.3921
+   ],
+   "exact_share": 0.5436,
+   "within_one_share": 0.8523,
+   "range_coverage": 0.8523,
+   "range_width": 1.563,
+   "mean_signed_error": 0.263,
+   "traffic": {
+    "share": 0.2288,
+    "mean_probability": 0.2088,
+    "auc": 0.7467,
+    "brier": 0.1541
+   },
+   "refused": {
+    "wet": 102,
+    "unknown_tyre": 7,
+    "neutralised": 104,
+    "in_pit": 2
+   },
+   "neutralised_during_stop": {
+    "races": 28,
+    "cases": 264,
+    "system": 2.7917,
+    "simple_rule": 3.3333,
+    "difference": -0.5417,
+    "difference_95": [
+     -0.8182,
+     -0.2409
+    ],
+    "exact_share": 0.1326,
+    "within_one_share": 0.3939,
+    "range_coverage": 0.2727,
+    "range_width": 1.364,
+    "mean_signed_error": 2.693,
+    "traffic": {
+     "share": 0.2652,
+     "mean_probability": 0.228,
+     "auc": 0.5708,
+     "brier": 0.2147
+    }
+   },
+   "own_pit_loss_estimate": {
+    "races": 40,
+    "cases": 789,
+    "system": 0.7186,
+    "simple_rule": 1.2915,
+    "difference": -0.5729,
+    "difference_95": [
+     -0.7319,
+     -0.4209
+    ],
+    "exact_share": 0.5475,
+    "within_one_share": 0.8517,
+    "range_coverage": 0.858,
+    "range_width": 1.589,
+    "mean_signed_error": 0.3,
+    "traffic": {
+     "share": 0.2319,
+     "mean_probability": 0.2124,
+     "auc": 0.7431,
+     "brier": 0.1559
+    }
+   },
+   "assumed_23_s": {
+    "races": 2,
+    "cases": 37,
+    "system": 1.0811,
+    "simple_rule": 0.973,
+    "difference": 0.1081,
+    "difference_95": [
+     0.0714,
+     0.1304
+    ],
+    "exact_share": 0.4595,
+    "within_one_share": 0.8649,
+    "range_coverage": 0.7297,
+    "range_width": 1.0,
+    "mean_signed_error": -0.541,
+    "traffic": {
+     "share": 0.1622,
+     "mean_probability": 0.1318,
+     "auc": 0.8656,
+     "brier": 0.1157
+    }
+   }
+  },
+  "rival_pit": {
+   "races": 44,
+   "cases": 35386,
+   "system": 0.1153,
+   "simple_rule": 0.1263,
+   "difference": -0.011,
+   "difference_95": [
+    -0.0165,
+    -0.0058
+   ],
+   "base_rate": 0.1616,
+   "auc": 0.7872,
+   "simple_rule_auc": 0.7206,
+   "calibration": [
+    {
+     "low": 0,
+     "high": 0.05,
+     "cases": 10286,
+     "said": 0.0298,
+     "happened": 0.0328
+    },
+    {
+     "low": 0.05,
+     "high": 0.1,
+     "cases": 5651,
+     "said": 0.0713,
+     "happened": 0.0616
+    },
+    {
+     "low": 0.1,
+     "high": 0.2,
+     "cases": 5779,
+     "said": 0.146,
+     "happened": 0.1324
+    },
+    {
+     "low": 0.2,
+     "high": 0.3,
+     "cases": 4825,
+     "said": 0.2482,
+     "happened": 0.1849
+    },
+    {
+     "low": 0.3,
+     "high": 0.4,
+     "cases": 3760,
+     "said": 0.3473,
+     "happened": 0.2846
+    },
+    {
+     "low": 0.4,
+     "high": 0.5,
+     "cases": 2094,
+     "said": 0.4501,
+     "happened": 0.3801
+    },
+    {
+     "low": 0.5,
+     "high": 1.0,
+     "cases": 2991,
+     "said": 0.6114,
+     "happened": 0.5052
+    }
+   ],
+   "refused": {
+    "early": 3586,
+    "wet": 2235,
+    "neutralised": 2721,
+    "in_pit": 965,
+    "unknown_tyre": 636,
+    "retired_before_answer": 378,
+    "no_pace": 1
+   }
+  },
+  "undercut": {
+   "races": 35,
+   "cases": 108,
+   "system": 0.2247,
+   "simple_rule": 0.2467,
+   "difference": -0.022,
+   "difference_95": [
+    -0.0577,
+    0.0162
+   ],
+   "attempts": 408,
+   "rival_did_not_answer": 259,
+   "success_rate": 0.3981,
+   "auc": 0.678,
+   "bands": [
+    {
+     "said": 0.7826,
+     "cases": 25,
+     "happened": 0.64
+    },
+    {
+     "said": 0.5676,
+     "cases": 20,
+     "happened": 0.35
+    },
+    {
+     "said": 0.4737,
+     "cases": 14,
+     "happened": 0.5714
+    },
+    {
+     "said": 0.3,
+     "cases": 14,
+     "happened": 0.3571
+    },
+    {
+     "said": 0.2464,
+     "cases": 35,
+     "happened": 0.2
+    }
+   ],
+   "refused": {
+    "wet": 4,
+    "neutralised": 15,
+    "in_pit": 1,
+    "no_car_in_range": 1
+   }
+  },
+  "race_order": {
+   "races": 39,
+   "cases": 1484,
+   "system": 2.314,
+   "simple_rule": 2.3248,
+   "difference": -0.0108,
+   "difference_95": [
+    -0.1545,
+    0.1239
+   ],
+   "decisions": 81,
+   "refused_decisions": 51,
+   "refused": {
+    "unsupported_lapped_field": 50,
+    "insufficient_field": 1
+   },
+   "dry_at_decision": {
+    "races": 37,
+    "cases": 1392,
+    "system": 2.3175,
+    "simple_rule": 2.329,
+    "difference": -0.0115,
+    "difference_95": [
+     -0.1597,
+     0.1336
+    ],
+    "decisions": 75,
+    "refused_decisions": 51
+   },
+   "wet_tyres_at_decision": {
+    "races": 4,
+    "cases": 92,
+    "system": 2.2609,
+    "simple_rule": 2.2609,
+    "difference": 0.0,
+    "difference_95": [
+     -0.1053,
+     0.24
+    ],
+    "decisions": 6,
+    "refused_decisions": 51
+   }
+  }
+ },
+ "by_season": {
+  "2025": {
+   "races": 24,
+   "rejoin": {
+    "races": 22,
+    "cases": 471,
+    "system": 0.8217,
+    "simple_rule": 1.465,
+    "difference": -0.6433,
+    "difference_95": [
+     -0.8831,
+     -0.4175
+    ],
+    "exact_share": 0.5308,
+    "within_one_share": 0.8259,
+    "range_coverage": 0.8429,
+    "range_width": 1.705,
+    "mean_signed_error": 0.414,
+    "traffic": {
+     "share": 0.2548,
+     "mean_probability": 0.22,
+     "auc": 0.7268,
+     "brier": 0.17
+    },
+    "refused": {
+     "wet": 52,
+     "unknown_tyre": 1,
+     "neutralised": 19,
+     "in_pit": 1
+    },
+    "neutralised_during_stop": {
+     "races": 9,
+     "cases": 93,
+     "system": 4.4301,
+     "simple_rule": 4.6989,
+     "difference": -0.2688,
+     "difference_95": [
+      -0.7339,
+      0.3103
+     ],
+     "exact_share": 0.0323,
+     "within_one_share": 0.2043,
+     "range_coverage": 0.1183,
+     "range_width": 1.43,
+     "mean_signed_error": 4.344,
+     "traffic": {
+      "share": 0.4194,
+      "mean_probability": 0.218,
+      "auc": 0.3936,
+      "brier": 0.3811
+     }
+    },
+    "own_pit_loss_estimate": {
+     "races": 22,
+     "cases": 471,
+     "system": 0.8217,
+     "simple_rule": 1.465,
+     "difference": -0.6433,
+     "difference_95": [
+      -0.8831,
+      -0.4175
+     ],
+     "exact_share": 0.5308,
+     "within_one_share": 0.8259,
+     "range_coverage": 0.8429,
+     "range_width": 1.705,
+     "mean_signed_error": 0.414,
+     "traffic": {
+      "share": 0.2548,
+      "mean_probability": 0.22,
+      "auc": 0.7268,
+      "brier": 0.17
+     }
+    },
+    "assumed_23_s": {
+     "races": 0,
+     "cases": 0
+    }
+   },
+   "rival_pit": {
+    "races": 24,
+    "cases": 18832,
+    "system": 0.1041,
+    "simple_rule": 0.1176,
+    "difference": -0.0135,
+    "difference_95": [
+     -0.022,
+     -0.0059
+    ],
+    "base_rate": 0.1499,
+    "auc": 0.818,
+    "simple_rule_auc": 0.7402,
+    "calibration": [
+     {
+      "low": 0,
+      "high": 0.05,
+      "cases": 5544,
+      "said": 0.03,
+      "happened": 0.0146
+     },
+     {
+      "low": 0.05,
+      "high": 0.1,
+      "cases": 3074,
+      "said": 0.0713,
+      "happened": 0.0488
+     },
+     {
+      "low": 0.1,
+      "high": 0.2,
+      "cases": 2991,
+      "said": 0.1459,
+      "happened": 0.1317
+     },
+     {
+      "low": 0.2,
+      "high": 0.3,
+      "cases": 2701,
+      "said": 0.2467,
+      "happened": 0.1659
+     },
+     {
+      "low": 0.3,
+      "high": 0.4,
+      "cases": 2112,
+      "said": 0.3485,
+      "happened": 0.2812
+     },
+     {
+      "low": 0.4,
+      "high": 0.5,
+      "cases": 1120,
+      "said": 0.4478,
+      "happened": 0.4036
+     },
+     {
+      "low": 0.5,
+      "high": 1.0,
+      "cases": 1290,
+      "said": 0.6186,
+      "happened": 0.545
+     }
+    ],
+    "refused": {
+     "early": 1868,
+     "wet": 1593,
+     "neutralised": 901,
+     "in_pit": 522,
+     "unknown_tyre": 413,
+     "retired_before_answer": 113
+    }
+   },
+   "undercut": {
+    "races": 18,
+    "cases": 64,
+    "system": 0.2236,
+    "simple_rule": 0.2475,
+    "difference": -0.0239,
+    "difference_95": [
+     -0.0685,
+     0.0208
+    ],
+    "attempts": 238,
+    "rival_did_not_answer": 159,
+    "success_rate": 0.4219,
+    "auc": 0.6692,
+    "bands": [
+     {
+      "said": 0.7826,
+      "cases": 14,
+      "happened": 0.7143
+     },
+     {
+      "said": 0.5676,
+      "cases": 13,
+      "happened": 0.3077
+     },
+     {
+      "said": 0.4737,
+      "cases": 10,
+      "happened": 0.6
+     },
+     {
+      "said": 0.3,
+      "cases": 7,
+      "happened": 0.2857
+     },
+     {
+      "said": 0.2464,
+      "cases": 20,
+      "happened": 0.25
+     }
+    ],
+    "refused": {
+     "wet": 1,
+     "neutralised": 7,
+     "in_pit": 1
+    }
+   },
+   "race_order": {
+    "races": 24,
+    "cases": 1031,
+    "system": 2.3201,
+    "simple_rule": 2.3065,
+    "difference": 0.0136,
+    "difference_95": [
+     -0.1774,
+     0.193
+    ],
+    "decisions": 57,
+    "refused_decisions": 15,
+    "refused": {
+     "unsupported_lapped_field": 14,
+     "insufficient_field": 1
+    },
+    "dry_at_decision": {
+     "races": 23,
+     "cases": 949,
+     "system": 2.3203,
+     "simple_rule": 2.3014,
+     "difference": 0.019,
+     "difference_95": [
+      -0.1835,
+      0.2124
+     ],
+     "decisions": 52,
+     "refused_decisions": 15
+    },
+    "wet_tyres_at_decision": {
+     "races": 3,
+     "cases": 82,
+     "system": 2.3171,
+     "simple_rule": 2.3659,
+     "difference": -0.0488,
+     "difference_95": [
+      -0.1333,
+      0.1176
+     ],
+     "decisions": 5,
+     "refused_decisions": 15
+    }
+   }
+  },
+  "2026": {
+   "races": 20,
+   "rejoin": {
+    "races": 20,
+    "cases": 355,
+    "system": 0.6197,
+    "simple_rule": 1.0282,
+    "difference": -0.4085,
+    "difference_95": [
+     -0.566,
+     -0.2141
+    ],
+    "exact_share": 0.5606,
+    "within_one_share": 0.8873,
+    "range_coverage": 0.8648,
+    "range_width": 1.375,
+    "mean_signed_error": 0.062,
+    "traffic": {
+     "share": 0.1944,
+     "mean_probability": 0.1939,
+     "auc": 0.779,
+     "brier": 0.1331
+    },
+    "refused": {
+     "neutralised": 85,
+     "in_pit": 1,
+     "unknown_tyre": 6,
+     "wet": 50
+    },
+    "neutralised_during_stop": {
+     "races": 19,
+     "cases": 171,
+     "system": 1.9006,
+     "simple_rule": 2.5906,
+     "difference": -0.6901,
+     "difference_95": [
+      -1.0,
+      -0.3716
+     ],
+     "exact_share": 0.1871,
+     "within_one_share": 0.4971,
+     "range_coverage": 0.3567,
+     "range_width": 1.327,
+     "mean_signed_error": 1.795,
+     "traffic": {
+      "share": 0.1813,
+      "mean_probability": 0.2334,
+      "auc": 0.8044,
+      "brier": 0.1243
+     }
+    },
+    "own_pit_loss_estimate": {
+     "races": 18,
+     "cases": 318,
+     "system": 0.566,
+     "simple_rule": 1.0346,
+     "difference": -0.4686,
+     "difference_95": [
+      -0.6173,
+      -0.2851
+     ],
+     "exact_share": 0.5723,
+     "within_one_share": 0.8899,
+     "range_coverage": 0.8805,
+     "range_width": 1.418,
+     "mean_signed_error": 0.132,
+     "traffic": {
+      "share": 0.1981,
+      "mean_probability": 0.2012,
+      "auc": 0.7732,
+      "brier": 0.1351
+     }
+    },
+    "assumed_23_s": {
+     "races": 2,
+     "cases": 37,
+     "system": 1.0811,
+     "simple_rule": 0.973,
+     "difference": 0.1081,
+     "difference_95": [
+      0.0714,
+      0.1304
+     ],
+     "exact_share": 0.4595,
+     "within_one_share": 0.8649,
+     "range_coverage": 0.7297,
+     "range_width": 1.0,
+     "mean_signed_error": -0.541,
+     "traffic": {
+      "share": 0.1622,
+      "mean_probability": 0.1318,
+      "auc": 0.8656,
+      "brier": 0.1157
+     }
+    }
+   },
+   "rival_pit": {
+    "races": 20,
+    "cases": 16554,
+    "system": 0.1281,
+    "simple_rule": 0.1361,
+    "difference": -0.008,
+    "difference_95": [
+     -0.0146,
+     -0.0007
+    ],
+    "base_rate": 0.175,
+    "auc": 0.7564,
+    "simple_rule_auc": 0.7007,
+    "calibration": [
+     {
+      "low": 0,
+      "high": 0.05,
+      "cases": 4742,
+      "said": 0.0296,
+      "happened": 0.054
+     },
+     {
+      "low": 0.05,
+      "high": 0.1,
+      "cases": 2577,
+      "said": 0.0714,
+      "happened": 0.0768
+     },
+     {
+      "low": 0.1,
+      "high": 0.2,
+      "cases": 2788,
+      "said": 0.146,
+      "happened": 0.1331
+     },
+     {
+      "low": 0.2,
+      "high": 0.3,
+      "cases": 2124,
+      "said": 0.2502,
+      "happened": 0.209
+     },
+     {
+      "low": 0.3,
+      "high": 0.4,
+      "cases": 1648,
+      "said": 0.3457,
+      "happened": 0.2888
+     },
+     {
+      "low": 0.4,
+      "high": 0.5,
+      "cases": 974,
+      "said": 0.4527,
+      "happened": 0.3532
+     },
+     {
+      "low": 0.5,
+      "high": 1.0,
+      "cases": 1701,
+      "said": 0.606,
+      "happened": 0.475
+     }
+    ],
+    "refused": {
+     "early": 1718,
+     "neutralised": 1820,
+     "in_pit": 443,
+     "retired_before_answer": 265,
+     "unknown_tyre": 223,
+     "wet": 642,
+     "no_pace": 1
+    }
+   },
+   "undercut": {
+    "races": 17,
+    "cases": 44,
+    "system": 0.2262,
+    "simple_rule": 0.2455,
+    "difference": -0.0193,
+    "difference_95": [
+     -0.0792,
+     0.0537
+    ],
+    "attempts": 170,
+    "rival_did_not_answer": 100,
+    "success_rate": 0.3636,
+    "auc": 0.692,
+    "bands": [
+     {
+      "said": 0.7826,
+      "cases": 11,
+      "happened": 0.5455
+     },
+     {
+      "said": 0.5676,
+      "cases": 7,
+      "happened": 0.4286
+     },
+     {
+      "said": 0.4737,
+      "cases": 4,
+      "happened": 0.5
+     },
+     {
+      "said": 0.3,
+      "cases": 7,
+      "happened": 0.4286
+     },
+     {
+      "said": 0.2464,
+      "cases": 15,
+      "happened": 0.1333
+     }
+    ],
+    "refused": {
+     "neutralised": 8,
+     "wet": 3,
+     "no_car_in_range": 1
+    }
+   },
+   "race_order": {
+    "races": 15,
+    "cases": 453,
+    "system": 2.3002,
+    "simple_rule": 2.3664,
+    "difference": -0.0662,
+    "difference_95": [
+     -0.2366,
+     0.1098
+    ],
+    "decisions": 24,
+    "refused_decisions": 36,
+    "refused": {
+     "unsupported_lapped_field": 36
+    },
+    "dry_at_decision": {
+     "races": 14,
+     "cases": 443,
+     "system": 2.3115,
+     "simple_rule": 2.3883,
+     "difference": -0.0767,
+     "difference_95": [
+      -0.2456,
+      0.1017
+     ],
+     "decisions": 23,
+     "refused_decisions": 36
+    },
+    "wet_tyres_at_decision": {
+     "races": 1,
+     "cases": 10,
+     "system": 1.8,
+     "simple_rule": 1.4,
+     "difference": 0.4,
+     "difference_95": [
+      0.4,
+      0.4
+     ],
+     "decisions": 1,
+     "refused_decisions": 36
+    }
+   }
+  }
+ },
+ "by_race": [
+  {
+   "session_id": "2025_australia_R",
+   "rejoin": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "rival_pit": {
+    "cases": 39,
+    "system": 0.8265,
+    "simple_rule": 0.7819
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 32,
+    "system": 3.6875,
+    "simple_rule": 3.125
+   }
+  },
+  {
+   "session_id": "2025_china_R",
+   "rejoin": {
+    "cases": 24,
+    "system": 0.9583,
+    "simple_rule": 1.9167
+   },
+   "rival_pit": {
+    "cases": 850,
+    "system": 0.0926,
+    "simple_rule": 0.107
+   },
+   "undercut": {
+    "cases": 6,
+    "system": 0.2345,
+    "simple_rule": 0.2503
+   },
+   "race_order": {
+    "cases": 55,
+    "system": 4.0,
+    "simple_rule": 3.9273
+   }
+  },
+  {
+   "session_id": "2025_japan_R",
+   "rejoin": {
+    "cases": 21,
+    "system": 0.7619,
+    "simple_rule": 1.9048
+   },
+   "rival_pit": {
+    "cases": 839,
+    "system": 0.0793,
+    "simple_rule": 0.0907
+   },
+   "undercut": {
+    "cases": 8,
+    "system": 0.197,
+    "simple_rule": 0.237
+   },
+   "race_order": {
+    "cases": 59,
+    "system": 2.0339,
+    "simple_rule": 1.4576
+   }
+  },
+  {
+   "session_id": "2025_bahrain_R",
+   "rejoin": {
+    "cases": 27,
+    "system": 1.0741,
+    "simple_rule": 1.7778
+   },
+   "rival_pit": {
+    "cases": 825,
+    "system": 0.1089,
+    "simple_rule": 0.1645
+   },
+   "undercut": {
+    "cases": 9,
+    "system": 0.2316,
+    "simple_rule": 0.2523
+   },
+   "race_order": {
+    "cases": 55,
+    "system": 2.8364,
+    "simple_rule": 2.5455
+   }
+  },
+  {
+   "session_id": "2025_saudiarabia_R",
+   "rejoin": {
+    "cases": 16,
+    "system": 0.5625,
+    "simple_rule": 1.5
+   },
+   "rival_pit": {
+    "cases": 704,
+    "system": 0.0851,
+    "simple_rule": 0.0807
+   },
+   "undercut": {
+    "cases": 4,
+    "system": 0.3797,
+    "simple_rule": 0.2503
+   },
+   "race_order": {
+    "cases": 54,
+    "system": 1.4074,
+    "simple_rule": 1.6296
+   }
+  },
+  {
+   "session_id": "2025_miami_R",
+   "rejoin": {
+    "cases": 1,
+    "system": 1.0,
+    "simple_rule": 2.0
+   },
+   "rival_pit": {
+    "cases": 355,
+    "system": 0.031,
+    "simple_rule": 0.0306
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 34,
+    "system": 1.1176,
+    "simple_rule": 1.0
+   }
+  },
+  {
+   "session_id": "2025_emiliaromagna_R",
+   "rejoin": {
+    "cases": 10,
+    "system": 0.9,
+    "simple_rule": 2.0
+   },
+   "rival_pit": {
+    "cases": 789,
+    "system": 0.1521,
+    "simple_rule": 0.1548
+   },
+   "undercut": {
+    "cases": 4,
+    "system": 0.1047,
+    "simple_rule": 0.2681
+   },
+   "race_order": {
+    "cases": 37,
+    "system": 2.5946,
+    "simple_rule": 3.8378
+   }
+  },
+  {
+   "session_id": "2025_monaco_R",
+   "rejoin": {
+    "cases": 34,
+    "system": 0.4118,
+    "simple_rule": 2.1471
+   },
+   "rival_pit": {
+    "cases": 1208,
+    "system": 0.1167,
+    "simple_rule": 0.1187
+   },
+   "undercut": {
+    "cases": 2,
+    "system": 0.0607,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 18,
+    "system": 3.5556,
+    "simple_rule": 2.4444
+   }
+  },
+  {
+   "session_id": "2025_spain_R",
+   "rejoin": {
+    "cases": 39,
+    "system": 0.5641,
+    "simple_rule": 0.9487
+   },
+   "rival_pit": {
+    "cases": 863,
+    "system": 0.1685,
+    "simple_rule": 0.1758
+   },
+   "undercut": {
+    "cases": 5,
+    "system": 0.3744,
+    "simple_rule": 0.2681
+   },
+   "race_order": {
+    "cases": 36,
+    "system": 3.0,
+    "simple_rule": 2.8889
+   }
+  },
+  {
+   "session_id": "2025_canada_R",
+   "rejoin": {
+    "cases": 29,
+    "system": 0.7241,
+    "simple_rule": 1.9655
+   },
+   "rival_pit": {
+    "cases": 1130,
+    "system": 0.1079,
+    "simple_rule": 0.1023
+   },
+   "undercut": {
+    "cases": 2,
+    "system": 0.0754,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 39,
+    "system": 2.6667,
+    "simple_rule": 2.9744
+   }
+  },
+  {
+   "session_id": "2025_austria_R",
+   "rejoin": {
+    "cases": 31,
+    "system": 0.2903,
+    "simple_rule": 0.6774
+   },
+   "rival_pit": {
+    "cases": 943,
+    "system": 0.1053,
+    "simple_rule": 0.1191
+   },
+   "undercut": {
+    "cases": 3,
+    "system": 0.1126,
+    "simple_rule": 0.2444
+   },
+   "race_order": {
+    "cases": 16,
+    "system": 2.25,
+    "simple_rule": 1.5
+   }
+  },
+  {
+   "session_id": "2025_greatbritain_R",
+   "rejoin": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "rival_pit": {
+    "cases": 30,
+    "system": 0.0013,
+    "simple_rule": 0.0146
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 45,
+    "system": 1.7778,
+    "simple_rule": 1.9111
+   }
+  },
+  {
+   "session_id": "2025_belgium_R",
+   "rejoin": {
+    "cases": 2,
+    "system": 0.0,
+    "simple_rule": 0.5
+   },
+   "rival_pit": {
+    "cases": 430,
+    "system": 0.0732,
+    "simple_rule": 0.1025
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.3222,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 55,
+    "system": 1.3455,
+    "simple_rule": 1.3091
+   }
+  },
+  {
+   "session_id": "2025_hungary_R",
+   "rejoin": {
+    "cases": 28,
+    "system": 0.5357,
+    "simple_rule": 1.0714
+   },
+   "rival_pit": {
+    "cases": 1150,
+    "system": 0.0861,
+    "simple_rule": 0.0993
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.0607,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 40,
+    "system": 2.3,
+    "simple_rule": 2.0
+   }
+  },
+  {
+   "session_id": "2025_netherlands_R",
+   "rejoin": {
+    "cases": 8,
+    "system": 0.5,
+    "simple_rule": 0.5
+   },
+   "rival_pit": {
+    "cases": 909,
+    "system": 0.1285,
+    "simple_rule": 0.1336
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 20,
+    "system": 5.2,
+    "simple_rule": 5.8
+   }
+  },
+  {
+   "session_id": "2025_italy_R",
+   "rejoin": {
+    "cases": 19,
+    "system": 0.8421,
+    "simple_rule": 0.5789
+   },
+   "rival_pit": {
+    "cases": 774,
+    "system": 0.1212,
+    "simple_rule": 0.0969
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 54,
+    "system": 1.7037,
+    "simple_rule": 2.5926
+   }
+  },
+  {
+   "session_id": "2025_azerbaijan_R",
+   "rejoin": {
+    "cases": 18,
+    "system": 0.5,
+    "simple_rule": 1.2222
+   },
+   "rival_pit": {
+    "cases": 761,
+    "system": 0.0992,
+    "simple_rule": 0.0986
+   },
+   "undercut": {
+    "cases": 3,
+    "system": 0.1653,
+    "simple_rule": 0.2444
+   },
+   "race_order": {
+    "cases": 55,
+    "system": 1.7091,
+    "simple_rule": 1.7818
+   }
+  },
+  {
+   "session_id": "2025_singapore_R",
+   "rejoin": {
+    "cases": 23,
+    "system": 1.2174,
+    "simple_rule": 1.0
+   },
+   "rival_pit": {
+    "cases": 1017,
+    "system": 0.0984,
+    "simple_rule": 0.1014
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 38,
+    "system": 2.0,
+    "simple_rule": 2.0
+   }
+  },
+  {
+   "session_id": "2025_unitedstates_R",
+   "rejoin": {
+    "cases": 20,
+    "system": 0.65,
+    "simple_rule": 1.35
+   },
+   "rival_pit": {
+    "cases": 811,
+    "system": 0.0833,
+    "simple_rule": 0.123
+   },
+   "undercut": {
+    "cases": 2,
+    "system": 0.3143,
+    "simple_rule": 0.2503
+   },
+   "race_order": {
+    "cases": 56,
+    "system": 1.0,
+    "simple_rule": 1.0714
+   }
+  },
+  {
+   "session_id": "2025_mexicocity_R",
+   "rejoin": {
+    "cases": 25,
+    "system": 1.0,
+    "simple_rule": 1.52
+   },
+   "rival_pit": {
+    "cases": 1049,
+    "system": 0.0991,
+    "simple_rule": 0.1272
+   },
+   "undercut": {
+    "cases": 2,
+    "system": 0.3222,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 35,
+    "system": 2.5714,
+    "simple_rule": 1.7143
+   }
+  },
+  {
+   "session_id": "2025_saopaulo_R",
+   "rejoin": {
+    "cases": 33,
+    "system": 0.697,
+    "simple_rule": 0.8788
+   },
+   "rival_pit": {
+    "cases": 977,
+    "system": 0.1178,
+    "simple_rule": 0.1424
+   },
+   "undercut": {
+    "cases": 4,
+    "system": 0.2196,
+    "simple_rule": 0.2503
+   },
+   "race_order": {
+    "cases": 51,
+    "system": 1.6471,
+    "simple_rule": 1.5294
+   }
+  },
+  {
+   "session_id": "2025_lasvegas_R",
+   "rejoin": {
+    "cases": 14,
+    "system": 0.6429,
+    "simple_rule": 0.8571
+   },
+   "rival_pit": {
+    "cases": 668,
+    "system": 0.0804,
+    "simple_rule": 0.0906
+   },
+   "undercut": {
+    "cases": 4,
+    "system": 0.2527,
+    "simple_rule": 0.2414
+   },
+   "race_order": {
+    "cases": 52,
+    "system": 3.3846,
+    "simple_rule": 3.4231
+   }
+  },
+  {
+   "session_id": "2025_qatar_R",
+   "rejoin": {
+    "cases": 22,
+    "system": 3.4545,
+    "simple_rule": 3.9091
+   },
+   "rival_pit": {
+    "cases": 778,
+    "system": 0.0669,
+    "simple_rule": 0.1349
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.6125,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 56,
+    "system": 2.1429,
+    "simple_rule": 2.5357
+   }
+  },
+  {
+   "session_id": "2025_abudhabi_R",
+   "rejoin": {
+    "cases": 27,
+    "system": 0.5926,
+    "simple_rule": 1.4444
+   },
+   "rival_pit": {
+    "cases": 933,
+    "system": 0.0914,
+    "simple_rule": 0.1043
+   },
+   "undercut": {
+    "cases": 3,
+    "system": 0.0562,
+    "simple_rule": 0.2444
+   },
+   "race_order": {
+    "cases": 39,
+    "system": 3.0256,
+    "simple_rule": 2.5128
+   }
+  },
+  {
+   "session_id": "2026_australia_R",
+   "rejoin": {
+    "cases": 8,
+    "system": 0.125,
+    "simple_rule": 0.375
+   },
+   "rival_pit": {
+    "cases": 688,
+    "system": 0.1359,
+    "simple_rule": 0.1438
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.6125,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   }
+  },
+  {
+   "session_id": "2026_china_R",
+   "rejoin": {
+    "cases": 6,
+    "system": 1.1667,
+    "simple_rule": 0.8333
+   },
+   "rival_pit": {
+    "cases": 676,
+    "system": 0.1052,
+    "simple_rule": 0.1087
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 34,
+    "system": 2.8824,
+    "simple_rule": 3.0
+   }
+  },
+  {
+   "session_id": "2026_japan_R",
+   "rejoin": {
+    "cases": 10,
+    "system": 0.4,
+    "simple_rule": 1.5
+   },
+   "rival_pit": {
+    "cases": 748,
+    "system": 0.0725,
+    "simple_rule": 0.102
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.3222,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 63,
+    "system": 1.5873,
+    "simple_rule": 1.746
+   }
+  },
+  {
+   "session_id": "2026_miami_R",
+   "rejoin": {
+    "cases": 18,
+    "system": 0.6111,
+    "simple_rule": 1.3333
+   },
+   "rival_pit": {
+    "cases": 712,
+    "system": 0.0865,
+    "simple_rule": 0.0925
+   },
+   "undercut": {
+    "cases": 3,
+    "system": 0.2584,
+    "simple_rule": 0.2444
+   },
+   "race_order": {
+    "cases": 33,
+    "system": 1.1515,
+    "simple_rule": 1.3333
+   }
+  },
+  {
+   "session_id": "2026_canada_R",
+   "rejoin": {
+    "cases": 9,
+    "system": 1.2222,
+    "simple_rule": 0.7778
+   },
+   "rival_pit": {
+    "cases": 903,
+    "system": 0.1282,
+    "simple_rule": 0.1414
+   },
+   "undercut": {
+    "cases": 2,
+    "system": 0.3299,
+    "simple_rule": 0.2503
+   },
+   "race_order": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   }
+  },
+  {
+   "session_id": "2026_monaco_R",
+   "rejoin": {
+    "cases": 14,
+    "system": 0.2857,
+    "simple_rule": 0.9286
+   },
+   "rival_pit": {
+    "cases": 1032,
+    "system": 0.1049,
+    "simple_rule": 0.1189
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.0473,
+    "simple_rule": 0.2681
+   },
+   "race_order": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   }
+  },
+  {
+   "session_id": "2026_barcelona_R",
+   "rejoin": {
+    "cases": 40,
+    "system": 0.65,
+    "simple_rule": 1.475
+   },
+   "rival_pit": {
+    "cases": 940,
+    "system": 0.1505,
+    "simple_rule": 0.1766
+   },
+   "undercut": {
+    "cases": 6,
+    "system": 0.1338,
+    "simple_rule": 0.2385
+   },
+   "race_order": {
+    "cases": 18,
+    "system": 3.1111,
+    "simple_rule": 4.1111
+   }
+  },
+  {
+   "session_id": "2026_austria_R",
+   "rejoin": {
+    "cases": 33,
+    "system": 0.5455,
+    "simple_rule": 1.1818
+   },
+   "rival_pit": {
+    "cases": 1028,
+    "system": 0.1029,
+    "simple_rule": 0.1332
+   },
+   "undercut": {
+    "cases": 5,
+    "system": 0.2091,
+    "simple_rule": 0.2539
+   },
+   "race_order": {
+    "cases": 20,
+    "system": 1.4,
+    "simple_rule": 1.0
+   }
+  },
+  {
+   "session_id": "2026_greatbritain_R",
+   "rejoin": {
+    "cases": 18,
+    "system": 0.3333,
+    "simple_rule": 0.7222
+   },
+   "rival_pit": {
+    "cases": 805,
+    "system": 0.2089,
+    "simple_rule": 0.1864
+   },
+   "undercut": {
+    "cases": 2,
+    "system": 0.0607,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   }
+  },
+  {
+   "session_id": "2026_belgium_R",
+   "rejoin": {
+    "cases": 10,
+    "system": 0.7,
+    "simple_rule": 1.4
+   },
+   "rival_pit": {
+    "cases": 599,
+    "system": 0.1019,
+    "simple_rule": 0.1162
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.3222,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 41,
+    "system": 1.4146,
+    "simple_rule": 1.4146
+   }
+  },
+  {
+   "session_id": "2026_hungary_R",
+   "rejoin": {
+    "cases": 35,
+    "system": 0.4,
+    "simple_rule": 0.9714
+   },
+   "rival_pit": {
+    "cases": 1130,
+    "system": 0.1259,
+    "simple_rule": 0.1391
+   },
+   "undercut": {
+    "cases": 6,
+    "system": 0.2383,
+    "simple_rule": 0.2444
+   },
+   "race_order": {
+    "cases": 18,
+    "system": 1.5556,
+    "simple_rule": 1.6667
+   }
+  },
+  {
+   "session_id": "2026_netherlands_R",
+   "rejoin": {
+    "cases": 27,
+    "system": 0.7037,
+    "simple_rule": 1.4444
+   },
+   "rival_pit": {
+    "cases": 943,
+    "system": 0.1233,
+    "simple_rule": 0.1394
+   },
+   "undercut": {
+    "cases": 3,
+    "system": 0.1993,
+    "simple_rule": 0.2563
+   },
+   "race_order": {
+    "cases": 19,
+    "system": 2.7368,
+    "simple_rule": 1.7895
+   }
+  },
+  {
+   "session_id": "2026_italy_R",
+   "rejoin": {
+    "cases": 2,
+    "system": 0.0,
+    "simple_rule": 0.0
+   },
+   "rival_pit": {
+    "cases": 807,
+    "system": 0.0598,
+    "simple_rule": 0.0754
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 40,
+    "system": 1.25,
+    "simple_rule": 1.45
+   }
+  },
+  {
+   "session_id": "2026_madrid_R",
+   "rejoin": {
+    "cases": 14,
+    "system": 0.5,
+    "simple_rule": 0.4286
+   },
+   "rival_pit": {
+    "cases": 849,
+    "system": 0.1104,
+    "simple_rule": 0.1078
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.6125,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   }
+  },
+  {
+   "session_id": "2026_azerbaijan_R",
+   "rejoin": {
+    "cases": 2,
+    "system": 0.0,
+    "simple_rule": 0.0
+   },
+   "rival_pit": {
+    "cases": 619,
+    "system": 0.1656,
+    "simple_rule": 0.1281
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 37,
+    "system": 4.4865,
+    "simple_rule": 4.4324
+   }
+  },
+  {
+   "session_id": "2026_kualalumpur_R",
+   "rejoin": {
+    "cases": 23,
+    "system": 1.4348,
+    "simple_rule": 1.3043
+   },
+   "rival_pit": {
+    "cases": 501,
+    "system": 0.2061,
+    "simple_rule": 0.2334
+   },
+   "undercut": {
+    "cases": 4,
+    "system": 0.4868,
+    "simple_rule": 0.2592
+   },
+   "race_order": {
+    "cases": 21,
+    "system": 6.0,
+    "simple_rule": 6.0
+   }
+  },
+  {
+   "session_id": "2026_singapore_R",
+   "rejoin": {
+    "cases": 19,
+    "system": 0.7895,
+    "simple_rule": 0.8947
+   },
+   "rival_pit": {
+    "cases": 885,
+    "system": 0.129,
+    "simple_rule": 0.1376
+   },
+   "undercut": {
+    "cases": 3,
+    "system": 0.0705,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 21,
+    "system": 1.5238,
+    "simple_rule": 1.7143
+   }
+  },
+  {
+   "session_id": "2026_unitedstates_R",
+   "rejoin": {
+    "cases": 30,
+    "system": 0.6333,
+    "simple_rule": 0.9667
+   },
+   "rival_pit": {
+    "cases": 893,
+    "system": 0.1257,
+    "simple_rule": 0.1123
+   },
+   "undercut": {
+    "cases": 3,
+    "system": 0.1126,
+    "simple_rule": 0.2444
+   },
+   "race_order": {
+    "cases": 40,
+    "system": 1.6,
+    "simple_rule": 1.3
+   }
+  },
+  {
+   "session_id": "2026_mexicocity_R",
+   "rejoin": {
+    "cases": 20,
+    "system": 0.4,
+    "simple_rule": 0.6
+   },
+   "rival_pit": {
+    "cases": 969,
+    "system": 0.1608,
+    "simple_rule": 0.1722
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.0607,
+    "simple_rule": 0.2325
+   },
+   "race_order": {
+    "cases": 38,
+    "system": 3.3684,
+    "simple_rule": 3.9474
+   }
+  },
+  {
+   "session_id": "2026_saopaulo_R",
+   "rejoin": {
+    "cases": 17,
+    "system": 0.5882,
+    "simple_rule": 0.3529
+   },
+   "rival_pit": {
+    "cases": 827,
+    "system": 0.1831,
+    "simple_rule": 0.1694
+   },
+   "undercut": {
+    "cases": 1,
+    "system": 0.0473,
+    "simple_rule": 0.2681
+   },
+   "race_order": {
+    "cases": 10,
+    "system": 1.8,
+    "simple_rule": 1.4
+   }
+  }
+ ],
+ "holdout_2026": {
+  "scored_at_utc": "2026-12-23T06:09:54.938902+00:00",
+  "frozen_at_utc": "2026-12-23T06:09:10.939871+00:00",
+  "protocol_version": "blind-protocol-v1",
+  "completeness": [
+   {
+    "session_id": "2026_lasvegas_R",
+    "included": false,
+    "problems": [
+     "incomplete_finisher: LAW lacks lap time or tyre data on 68% of its laps"
+    ],
+    "notes": [
+     "ALO: timing 50 laps, official 49",
+     "ALB did not start (DNS)"
+    ],
+    "race_laps": 50,
+    "cars": 22,
+    "worst_finisher_missing_share": 0.68
+   },
+   {
+    "session_id": "2026_qatar_R",
+    "included": true,
+    "problems": [],
+    "notes": [
+     "ALO: timing 35 laps, official 34"
+    ],
+    "race_laps": 57,
+    "cars": 22,
+    "worst_finisher_missing_share": 0.0
+   },
+   {
+    "session_id": "2026_abudhabi_R",
+    "included": false,
+    "problems": [
+     "incomplete_finisher: LAW lacks lap time or tyre data on 62% of its laps"
+    ],
+    "notes": [
+     "LIN did not start (DNF)"
+    ],
+    "race_laps": 58,
+    "cars": 22,
+    "worst_finisher_missing_share": 0.6207
+   }
+  ],
+  "processed_sha256": {
+   "2026_qatar_R": "7ec36a48bd059a9ca26631fb4b843ceb9f7227b2756f6744eb7123963c4ed7e3"
+  },
+  "scores": {
+   "races": 1,
+   "rejoin": {
+    "races": 1,
+    "cases": 30,
+    "system": 0.7667,
+    "simple_rule": 0.6333,
+    "difference": 0.1333,
+    "difference_95": [
+     0.1333,
+     0.1333
+    ],
+    "exact_share": 0.5,
+    "within_one_share": 0.7667,
+    "range_coverage": 0.7333,
+    "range_width": 1.133,
+    "mean_signed_error": 0.367,
+    "traffic": {
+     "share": 0.2,
+     "mean_probability": 0.172,
+     "auc": 0.8125,
+     "brier": 0.1339
+    },
+    "refused": {},
+    "neutralised_during_stop": {
+     "races": 1,
+     "cases": 11,
+     "system": 2.1818,
+     "simple_rule": 2.6364,
+     "difference": -0.4545,
+     "difference_95": [
+      -0.4545,
+      -0.4545
+     ],
+     "exact_share": 0.0909,
+     "within_one_share": 0.3636,
+     "range_coverage": 0.3636,
+     "range_width": 2.091,
+     "mean_signed_error": 1.818,
+     "traffic": {
+      "share": 0.4545,
+      "mean_probability": 0.2823,
+      "auc": 0.7667,
+      "brier": 0.22
+     }
+    },
+    "own_pit_loss_estimate": {
+     "races": 1,
+     "cases": 30,
+     "system": 0.7667,
+     "simple_rule": 0.6333,
+     "difference": 0.1333,
+     "difference_95": [
+      0.1333,
+      0.1333
+     ],
+     "exact_share": 0.5,
+     "within_one_share": 0.7667,
+     "range_coverage": 0.7333,
+     "range_width": 1.133,
+     "mean_signed_error": 0.367,
+     "traffic": {
+      "share": 0.2,
+      "mean_probability": 0.172,
+      "auc": 0.8125,
+      "brier": 0.1339
+     }
+    },
+    "assumed_23_s": {
+     "races": 0,
+     "cases": 0
+    }
+   },
+   "rival_pit": {
+    "races": 1,
+    "cases": 875,
+    "system": 0.1175,
+    "simple_rule": 0.1598,
+    "difference": -0.0424,
+    "difference_95": [
+     -0.0424,
+     -0.0424
+    ],
+    "base_rate": 0.2229,
+    "auc": 0.9279,
+    "simple_rule_auc": 0.8385,
+    "calibration": [
+     {
+      "low": 0,
+      "high": 0.05,
+      "cases": 317,
+      "said": 0.0294,
+      "happened": 0.0
+     },
+     {
+      "low": 0.05,
+      "high": 0.1,
+      "cases": 196,
+      "said": 0.0692,
+      "happened": 0.0357
+     },
+     {
+      "low": 0.1,
+      "high": 0.2,
+      "cases": 108,
+      "said": 0.153,
+      "happened": 0.2222
+     },
+     {
+      "low": 0.2,
+      "high": 0.3,
+      "cases": 121,
+      "said": 0.2351,
+      "happened": 0.5785
+     },
+     {
+      "low": 0.3,
+      "high": 0.4,
+      "cases": 63,
+      "said": 0.3382,
+      "happened": 0.5714
+     },
+     {
+      "low": 0.4,
+      "high": 0.5,
+      "cases": 17,
+      "said": 0.4542,
+      "happened": 0.7059
+     },
+     {
+      "low": 0.5,
+      "high": 1.0,
+      "cases": 53,
+      "said": 0.5835,
+      "happened": 0.8679
+     }
+    ],
+    "refused": {
+     "early": 88,
+     "neutralised": 30,
+     "in_pit": 37,
+     "retired_before_answer": 11
+    }
+   },
+   "undercut": {
+    "races": 1,
+    "cases": 1,
+    "system": 0.187,
+    "simple_rule": 0.2681,
+    "difference": -0.0811,
+    "difference_95": [
+     -0.0811,
+     -0.0811
+    ],
+    "attempts": 11,
+    "rival_did_not_answer": 6,
+    "success_rate": 1.0,
+    "auc": null,
+    "bands": [
+     {
+      "said": 0.5676,
+      "cases": 1,
+      "happened": 1.0
+     }
+    ],
+    "refused": {}
+   },
+   "race_order": {
+    "races": 1,
+    "cases": 20,
+    "system": 2.0,
+    "simple_rule": 3.1,
+    "difference": -1.1,
+    "difference_95": [
+     -1.1,
+     -1.1
+    ],
+    "decisions": 1,
+    "refused_decisions": 2,
+    "refused": {
+     "unsupported_lapped_field": 2
+    },
+    "dry_at_decision": {
+     "races": 1,
+     "cases": 20,
+     "system": 2.0,
+     "simple_rule": 3.1,
+     "difference": -1.1,
+     "difference_95": [
+      -1.1,
+      -1.1
+     ],
+     "decisions": 1,
+     "refused_decisions": 2
+    },
+    "wet_tyres_at_decision": {
+     "races": 0,
+     "cases": 0,
+     "decisions": 0,
+     "refused_decisions": 2
+    }
+   }
+  },
+  "by_race": [
+   {
+    "session_id": "2026_qatar_R",
+    "rejoin": {
+     "cases": 30,
+     "system": 0.7667,
+     "simple_rule": 0.6333
+    },
+    "rival_pit": {
+     "cases": 875,
+     "system": 0.1175,
+     "simple_rule": 0.1598
+    },
+    "undercut": {
+     "cases": 1,
+     "system": 0.187,
+     "simple_rule": 0.2681
+    },
+    "race_order": {
+     "cases": 20,
+     "system": 2.0,
+     "simple_rule": 3.1
+    }
+   }
+  ]
+ },
+ "development_leave_one_season_out": {
+  "2022": {
+   "rejoin": {
+    "cases": 449,
+    "mae_positions": 0.7951,
+    "simple_rule_mae": 1.3474,
+    "range_coverage": 0.8151
+   },
+   "rival_pit": {
+    "cases": 15336,
+    "brier": 0.12451,
+    "simple_rule_brier": 0.14298
+   },
+   "undercut": {
+    "cases": 67,
+    "brier": 0.27544,
+    "simple_rule_brier": 0.25
+   }
+  },
+  "2023": {
+   "rejoin": {
+    "cases": 508,
+    "mae_positions": 0.7421,
+    "simple_rule_mae": 1.2677,
+    "range_coverage": 0.8622
+   },
+   "rival_pit": {
+    "cases": 18042,
+    "brier": 0.11644,
+    "simple_rule_brier": 0.13672
+   },
+   "undercut": {
+    "cases": 92,
+    "brier": 0.20755,
+    "simple_rule_brier": 0.24948
+   }
+  },
+  "2024": {
+   "rejoin": {
+    "cases": 539,
+    "mae_positions": 0.8609,
+    "simple_rule_mae": 1.4601,
+    "range_coverage": 0.82
+   },
+   "rival_pit": {
+    "cases": 18801,
+    "brier": 0.10458,
+    "simple_rule_brier": 0.12333
+   },
+   "undercut": {
+    "cases": 94,
+    "brier": 0.1938,
+    "simple_rule_brier": 0.25524
+   }
+  }
+ },
+ "verdicts": {
+  "rejoin": "not_confirmed",
+  "rival_pit": "advantage",
+  "undercut": "no_advantage",
+  "race_order": "no_advantage"
+ },
+ "notes": [
+  "2025 與 2026 前 20 站在做法定案前已看過初步成績；只有保留測試是全新資料。",
+  "同一場比賽的答案彼此相關，所以區間以場為單位重抽。"
+ ],
+ "elapsed_s": 3.3
+}

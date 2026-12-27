@@ -1,0 +1,25 @@
+{
+  "args": [
+    "--method",
+    "tools/call",
+    "--tool-name",
+    "get_race_state",
+    "--tool-arg",
+    "session_id=2025_bahrain_R",
+    "driver=VER",
+    "as_of_lap=20"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 3.27,
+  "json": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"ok\": true,\n  \"tool\": \"get_race_state\",\n  \"trace_id\": \"ceecab227f5f4adb8674c70db2f984c1\",\n  \"data_cutoff_lap\": 20,\n  \"model_version\": \"cpu-prototype-06e8a176ddc4\",\n  \"rules_version\": \"not_applicable\",\n  \"scenario_id\": \"green-fixed\",\n  \"units\": {\n    \"time\": \"s\",\n    \"lap\": \"completed_laps\",\n    \"temperature\": \"degC\",\n    \"delta_s\": \"s\",\n    \"remaining_time_s\": \"s\"\n  },\n  \"assumptions\": [],\n  \"error\": null,\n  \"data\": {\n    \"session_id\": \"2025_bahrain_R\",\n    \"season\": 2025,\n    \"race\": \"Bahrain\",\n    \"driver\": \"VER\",\n    \"team\": \"Red Bull Racing\",\n    \"lap\": 20,\n    \"lap_time_s\": 100.427,\n    \"compound\": \"HARD\",\n    \"tyre_age\": 10,\n    \"stint\": 2,\n    \"pit_in\": false,\n    \"pit_out\": false,\n    \"track_status\": \"1\",\n    \"is_accurate\": true,\n    \"position\": 8,\n    \"lap_start_s\": 5239.67,\n    \"lap_end_s\": 5340.097,\n    \"total_laps\": 57,\n    \"race_progress\": 0.3508771929824561,\n    \"weather_time_s\": 5235.05,\n    \"air_temp_c\": 26.7,\n    \"track_temp_c\": 31.1,\n    \"rainfall\": false,\n    \"clean\": true,\n    \"exclusion_reasons\": \"\",\n    \"recent_pace_s\": 98.553,\n    \"strategy_available\": true,\n    \"strategy_mode\": \"validated_dry\",\n    \"pace_basis\": \"recent_clean_laps\",\n    \"wet_reference\": false,\n    \"reference_compound\": \"HARD\",\n    \"reference_tyre_age\": 10,\n    \"as_of_lap\": 20,\n    \"data_cutoff_lap\": 20,\n    \"remaining_laps\": 37,\n    \"scheduled_laps\": 57,\n    \"distance_verified\": true,\n    \"distance_source\": \"https://www.formula1.com/en/racing/2025/bahrain\",\n    \"data_cutoff_time_s\": 5340.097,\n    \"current_flag\": {\n      \"kind\": \"GREEN\",\n      \"status\": \"1\",\n      \"source\": \"completed_lap_status_fallback\",\n      \"verified\": false,\n      \"observed_at_s\": 5340.097,\n      \"uncertainty\": \"Lap aggregate is not an exact current event; conservative state and remaining duration are assumptions.\"\n    },\n    \"decision_context\": {\n      \"session_id\": \"2025_bahrain_R\",\n      \"driver\": \"VER\",\n      \"as_of_lap\": 20,\n      \"as_of_time_s\": 5340.097,\n      \"mode\": \"decision_time\",\n      \"objective\": \"remaining_time\",\n      \"model_version\": null,\n      \"rules_version\": null\n    },\n    \"used_compounds\": [\n      \"HARD\",\n      \"SOFT\"\n    ],\n    \"used_wet_tyres\": false,\n    \"red_flag_seen\": false,\n    \"completed_pit_stops\": 1,\n    \"source\": \"TracingInsights-Archive / FastF1-derived historical snapshot\",\n    \"quality\": {\n      \"observed_laps\": 20,\n      \"clean_laps\": 17,\n      \"current_lap_clean\": true,\n      \"recent_pace_observations\": 3,\n      \"weather_alignment\": \"last observation at or before lap start (backward asof)\",\n      \"limitations\": [\n        \"Timing synchronization does not exclude traffic or driving errors.\",\n        \"Tyre-set inventory is not available; fresh replacement tyres are assumed.\"\n      ]\n    },\n    \"strategy_note\": \"依決策時刻已完成的觀測試算；未來天氣與圈速情境須另行指定。\"\n  },\n  \"data_cutoff_time_s\": 5340.097,\n  \"decision_context\": {\n    \"session_id\": \"2025_bahrain_R\",\n    \"driver\": \"VER\",\n    \"as_of_lap\": 20,\n    \"as_of_time_s\": 5340.097,\n    \"mode\": \"decision_time\",\n    \"objective\": \"remaining_time\",\n    \"model_version\": null,\n    \"rules_version\": null\n  },\n  \"elapsed_ms\": 58.11\n}"
+      }
+    ],
+    "isError": false
+  },
+  "stdout_head": null,
+  "stderr_tail": ""
+}

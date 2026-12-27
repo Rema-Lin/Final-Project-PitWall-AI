@@ -1,0 +1,28 @@
+{
+  "args": [
+    "--method",
+    "prompts/get",
+    "--prompt-name",
+    "race_engineer_briefing",
+    "--prompt-args",
+    "session_id=2025_bahrain_R",
+    "driver=VER",
+    "as_of_lap=20"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 3.18,
+  "json": {
+    "description": "Evidence-first briefing template for an external MCP client.",
+    "messages": [
+      {
+        "role": "user",
+        "content": {
+          "type": "text",
+          "text": "使用繁體中文分析 2025_bahrain_R / VER，決策時點是已完成第 20 圈。先查 get_race_state 與 get_stint_history，再比較合法策略。只引述工具回傳欄位，附 trace_id、plan_id、欄位與秒數單位；說明天氣與進站損失假設、誤差及是否足以排序。不得讀取未來圈速；Monte Carlo 的機率只能稱為方案比較的模擬機率，不是勝率。此伺服器不包含 LLM；你所用客戶端必須另行評估工具調用能力。"
+        }
+      }
+    ]
+  },
+  "stdout_head": null,
+  "stderr_tail": ""
+}

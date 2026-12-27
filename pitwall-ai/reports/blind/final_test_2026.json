@@ -1,0 +1,1205 @@
+{
+ "scored_at_utc": "2026-12-27T05:50:42.350034+00:00",
+ "frozen_at_utc": "2026-12-27T05:46:46.770781+00:00",
+ "protocol_version": "final-test-v1",
+ "protocol_sha256": "f12b8f3f74d6704fe1c347031304877882a9037e9590634938645e165d358593",
+ "removed_cars": {
+  "2026_lasvegas_R": [
+   "LAW"
+  ],
+  "2026_abudhabi_R": [
+   "LAW"
+  ]
+ },
+ "best_fixed_seconds": 18,
+ "completeness": [
+  {
+   "session_id": "2026_lasvegas_R",
+   "included": true,
+   "problems": [],
+   "notes": [
+    "ALO: timing 50 laps, official 49",
+    "ALB did not start (DNS)"
+   ],
+   "race_laps": 50,
+   "cars": 21,
+   "worst_finisher_missing_share": 0.02
+  },
+  {
+   "session_id": "2026_abudhabi_R",
+   "included": true,
+   "problems": [],
+   "notes": [
+    "LIN did not start (DNF)"
+   ],
+   "race_laps": 58,
+   "cars": 21,
+   "worst_finisher_missing_share": 0.0
+  }
+ ],
+ "processed_sha256": {
+  "2026_lasvegas_R": "c43957740655ebc5ea585c633ec899b1801f2533cd87d638e56dd4a93bb82b96",
+  "2026_abudhabi_R": "88e4aa9d9ca94302604549eef9d8701ba834ebd70efcb4cc6ba7b6429dc65d91"
+ },
+ "rejoin": {
+  "all": {
+   "cases": 29,
+   "system": 0.6552,
+   "best_fixed": 0.7931,
+   "fixed_23_s": 0.8966
+  },
+  "2026_lasvegas_R": {
+   "cases": 0,
+   "system": null,
+   "best_fixed": null,
+   "fixed_23_s": null
+  },
+  "2026_abudhabi_R": {
+   "cases": 29,
+   "system": 0.6552,
+   "best_fixed": 0.7931,
+   "fixed_23_s": 0.8966
+  }
+ },
+ "scores": {
+  "races": 2,
+  "rejoin": {
+   "races": 1,
+   "cases": 29,
+   "system": 0.6552,
+   "simple_rule": 0.8966,
+   "difference": -0.2414,
+   "difference_95": [
+    -0.2414,
+    -0.2414
+   ],
+   "exact_share": 0.4483,
+   "within_one_share": 0.8966,
+   "range_coverage": 0.931,
+   "range_width": 1.586,
+   "mean_signed_error": 0.034,
+   "traffic": {
+    "share": 0.3448,
+    "mean_probability": 0.2103,
+    "auc": 0.6947,
+    "brier": 0.2234
+   },
+   "refused": {
+    "neutralised": 5
+   },
+   "neutralised_during_stop": {
+    "races": 2,
+    "cases": 22,
+    "system": 4.7273,
+    "simple_rule": 5.9545,
+    "difference": -1.2273,
+    "difference_95": [
+     -1.5625,
+     -0.3333
+    ],
+    "exact_share": 0.0455,
+    "within_one_share": 0.2727,
+    "range_coverage": 0.1364,
+    "range_width": 2.0,
+    "mean_signed_error": 4.727,
+    "traffic": {
+     "share": 0.4091,
+     "mean_probability": 0.2362,
+     "auc": 0.6325,
+     "brier": 0.2591
+    }
+   },
+   "own_pit_loss_estimate": {
+    "races": 1,
+    "cases": 29,
+    "system": 0.6552,
+    "simple_rule": 0.8966,
+    "difference": -0.2414,
+    "difference_95": [
+     -0.2414,
+     -0.2414
+    ],
+    "exact_share": 0.4483,
+    "within_one_share": 0.8966,
+    "range_coverage": 0.931,
+    "range_width": 1.586,
+    "mean_signed_error": 0.034,
+    "traffic": {
+     "share": 0.3448,
+     "mean_probability": 0.2103,
+     "auc": 0.6947,
+     "brier": 0.2234
+    }
+   },
+   "assumed_23_s": {
+    "races": 0,
+    "cases": 0
+   }
+  },
+  "rival_pit": {
+   "races": 2,
+   "cases": 1451,
+   "system": 0.1228,
+   "simple_rule": 0.1387,
+   "difference": -0.0159,
+   "difference_95": [
+    -0.018,
+    -0.013
+   ],
+   "base_rate": 0.1792,
+   "auc": 0.8423,
+   "simple_rule_auc": 0.7511,
+   "calibration": [
+    {
+     "low": 0,
+     "high": 0.05,
+     "cases": 337,
+     "said": 0.0319,
+     "happened": 0.003
+    },
+    {
+     "low": 0.05,
+     "high": 0.1,
+     "cases": 244,
+     "said": 0.0746,
+     "happened": 0.0451
+    },
+    {
+     "low": 0.1,
+     "high": 0.2,
+     "cases": 240,
+     "said": 0.1393,
+     "happened": 0.05
+    },
+    {
+     "low": 0.2,
+     "high": 0.3,
+     "cases": 63,
+     "said": 0.2556,
+     "happened": 0.2222
+    },
+    {
+     "low": 0.3,
+     "high": 0.4,
+     "cases": 74,
+     "said": 0.3355,
+     "happened": 0.3243
+    },
+    {
+     "low": 0.4,
+     "high": 0.5,
+     "cases": 149,
+     "said": 0.462,
+     "happened": 0.255
+    },
+    {
+     "low": 0.5,
+     "high": 1.0,
+     "cases": 344,
+     "said": 0.5963,
+     "happened": 0.4651
+    }
+   ],
+   "refused": {
+    "early": 162,
+    "neutralised": 161,
+    "in_pit": 32,
+    "retired_before_answer": 19
+   }
+  },
+  "undercut": {
+   "races": 1,
+   "cases": 5,
+   "system": 0.341,
+   "simple_rule": 0.2539,
+   "difference": 0.0871,
+   "difference_95": [
+    0.0871,
+    0.0871
+   ],
+   "attempts": 16,
+   "rival_did_not_answer": 10,
+   "success_rate": 0.6,
+   "auc": 0.4167,
+   "bands": [
+    {
+     "said": 0.7826,
+     "cases": 1,
+     "happened": 0.0
+    },
+    {
+     "said": 0.5676,
+     "cases": 1,
+     "happened": 1.0
+    },
+    {
+     "said": 0.4737,
+     "cases": 1,
+     "happened": 1.0
+    },
+    {
+     "said": 0.2464,
+     "cases": 2,
+     "happened": 0.5
+    }
+   ],
+   "refused": {
+    "neutralised": 1
+   }
+  },
+  "race_order": {
+   "races": 2,
+   "cases": 76,
+   "system": 2.7368,
+   "simple_rule": 3.3684,
+   "difference": -0.6316,
+   "difference_95": [
+    -0.8571,
+    0.0
+   ],
+   "decisions": 4,
+   "refused_decisions": 2,
+   "refused": {
+    "unsupported_lapped_field": 2
+   },
+   "dry_at_decision": {
+    "races": 2,
+    "cases": 76,
+    "system": 2.7368,
+    "simple_rule": 3.3684,
+    "difference": -0.6316,
+    "difference_95": [
+     -0.8571,
+     0.0
+    ],
+    "decisions": 4,
+    "refused_decisions": 2
+   },
+   "wet_tyres_at_decision": {
+    "races": 0,
+    "cases": 0,
+    "decisions": 0,
+    "refused_decisions": 2
+   }
+  }
+ },
+ "by_race": [
+  {
+   "session_id": "2026_lasvegas_R",
+   "rejoin": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "rival_pit": {
+    "cases": 610,
+    "system": 0.1177,
+    "simple_rule": 0.1307
+   },
+   "undercut": {
+    "cases": 0,
+    "system": null,
+    "simple_rule": null
+   },
+   "race_order": {
+    "cases": 56,
+    "system": 3.0,
+    "simple_rule": 3.8571
+   }
+  },
+  {
+   "session_id": "2026_abudhabi_R",
+   "rejoin": {
+    "cases": 29,
+    "system": 0.6552,
+    "simple_rule": 0.8966
+   },
+   "rival_pit": {
+    "cases": 841,
+    "system": 0.1265,
+    "simple_rule": 0.1444
+   },
+   "undercut": {
+    "cases": 5,
+    "system": 0.341,
+    "simple_rule": 0.2539
+   },
+   "race_order": {
+    "cases": 20,
+    "system": 2.0,
+    "simple_rule": 2.0
+   }
+  }
+ ],
+ "cases": [
+  {
+   "session_id": "2026_lasvegas_R",
+   "rejoin": [
+    {
+     "driver": "ALO",
+     "lap": 18,
+     "position": 19,
+     "low": 18,
+     "high": 20,
+     "simple": 20,
+     "actual": 15,
+     "neutralised": true,
+     "traffic_p": 0.3967,
+     "traffic": false,
+     "best_fixed": 19
+    },
+    {
+     "driver": "ANT",
+     "lap": 18,
+     "position": 13,
+     "low": 11,
+     "high": 14,
+     "simple": 15,
+     "actual": 6,
+     "neutralised": true,
+     "traffic_p": 0.2376,
+     "traffic": false,
+     "best_fixed": 14
+    },
+    {
+     "driver": "BEA",
+     "lap": 18,
+     "position": 18,
+     "low": 17,
+     "high": 18,
+     "simple": 18,
+     "actual": 14,
+     "neutralised": true,
+     "traffic_p": 0.0293,
+     "traffic": false,
+     "best_fixed": 18
+    },
+    {
+     "driver": "BOR",
+     "lap": 18,
+     "position": 17,
+     "low": 15,
+     "high": 18,
+     "simple": 18,
+     "actual": 9,
+     "neutralised": true,
+     "traffic_p": 0.5496,
+     "traffic": false,
+     "best_fixed": 18
+    },
+    {
+     "driver": "BOT",
+     "lap": 18,
+     "position": 20,
+     "low": 19,
+     "high": 20,
+     "simple": 20,
+     "actual": 17,
+     "neutralised": true,
+     "traffic_p": 0.0,
+     "traffic": false,
+     "best_fixed": 20
+    },
+    {
+     "driver": "CAM",
+     "lap": 17,
+     "position": 19,
+     "low": 17,
+     "high": 20,
+     "simple": 20,
+     "actual": 19,
+     "neutralised": true,
+     "traffic_p": 0.3683,
+     "traffic": false,
+     "best_fixed": 19
+    },
+    {
+     "driver": "COL",
+     "lap": 18,
+     "position": 15,
+     "low": 14,
+     "high": 17,
+     "simple": 18,
+     "actual": 10,
+     "neutralised": true,
+     "traffic_p": 0.3201,
+     "traffic": true,
+     "best_fixed": 15
+    },
+    {
+     "driver": "GAS",
+     "lap": 18,
+     "position": 14,
+     "low": 12,
+     "high": 15,
+     "simple": 15,
+     "actual": 5,
+     "neutralised": true,
+     "traffic_p": 0.3362,
+     "traffic": true,
+     "best_fixed": 14
+    },
+    {
+     "driver": "HAD",
+     "lap": 18,
+     "position": 13,
+     "low": 11,
+     "high": 14,
+     "simple": 15,
+     "actual": 4,
+     "neutralised": true,
+     "traffic_p": 0.2641,
+     "traffic": true,
+     "best_fixed": 14
+    },
+    {
+     "driver": "HUL",
+     "lap": 18,
+     "position": 18,
+     "low": 17,
+     "high": 18,
+     "simple": 18,
+     "actual": 13,
+     "neutralised": true,
+     "traffic_p": 0.0226,
+     "traffic": true,
+     "best_fixed": 18
+    },
+    {
+     "driver": "LEC",
+     "lap": 18,
+     "position": 15,
+     "low": 13,
+     "high": 16,
+     "simple": 18,
+     "actual": 8,
+     "neutralised": true,
+     "traffic_p": 0.2715,
+     "traffic": true,
+     "best_fixed": 15
+    },
+    {
+     "driver": "NOR",
+     "lap": 18,
+     "position": 14,
+     "low": 12,
+     "high": 15,
+     "simple": 16,
+     "actual": 7,
+     "neutralised": true,
+     "traffic_p": 0.3016,
+     "traffic": true,
+     "best_fixed": 15
+    },
+    {
+     "driver": "PIA",
+     "lap": 18,
+     "position": 14,
+     "low": 13,
+     "high": 15,
+     "simple": 16,
+     "actual": 12,
+     "neutralised": true,
+     "traffic_p": 0.332,
+     "traffic": false,
+     "best_fixed": 15
+    },
+    {
+     "driver": "RUS",
+     "lap": 18,
+     "position": 12,
+     "low": 11,
+     "high": 14,
+     "simple": 15,
+     "actual": 2,
+     "neutralised": true,
+     "traffic_p": 0.2844,
+     "traffic": true,
+     "best_fixed": 14
+    },
+    {
+     "driver": "SAI",
+     "lap": 18,
+     "position": 17,
+     "low": 16,
+     "high": 18,
+     "simple": 18,
+     "actual": 11,
+     "neutralised": true,
+     "traffic_p": 0.5021,
+     "traffic": true,
+     "best_fixed": 18
+    },
+    {
+     "driver": "VER",
+     "lap": 18,
+     "position": 12,
+     "low": 11,
+     "high": 14,
+     "simple": 15,
+     "actual": 1,
+     "neutralised": true,
+     "traffic_p": 0.2577,
+     "traffic": false,
+     "best_fixed": 14
+    }
+   ],
+   "undercut": [
+    {
+     "attacker": "GAS",
+     "rival": "LIN",
+     "lap": 18,
+     "gap_s": 0.825,
+     "rate": 0.7826,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "NOR",
+     "rival": "HAM",
+     "lap": 18,
+     "gap_s": 0.254,
+     "rate": 0.7826,
+     "answered": true,
+     "scored": false,
+     "won": null
+    }
+   ],
+   "race_order": [
+    {
+     "lap": 12,
+     "cars": 20,
+     "error": 80,
+     "simple_error": 76,
+     "wet": false
+    },
+    {
+     "lap": 25,
+     "cars": 18,
+     "error": 52,
+     "simple_error": 104,
+     "wet": false
+    },
+    {
+     "lap": 37,
+     "cars": 18,
+     "error": 36,
+     "simple_error": 36,
+     "wet": false
+    }
+   ]
+  },
+  {
+   "session_id": "2026_abudhabi_R",
+   "rejoin": [
+    {
+     "driver": "ALB",
+     "lap": 14,
+     "position": 19,
+     "low": 17,
+     "high": 19,
+     "simple": 19,
+     "actual": 18,
+     "neutralised": false,
+     "traffic_p": 0.1926,
+     "traffic": true,
+     "best_fixed": 19
+    },
+    {
+     "driver": "ALB",
+     "lap": 41,
+     "position": 16,
+     "low": 15,
+     "high": 16,
+     "simple": 16,
+     "actual": 15,
+     "neutralised": false,
+     "traffic_p": 0.0,
+     "traffic": false,
+     "best_fixed": 16
+    },
+    {
+     "driver": "ALO",
+     "lap": 14,
+     "position": 19,
+     "low": 18,
+     "high": 20,
+     "simple": 20,
+     "actual": 19,
+     "neutralised": false,
+     "traffic_p": 0.1118,
+     "traffic": true,
+     "best_fixed": 19
+    },
+    {
+     "driver": "ALO",
+     "lap": 36,
+     "position": 18,
+     "low": 18,
+     "high": 18,
+     "simple": 18,
+     "actual": 16,
+     "neutralised": true,
+     "traffic_p": 0.0,
+     "traffic": false,
+     "best_fixed": 18
+    },
+    {
+     "driver": "ANT",
+     "lap": 14,
+     "position": 7,
+     "low": 6,
+     "high": 8,
+     "simple": 9,
+     "actual": 7,
+     "neutralised": false,
+     "traffic_p": 0.1755,
+     "traffic": false,
+     "best_fixed": 8
+    },
+    {
+     "driver": "ANT",
+     "lap": 30,
+     "position": 8,
+     "low": 7,
+     "high": 8,
+     "simple": 8,
+     "actual": 8,
+     "neutralised": false,
+     "traffic_p": 0.2056,
+     "traffic": false,
+     "best_fixed": 7
+    },
+    {
+     "driver": "BEA",
+     "lap": 20,
+     "position": 12,
+     "low": 11,
+     "high": 13,
+     "simple": 14,
+     "actual": 13,
+     "neutralised": false,
+     "traffic_p": 0.5462,
+     "traffic": true,
+     "best_fixed": 10
+    },
+    {
+     "driver": "BEA",
+     "lap": 37,
+     "position": 12,
+     "low": 11,
+     "high": 13,
+     "simple": 13,
+     "actual": 11,
+     "neutralised": true,
+     "traffic_p": 0.3061,
+     "traffic": false,
+     "best_fixed": 12
+    },
+    {
+     "driver": "BOR",
+     "lap": 14,
+     "position": 17,
+     "low": 16,
+     "high": 18,
+     "simple": 18,
+     "actual": 15,
+     "neutralised": false,
+     "traffic_p": 0.0444,
+     "traffic": false,
+     "best_fixed": 18
+    },
+    {
+     "driver": "BOR",
+     "lap": 29,
+     "position": 17,
+     "low": 16,
+     "high": 17,
+     "simple": 16,
+     "actual": 17,
+     "neutralised": false,
+     "traffic_p": 0.3494,
+     "traffic": true,
+     "best_fixed": 16
+    },
+    {
+     "driver": "CAM",
+     "lap": 23,
+     "position": 18,
+     "low": 17,
+     "high": 18,
+     "simple": 18,
+     "actual": 17,
+     "neutralised": false,
+     "traffic_p": 0.0145,
+     "traffic": false,
+     "best_fixed": 18
+    },
+    {
+     "driver": "CAM",
+     "lap": 40,
+     "position": 16,
+     "low": 16,
+     "high": 16,
+     "simple": 16,
+     "actual": 16,
+     "neutralised": false,
+     "traffic_p": 0.0123,
+     "traffic": false,
+     "best_fixed": 16
+    },
+    {
+     "driver": "COL",
+     "lap": 13,
+     "position": 19,
+     "low": 18,
+     "high": 20,
+     "simple": 20,
+     "actual": 19,
+     "neutralised": false,
+     "traffic_p": 0.1628,
+     "traffic": false,
+     "best_fixed": 19
+    },
+    {
+     "driver": "COL",
+     "lap": 33,
+     "position": 17,
+     "low": 16,
+     "high": 18,
+     "simple": 17,
+     "actual": 16,
+     "neutralised": false,
+     "traffic_p": 0.4098,
+     "traffic": false,
+     "best_fixed": 17
+    },
+    {
+     "driver": "GAS",
+     "lap": 15,
+     "position": 13,
+     "low": 11,
+     "high": 14,
+     "simple": 15,
+     "actual": 14,
+     "neutralised": false,
+     "traffic_p": 0.179,
+     "traffic": false,
+     "best_fixed": 13
+    },
+    {
+     "driver": "HAD",
+     "lap": 14,
+     "position": 8,
+     "low": 7,
+     "high": 9,
+     "simple": 10,
+     "actual": 9,
+     "neutralised": false,
+     "traffic_p": 0.4245,
+     "traffic": true,
+     "best_fixed": 9
+    },
+    {
+     "driver": "HAD",
+     "lap": 34,
+     "position": 8,
+     "low": 8,
+     "high": 8,
+     "simple": 8,
+     "actual": 8,
+     "neutralised": false,
+     "traffic_p": 0.0068,
+     "traffic": false,
+     "best_fixed": 8
+    },
+    {
+     "driver": "HAM",
+     "lap": 15,
+     "position": 9,
+     "low": 8,
+     "high": 11,
+     "simple": 12,
+     "actual": 9,
+     "neutralised": false,
+     "traffic_p": 0.3803,
+     "traffic": true,
+     "best_fixed": 9
+    },
+    {
+     "driver": "HAM",
+     "lap": 35,
+     "position": 8,
+     "low": 7,
+     "high": 8,
+     "simple": 8,
+     "actual": 7,
+     "neutralised": false,
+     "traffic_p": 0.0237,
+     "traffic": false,
+     "best_fixed": 8
+    },
+    {
+     "driver": "HUL",
+     "lap": 19,
+     "position": 13,
+     "low": 12,
+     "high": 14,
+     "simple": 15,
+     "actual": 14,
+     "neutralised": false,
+     "traffic_p": 0.1747,
+     "traffic": false,
+     "best_fixed": 15
+    },
+    {
+     "driver": "HUL",
+     "lap": 37,
+     "position": 13,
+     "low": 12,
+     "high": 14,
+     "simple": 13,
+     "actual": 12,
+     "neutralised": true,
+     "traffic_p": 0.2448,
+     "traffic": true,
+     "best_fixed": 12
+    },
+    {
+     "driver": "LEC",
+     "lap": 20,
+     "position": 9,
+     "low": 8,
+     "high": 10,
+     "simple": 10,
+     "actual": 8,
+     "neutralised": false,
+     "traffic_p": 0.3085,
+     "traffic": false,
+     "best_fixed": 9
+    },
+    {
+     "driver": "LEC",
+     "lap": 37,
+     "position": 7,
+     "low": 7,
+     "high": 8,
+     "simple": 8,
+     "actual": 6,
+     "neutralised": true,
+     "traffic_p": 0.1717,
+     "traffic": false,
+     "best_fixed": 7
+    },
+    {
+     "driver": "NOR",
+     "lap": 30,
+     "position": 8,
+     "low": 7,
+     "high": 8,
+     "simple": 8,
+     "actual": 7,
+     "neutralised": false,
+     "traffic_p": 0.3162,
+     "traffic": true,
+     "best_fixed": 7
+    },
+    {
+     "driver": "PER",
+     "lap": 15,
+     "position": 20,
+     "low": 20,
+     "high": 20,
+     "simple": 20,
+     "actual": 20,
+     "neutralised": false,
+     "traffic_p": 0.0,
+     "traffic": false,
+     "best_fixed": 20
+    },
+    {
+     "driver": "PER",
+     "lap": 36,
+     "position": 19,
+     "low": 19,
+     "high": 19,
+     "simple": 19,
+     "actual": 18,
+     "neutralised": true,
+     "traffic_p": 0.0,
+     "traffic": false,
+     "best_fixed": 19
+    },
+    {
+     "driver": "PIA",
+     "lap": 33,
+     "position": 4,
+     "low": 3,
+     "high": 5,
+     "simple": 5,
+     "actual": 3,
+     "neutralised": false,
+     "traffic_p": 0.4927,
+     "traffic": false,
+     "best_fixed": 4
+    },
+    {
+     "driver": "RUS",
+     "lap": 18,
+     "position": 5,
+     "low": 4,
+     "high": 7,
+     "simple": 7,
+     "actual": 7,
+     "neutralised": false,
+     "traffic_p": 0.4972,
+     "traffic": false,
+     "best_fixed": 5
+    },
+    {
+     "driver": "RUS",
+     "lap": 31,
+     "position": 8,
+     "low": 7,
+     "high": 8,
+     "simple": 8,
+     "actual": 8,
+     "neutralised": false,
+     "traffic_p": 0.3559,
+     "traffic": false,
+     "best_fixed": 8
+    },
+    {
+     "driver": "SAI",
+     "lap": 17,
+     "position": 14,
+     "low": 13,
+     "high": 15,
+     "simple": 15,
+     "actual": 16,
+     "neutralised": false,
+     "traffic_p": 0.0318,
+     "traffic": true,
+     "best_fixed": 15
+    },
+    {
+     "driver": "SAI",
+     "lap": 33,
+     "position": 18,
+     "low": 17,
+     "high": 18,
+     "simple": 18,
+     "actual": 18,
+     "neutralised": false,
+     "traffic_p": 0.1689,
+     "traffic": true,
+     "best_fixed": 17
+    },
+    {
+     "driver": "STR",
+     "lap": 22,
+     "position": 18,
+     "low": 17,
+     "high": 18,
+     "simple": 18,
+     "actual": 18,
+     "neutralised": false,
+     "traffic_p": 0.0161,
+     "traffic": false,
+     "best_fixed": 18
+    },
+    {
+     "driver": "STR",
+     "lap": 35,
+     "position": 18,
+     "low": 18,
+     "high": 18,
+     "simple": 18,
+     "actual": 17,
+     "neutralised": true,
+     "traffic_p": 0.0,
+     "traffic": false,
+     "best_fixed": 18
+    },
+    {
+     "driver": "VER",
+     "lap": 13,
+     "position": 8,
+     "low": 6,
+     "high": 9,
+     "simple": 9,
+     "actual": 9,
+     "neutralised": false,
+     "traffic_p": 0.2865,
+     "traffic": true,
+     "best_fixed": 9
+    },
+    {
+     "driver": "VER",
+     "lap": 33,
+     "position": 8,
+     "low": 7,
+     "high": 8,
+     "simple": 8,
+     "actual": 8,
+     "neutralised": false,
+     "traffic_p": 0.2113,
+     "traffic": false,
+     "best_fixed": 7
+    }
+   ],
+   "undercut": [
+    {
+     "attacker": "ALO",
+     "rival": "CAM",
+     "lap": 14,
+     "gap_s": 0.474,
+     "rate": 0.7826,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "ALO",
+     "rival": "BOR",
+     "lap": 36,
+     "gap_s": 2.786,
+     "rate": 0.2464,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "BOR",
+     "rival": "BEA",
+     "lap": 14,
+     "gap_s": 1.82,
+     "rate": 0.4737,
+     "answered": true,
+     "scored": true,
+     "won": true
+    },
+    {
+     "attacker": "BOR",
+     "rival": "BEA",
+     "lap": 29,
+     "gap_s": 1.054,
+     "rate": 0.5676,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "CAM",
+     "rival": "BEA",
+     "lap": 23,
+     "gap_s": 1.72,
+     "rate": 0.4737,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "CAM",
+     "rival": "COL",
+     "lap": 40,
+     "gap_s": 1.978,
+     "rate": 0.4737,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "COL",
+     "rival": "STR",
+     "lap": 13,
+     "gap_s": 1.306,
+     "rate": 0.5676,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "HUL",
+     "rival": "BEA",
+     "lap": 19,
+     "gap_s": 3.086,
+     "rate": 0.2464,
+     "answered": true,
+     "scored": true,
+     "won": false
+    },
+    {
+     "attacker": "LEC",
+     "rival": "ANT",
+     "lap": 37,
+     "gap_s": 3.283,
+     "rate": 0.2464,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "PER",
+     "rival": "COL",
+     "lap": 15,
+     "gap_s": 3.465,
+     "rate": 0.2464,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "RUS",
+     "rival": "VER",
+     "lap": 31,
+     "gap_s": 1.142,
+     "rate": 0.5676,
+     "answered": true,
+     "scored": true,
+     "won": true
+    },
+    {
+     "attacker": "STR",
+     "rival": "CAM",
+     "lap": 22,
+     "gap_s": 0.608,
+     "rate": 0.7826,
+     "answered": true,
+     "scored": true,
+     "won": false
+    },
+    {
+     "attacker": "STR",
+     "rival": "COL",
+     "lap": 35,
+     "gap_s": 1.272,
+     "rate": 0.5676,
+     "answered": false,
+     "scored": false,
+     "won": null
+    },
+    {
+     "attacker": "VER",
+     "rival": "ANT",
+     "lap": 13,
+     "gap_s": 2.806,
+     "rate": 0.2464,
+     "answered": true,
+     "scored": true,
+     "won": true
+    }
+   ],
+   "race_order": [
+    {
+     "lap": 14,
+     "cars": 20,
+     "error": 40,
+     "simple_error": 40,
+     "wet": false
+    }
+   ]
+  }
+ ]
+}

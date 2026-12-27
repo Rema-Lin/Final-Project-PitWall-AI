@@ -1,0 +1,287 @@
+{
+  "what": "C4 (four roles + Skills, the website's design) on the 60 formal questions, each asked once, 2026-12-27 (before the fix)",
+  "model": "qwen4-35b-a3b-ud-q5_k_xl",
+  "parts": [
+    "reports/agent_eval/formal-c4-qwen4-q5-20261227T134502-fbec7870.json",
+    "reports/agent_eval/formal-c4-qwen4-q5-rest-20261227T135010-03981701.json"
+  ],
+  "why_two_parts": "Another job changed configs/final_test_protocol.json, which C4 does not read, so the first part stopped after 9 questions. The other 51 were asked from an isolated copy. No question was asked twice.",
+  "main_score": "right without a template rescue, the same rule as reports/qwen_compare",
+  "correction": {
+    "date": "2026-12-27",
+    "questions": [
+      "formal_12",
+      "formal_14",
+      "formal_16",
+      "formal_18"
+    ],
+    "why": "These questions ask to go on with the current hard tyres, but the answer key also accepted lap times for a brand-new set. The first exam answered that way and was counted right. It now counts as wrong. The run files in 'parts' keep the first score. After the fix all four were answered with the current tyres, so that score does not change.",
+    "before_correction": {
+      "right": 45,
+      "right_with_template": 48,
+      "tool_and_arguments_correct_rate": 0.85,
+      "difference_after_fix": {
+        "paired_cases": 60,
+        "difference": 0.0833,
+        "ci95": [
+          -0.0333,
+          0.2
+        ],
+        "method": "paired by question; cluster bootstrap over questions"
+      }
+    }
+  },
+  "right": 41,
+  "questions": 60,
+  "right_with_template": 44,
+  "wrong": [
+    "formal_02",
+    "formal_11",
+    "formal_12",
+    "formal_13",
+    "formal_14",
+    "formal_15",
+    "formal_16",
+    "formal_17",
+    "formal_18",
+    "formal_19",
+    "formal_20",
+    "formal_25",
+    "formal_30",
+    "formal_33",
+    "formal_41",
+    "formal_43",
+    "formal_45",
+    "formal_50",
+    "formal_59"
+  ],
+  "wrong_by_cause": {
+    "fresh_tyres_assumed": [
+      "formal_11",
+      "formal_12",
+      "formal_13",
+      "formal_14",
+      "formal_15",
+      "formal_16",
+      "formal_17",
+      "formal_18",
+      "formal_19",
+      "formal_20"
+    ],
+    "rescued_by_template": [
+      "formal_41",
+      "formal_43",
+      "formal_45"
+    ],
+    "probability_limit_not_stated_as_the_scorer_expects": [
+      "formal_30",
+      "formal_50",
+      "formal_59"
+    ],
+    "no_calculation_tool_called": [
+      "formal_02",
+      "formal_33"
+    ],
+    "asked_for_a_driver_already_named": [
+      "formal_25"
+    ]
+  },
+  "summary": {
+    "runs": 60,
+    "distinct_cases": 60,
+    "task_success_rate": 0.7333,
+    "model_success_rate_without_template": 0.6833,
+    "tool_and_arguments_correct_rate": 0.7833,
+    "status_correct_rate": 0.9667,
+    "blocked_rate": 0.0,
+    "answer_semantics_pass_rate": 0.95,
+    "refusal_accuracy": {
+      "clarification": 1.0,
+      "out_of_scope": 1.0
+    },
+    "fallback_rate": 0.05,
+    "error_rate": 0.0167,
+    "first_draft_unsupported_statement_rate": 0.14,
+    "wrong_context_runs": 0,
+    "runs_with_text_tool_calls": 0,
+    "runs_with_repaired_arguments": 0,
+    "model_replies_under_1s": 26,
+    "model_timeout_runs": 0,
+    "latency_s": {
+      "total_s": {
+        "p50": 7.564,
+        "p95": 12.814
+      },
+      "model_s": {
+        "p50": 6.976,
+        "p95": 10.73
+      },
+      "tool_s": {
+        "p50": 0.098,
+        "p95": 1.813
+      }
+    },
+    "mean_model_calls": 3.95,
+    "mean_tool_calls": 1.95,
+    "tokens": {
+      "cache_creation_input_tokens": 382625,
+      "cache_read_input_tokens": 182004,
+      "input_tokens": 237,
+      "output_tokens": 26828
+    },
+    "runs_without_token_usage": 0,
+    "mean_skill_characters": 676.1,
+    "by_category": {
+      "ambiguous_or_out_of_scope": {
+        "runs": 10,
+        "task_success_rate": 0.9
+      },
+      "counterfactual": {
+        "runs": 10,
+        "task_success_rate": 0.9
+      },
+      "prediction": {
+        "runs": 10,
+        "task_success_rate": 0.0
+      },
+      "query": {
+        "runs": 10,
+        "task_success_rate": 0.9
+      },
+      "safety_car": {
+        "runs": 10,
+        "task_success_rate": 0.9
+      },
+      "strategy": {
+        "runs": 10,
+        "task_success_rate": 0.8
+      }
+    }
+  },
+  "after_fix": {
+    "what": "The same 60 questions once more after three flow errors were fixed the same day. The questions had been read, so this shows whether the errors are gone, not the accuracy on unseen questions.",
+    "source": "reports/agent_eval/formal-c4-fixed-20261227T140904-170e469c.json",
+    "right": 50,
+    "questions": 60,
+    "right_with_template": 55,
+    "wrong": [
+      "formal_04",
+      "formal_21",
+      "formal_30",
+      "formal_41",
+      "formal_43",
+      "formal_45",
+      "formal_47",
+      "formal_48",
+      "formal_50",
+      "formal_59"
+    ],
+    "right_now_wrong_before": [
+      "formal_02",
+      "formal_11",
+      "formal_12",
+      "formal_13",
+      "formal_14",
+      "formal_15",
+      "formal_16",
+      "formal_17",
+      "formal_18",
+      "formal_19",
+      "formal_20",
+      "formal_25",
+      "formal_33"
+    ],
+    "wrong_now_right_before": [
+      "formal_04",
+      "formal_21",
+      "formal_47",
+      "formal_48"
+    ],
+    "difference_from_before": {
+      "paired_cases": 60,
+      "difference": 0.15,
+      "ci95": [
+        0.0333,
+        0.2833
+      ],
+      "method": "paired by question; cluster bootstrap over questions"
+    },
+    "summary": {
+      "runs": 60,
+      "distinct_cases": 60,
+      "task_success_rate": 0.9167,
+      "model_success_rate_without_template": 0.8333,
+      "tool_and_arguments_correct_rate": 0.9667,
+      "status_correct_rate": 0.9833,
+      "blocked_rate": 0.0167,
+      "answer_semantics_pass_rate": 0.95,
+      "refusal_accuracy": {
+        "clarification": 1.0,
+        "out_of_scope": 1.0
+      },
+      "fallback_rate": 0.0833,
+      "error_rate": 0.0,
+      "first_draft_unsupported_statement_rate": 0.1765,
+      "wrong_context_runs": 0,
+      "runs_with_text_tool_calls": 0,
+      "runs_with_repaired_arguments": 0,
+      "model_replies_under_1s": 17,
+      "model_timeout_runs": 0,
+      "latency_s": {
+        "total_s": {
+          "p50": 8.195,
+          "p95": 18.195
+        },
+        "model_s": {
+          "p50": 7.549,
+          "p95": 12.445
+        },
+        "tool_s": {
+          "p50": 0.109,
+          "p95": 1.929
+        }
+      },
+      "mean_model_calls": 4.12,
+      "mean_tool_calls": 2.15,
+      "tokens": {
+        "cache_creation_input_tokens": 404723,
+        "cache_read_input_tokens": 206610,
+        "input_tokens": 247,
+        "output_tokens": 27409
+      },
+      "runs_without_token_usage": 0,
+      "mean_skill_characters": 664.9,
+      "by_category": {
+        "ambiguous_or_out_of_scope": {
+          "runs": 10,
+          "task_success_rate": 0.9
+        },
+        "counterfactual": {
+          "runs": 10,
+          "task_success_rate": 1.0
+        },
+        "prediction": {
+          "runs": 10,
+          "task_success_rate": 1.0
+        },
+        "query": {
+          "runs": 10,
+          "task_success_rate": 0.9
+        },
+        "safety_car": {
+          "runs": 10,
+          "task_success_rate": 0.8
+        },
+        "strategy": {
+          "runs": 10,
+          "task_success_rate": 0.9
+        }
+      }
+    },
+    "development_15": {
+      "source": "reports/agent_eval/c4-fixed-dev-20261227T140650-4ed8992f.json",
+      "right": 14,
+      "right_with_template": 15
+    }
+  }
+}

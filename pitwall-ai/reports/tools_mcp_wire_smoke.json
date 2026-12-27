@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "client": "custom_bounded_synchronous_jsonrpc_stdio",
+  "server": {
+    "name": "F1 PitWall CPU Prototype",
+    "version": "1.30.0"
+  },
+  "mcp_version": "1.30.0",
+  "tools": [
+    "blind_review",
+    "compare_strategies",
+    "get_race_state",
+    "get_stint_history",
+    "list_races",
+    "optimize_race_time",
+    "predict_lap_times",
+    "query_history",
+    "render_scenario",
+    "run_field_monte_carlo",
+    "run_monte_carlo",
+    "short_term_outlook",
+    "simulate_field",
+    "simulate_strategy"
+  ],
+  "tool_count": 14,
+  "resources": [
+    "pitwall://races",
+    "pitwall://model-evaluation",
+    "pitwall://rules",
+    "pitwall://skills"
+  ],
+  "prompts": [
+    "race_engineer_briefing"
+  ],
+  "real_context": {
+    "session_id": "2025_china_R",
+    "driver": "VER",
+    "as_of_lap": 20
+  },
+  "checks": [
+    "initialize",
+    "list_14_tools_strict_schemas",
+    "list_resources",
+    "read_resource",
+    "list_prompts",
+    "get_prompt",
+    "call_all_14_tools",
+    "field_optimize_matches_field_replay",
+    "future_cutoff_rejected",
+    "monte_carlo_candidates_and_probabilities",
+    "field_monte_carlo_with_traffic_and_random_incidents",
+    "raw_string_lap_rejected"
+  ],
+  "elapsed_s": 10.817,
+  "limitation": "Custom synchronous stdio client against the official SDK server; MCP Inspector UI and LLM tools not evaluated."
+}

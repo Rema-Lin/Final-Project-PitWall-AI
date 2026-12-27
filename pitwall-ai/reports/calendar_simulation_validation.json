@@ -1,0 +1,4052 @@
+{
+  "races": 113,
+  "passed": 113,
+  "llm_executed": false,
+  "cases": [
+    {
+      "session_id": "2022_bahrain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.8,
+      "plan": {
+        "race_time_from_cutoff_s": 3611.129,
+        "pure_model_time_s": 3611.129,
+        "pit_loss_s": 24.3,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "PER",
+        "gap_ahead_s": 8.564,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 27,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74be0f8412",
+        "time_range_s": [
+          3608.129,
+          3628.26
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.518
+      }
+    },
+    {
+      "session_id": "2022_saudiarabia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.95,
+      "plan": {
+        "race_time_from_cutoff_s": 2844.428,
+        "pure_model_time_s": 2840.669,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 3.759,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "GAS",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 55.321,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          2844.428,
+          2844.428
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.926
+      }
+    },
+    {
+      "session_id": "2022_australia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.4,
+      "plan": {
+        "race_time_from_cutoff_s": 3177.549,
+        "pure_model_time_s": 3176.874,
+        "pit_loss_s": 20.7,
+        "traffic_loss_s": 0.676,
+        "sc_bunching_s": -0.0,
+        "position": 3,
+        "car_ahead": "HAM",
+        "car_behind": "RUS",
+        "gap_ahead_s": 3.09,
+        "gap_behind_s": 6.044,
+        "overtakes": 2,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-d9b4370ac2",
+        "time_range_s": [
+          3177.474,
+          3181.093
+        ],
+        "saving_vs_time_best_s": 6.544,
+        "second_best_gap_s": 2.662
+      }
+    },
+    {
+      "session_id": "2022_emiliaromagna_R",
+      "driver": "VER",
+      "lap": 21,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.66,
+      "plan": {
+        "race_time_from_cutoff_s": 3538.7,
+        "pure_model_time_s": 3538.7,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PER",
+        "gap_ahead_s": null,
+        "gap_behind_s": 129.866,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3538.7,
+          3538.7
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 12.154
+      }
+    },
+    {
+      "session_id": "2022_miami_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.18,
+      "plan": {
+        "race_time_from_cutoff_s": 3442.313,
+        "pure_model_time_s": 3442.313,
+        "pit_loss_s": 20.3,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "LEC",
+        "gap_ahead_s": null,
+        "gap_behind_s": 2.813,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 27,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-d1ee3433a3",
+        "time_range_s": [
+          3439.313,
+          3445.313
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 4.961
+      }
+    },
+    {
+      "session_id": "2022_spain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.61,
+      "plan": {
+        "race_time_from_cutoff_s": 4043.833,
+        "pure_model_time_s": 4043.833,
+        "pit_loss_s": 23.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 3,
+        "car_ahead": "RUS",
+        "car_behind": "PER",
+        "gap_ahead_s": 1.604,
+        "gap_behind_s": 31.25,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 48,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-3630872156",
+        "time_range_s": [
+          4040.833,
+          4046.833
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.58
+      }
+    },
+    {
+      "session_id": "2022_monaco_R",
+      "driver": "VER",
+      "lap": 17,
+      "compound": "WET",
+      "pace_basis": "recent_wet_laps",
+      "ok": true,
+      "elapsed_s": 1.62,
+      "plan": {
+        "race_time_from_cutoff_s": 4353.751,
+        "pure_model_time_s": 4353.751,
+        "pit_loss_s": 21.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "SAI",
+        "gap_ahead_s": 10.938,
+        "gap_behind_s": 7.644,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 30,
+            "compound": "WET"
+          }
+        ],
+        "plan_id": "plan-3594ba1a33",
+        "time_range_s": [
+          4350.751,
+          4356.751
+        ],
+        "saving_vs_time_best_s": 8.144,
+        "second_best_gap_s": 10.85
+      }
+    },
+    {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.12,
+      "plan": {
+        "race_time_from_cutoff_s": 3349.29,
+        "pure_model_time_s": 3349.29,
+        "pit_loss_s": 21.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "PER",
+        "gap_ahead_s": 11.764,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-cd3f6edaf1",
+        "time_range_s": [
+          3346.29,
+          3352.29
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.862
+      }
+    },
+    {
+      "session_id": "2022_canada_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.51,
+      "plan": {
+        "race_time_from_cutoff_s": 3859.976,
+        "pure_model_time_s": 3859.776,
+        "pit_loss_s": 19.8,
+        "traffic_loss_s": 0.2,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "HAM",
+        "gap_ahead_s": null,
+        "gap_behind_s": 22.499,
+        "overtakes": 1,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 56,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-ae6c574730",
+        "time_range_s": [
+          3856.776,
+          3882.0
+        ],
+        "saving_vs_time_best_s": 22.024,
+        "second_best_gap_s": 0.235
+      }
+    },
+    {
+      "session_id": "2022_greatbritain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.89,
+      "plan": {
+        "race_time_from_cutoff_s": 3028.053,
+        "pure_model_time_s": 3028.053,
+        "pit_loss_s": 21.8,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 6,
+        "car_ahead": "ALO",
+        "car_behind": "OCO",
+        "gap_ahead_s": 51.714,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 22,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-0a50c1d2f2",
+        "time_range_s": [
+          3025.053,
+          3031.053
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.622
+      }
+    },
+    {
+      "session_id": "2022_austria_R",
+      "driver": "VER",
+      "lap": 16,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.91,
+      "plan": {
+        "race_time_from_cutoff_s": 3829.741,
+        "pure_model_time_s": 3824.727,
+        "pit_loss_s": 21.3,
+        "traffic_loss_s": 5.014,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "SAI",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 15.607,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 50,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-ee2676b2de",
+        "time_range_s": [
+          3823.741,
+          3829.741
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.0
+      }
+    },
+    {
+      "session_id": "2022_france_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.17,
+      "plan": {
+        "race_time_from_cutoff_s": 3256.118,
+        "pure_model_time_s": 3256.118,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "ALB",
+        "gap_ahead_s": null,
+        "gap_behind_s": 47.328,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3256.118,
+          3256.118
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 15.18
+      }
+    },
+    {
+      "session_id": "2022_hungary_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.95,
+      "plan": {
+        "race_time_from_cutoff_s": 4146.917,
+        "pure_model_time_s": 4146.917,
+        "pit_loss_s": 21.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 4,
+        "car_ahead": "SAI",
+        "car_behind": "NOR",
+        "gap_ahead_s": 4.352,
+        "gap_behind_s": 67.676,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 58,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-7ee0664298",
+        "time_range_s": [
+          4143.917,
+          4150.595
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.352
+      }
+    },
+    {
+      "session_id": "2022_belgium_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.88,
+      "plan": {
+        "race_time_from_cutoff_s": 2675.839,
+        "pure_model_time_s": 2675.839,
+        "pit_loss_s": 18.5,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PER",
+        "gap_ahead_s": null,
+        "gap_behind_s": 12.499,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2672.839,
+          2678.839
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.423
+      }
+    },
+    {
+      "session_id": "2022_netherlands_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.99,
+      "plan": {
+        "race_time_from_cutoff_s": 3923.353,
+        "pure_model_time_s": 3923.353,
+        "pit_loss_s": 22.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "HAM",
+        "gap_ahead_s": null,
+        "gap_behind_s": 34.683,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 50,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-ee2676b2de",
+        "time_range_s": [
+          3920.353,
+          3926.353
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.162
+      }
+    },
+    {
+      "session_id": "2022_italy_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.82,
+      "plan": {
+        "race_time_from_cutoff_s": 2815.204,
+        "pure_model_time_s": 2815.204,
+        "pit_loss_s": 25.4,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "RUS",
+        "gap_ahead_s": null,
+        "gap_behind_s": 28.571,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "MEDIUM"
+          }
+        ],
+        "plan_id": "plan-7e560952c8",
+        "time_range_s": [
+          2812.204,
+          2818.204
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.127
+      }
+    },
+    {
+      "session_id": "2022_singapore_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "INTERMEDIATE",
+      "pace_basis": "recent_wet_laps",
+      "ok": true,
+      "elapsed_s": 0.93,
+      "plan": {
+        "race_time_from_cutoff_s": 4728.011,
+        "pure_model_time_s": 4725.201,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 2.81,
+        "sc_bunching_s": 0.0,
+        "position": 7,
+        "car_ahead": "ALO",
+        "car_behind": "VET",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 39.63,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          4728.011,
+          4728.011
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 5.561
+      }
+    },
+    {
+      "session_id": "2022_japan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "INTERMEDIATE",
+      "pace_basis": "recent_wet_laps",
+      "ok": true,
+      "elapsed_s": 0.78,
+      "plan": {
+        "race_time_from_cutoff_s": 3569.412,
+        "pure_model_time_s": 3569.412,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "LEC",
+        "gap_ahead_s": null,
+        "gap_behind_s": 48.705,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3569.412,
+          3569.412
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 6.33
+      }
+    },
+    {
+      "session_id": "2022_unitedstates_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.51,
+      "plan": {
+        "race_time_from_cutoff_s": 3738.556,
+        "pure_model_time_s": 3738.383,
+        "pit_loss_s": 12.6,
+        "traffic_loss_s": 0.173,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "HAM",
+        "gap_ahead_s": 13.756,
+        "gap_behind_s": 2.964,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "MEDIUM"
+          }
+        ],
+        "plan_id": "plan-7e560952c8",
+        "time_range_s": [
+          3736.756,
+          3740.356
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 4.186
+      }
+    },
+    {
+      "session_id": "2022_mexicocity_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.59,
+      "plan": {
+        "race_time_from_cutoff_s": 4229.136,
+        "pure_model_time_s": 4229.136,
+        "pit_loss_s": 46.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "RUS",
+        "car_behind": "PER",
+        "gap_ahead_s": 1.774,
+        "gap_behind_s": 9.556,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "MEDIUM"
+          },
+          {
+            "lap": 50,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-6cf6a992b7",
+        "time_range_s": [
+          4224.862,
+          4235.136
+        ],
+        "saving_vs_time_best_s": 3.03,
+        "second_best_gap_s": 2.328
+      }
+    },
+    {
+      "session_id": "2022_saopaulo_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.31,
+      "plan": {
+        "race_time_from_cutoff_s": 3941.068,
+        "pure_model_time_s": 3921.903,
+        "pit_loss_s": 22.1,
+        "traffic_loss_s": 19.165,
+        "sc_bunching_s": 0.0,
+        "position": 11,
+        "car_ahead": "OCO",
+        "car_behind": "STR",
+        "gap_ahead_s": 8.538,
+        "gap_behind_s": 14.76,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 38,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-0676980c7b",
+        "time_range_s": [
+          3938.068,
+          3944.068
+        ],
+        "saving_vs_time_best_s": 25.361,
+        "second_best_gap_s": 1.596
+      }
+    },
+    {
+      "session_id": "2022_abudhabi_R",
+      "driver": "VER",
+      "lap": 19,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.22,
+      "plan": {
+        "race_time_from_cutoff_s": 3548.717,
+        "pure_model_time_s": 3548.717,
+        "pit_loss_s": 22.8,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "PER",
+        "car_behind": "SAI",
+        "gap_ahead_s": 35.783,
+        "gap_behind_s": 11.291,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 28,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-7950247d76",
+        "time_range_s": [
+          3545.717,
+          3561.428
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 4.006
+      }
+    },
+    {
+      "session_id": "2023_bahrain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.17,
+      "plan": {
+        "race_time_from_cutoff_s": 3604.438,
+        "pure_model_time_s": 3603.812,
+        "pit_loss_s": 24.3,
+        "traffic_loss_s": 0.627,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "LEC",
+        "gap_ahead_s": null,
+        "gap_behind_s": 16.68,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 29,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-c9b370d8c9",
+        "time_range_s": [
+          3604.438,
+          3606.812
+        ],
+        "saving_vs_time_best_s": 0.347,
+        "second_best_gap_s": 0.845
+      }
+    },
+    {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.04,
+      "plan": {
+        "race_time_from_cutoff_s": 2795.914,
+        "pure_model_time_s": 2795.914,
+        "pit_loss_s": 21.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "PER",
+        "car_behind": "RUS",
+        "gap_ahead_s": 2.682,
+        "gap_behind_s": 14.786,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2792.914,
+          2798.914
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 8.513
+      }
+    },
+    {
+      "session_id": "2023_australia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.39,
+      "plan": {
+        "race_time_from_cutoff_s": 3117.226,
+        "pure_model_time_s": 3117.226,
+        "pit_loss_s": 20.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "ALO",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 22,
+            "compound": "MEDIUM"
+          }
+        ],
+        "plan_id": "plan-c78be6b5ec",
+        "time_range_s": [
+          3114.226,
+          3120.226
+        ],
+        "saving_vs_time_best_s": 2.161,
+        "second_best_gap_s": 0.242
+      }
+    },
+    {
+      "session_id": "2023_azerbaijan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.19,
+      "plan": {
+        "race_time_from_cutoff_s": 3252.64,
+        "pure_model_time_s": 3251.961,
+        "pit_loss_s": 21.7,
+        "traffic_loss_s": 0.68,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "PER",
+        "car_behind": "LEC",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 47.813,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-cd3f6edaf1",
+        "time_range_s": [
+          3249.64,
+          3255.64
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.455
+      }
+    },
+    {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.52,
+      "plan": {
+        "race_time_from_cutoff_s": 3381.052,
+        "pure_model_time_s": 3381.052,
+        "pit_loss_s": 20.3,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PER",
+        "gap_ahead_s": null,
+        "gap_behind_s": 22.201,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "MEDIUM"
+          }
+        ],
+        "plan_id": "plan-a9a9a7f91a",
+        "time_range_s": [
+          3378.221,
+          3390.484
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.609
+      }
+    },
+    {
+      "session_id": "2023_monaco_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.55,
+      "plan": {
+        "race_time_from_cutoff_s": 4381.251,
+        "pure_model_time_s": 4381.251,
+        "pit_loss_s": 21.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "ALO",
+        "gap_ahead_s": null,
+        "gap_behind_s": 47.824,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 53,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-56752f937e",
+        "time_range_s": [
+          4378.251,
+          4384.251
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.85
+      }
+    },
+    {
+      "session_id": "2023_spain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.38,
+      "plan": {
+        "race_time_from_cutoff_s": 3654.76,
+        "pure_model_time_s": 3654.76,
+        "pit_loss_s": 46.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "HAM",
+        "gap_ahead_s": null,
+        "gap_behind_s": 28.028,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 47,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-52cd83a4fa",
+        "time_range_s": [
+          3648.76,
+          3661.041
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.923
+      }
+    },
+    {
+      "session_id": "2023_canada_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.27,
+      "plan": {
+        "race_time_from_cutoff_s": 3803.594,
+        "pure_model_time_s": 3803.594,
+        "pit_loss_s": 19.8,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "HAM",
+        "gap_ahead_s": null,
+        "gap_behind_s": 23.085,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 51,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-17cff920c7",
+        "time_range_s": [
+          3800.594,
+          3806.594
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.146
+      }
+    },
+    {
+      "session_id": "2023_austria_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.53,
+      "plan": {
+        "race_time_from_cutoff_s": 3535.67,
+        "pure_model_time_s": 3532.858,
+        "pit_loss_s": 42.6,
+        "traffic_loss_s": 2.812,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "SAI",
+        "car_behind": "HAM",
+        "gap_ahead_s": 1.807,
+        "gap_behind_s": 22.434,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 50,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-96529edf49",
+        "time_range_s": [
+          3532.67,
+          3553.401
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.562
+      }
+    },
+    {
+      "session_id": "2023_greatbritain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.0,
+      "plan": {
+        "race_time_from_cutoff_s": 2931.074,
+        "pure_model_time_s": 2931.074,
+        "pit_loss_s": 21.8,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 16.813,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 22,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-0a50c1d2f2",
+        "time_range_s": [
+          2928.074,
+          2934.074
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 4.454
+      }
+    },
+    {
+      "session_id": "2023_hungary_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.63,
+      "plan": {
+        "race_time_from_cutoff_s": 4172.518,
+        "pure_model_time_s": 4172.518,
+        "pit_loss_s": 42.4,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 43.263,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 50,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-96529edf49",
+        "time_range_s": [
+          4166.518,
+          4178.518
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.255
+      }
+    },
+    {
+      "session_id": "2023_belgium_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.88,
+      "plan": {
+        "race_time_from_cutoff_s": 2673.475,
+        "pure_model_time_s": 2673.475,
+        "pit_loss_s": 18.5,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PER",
+        "gap_ahead_s": null,
+        "gap_behind_s": 8.121,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2670.475,
+          2676.475
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.11
+      }
+    },
+    {
+      "session_id": "2023_netherlands_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.33,
+      "plan": {
+        "race_time_from_cutoff_s": 4122.131,
+        "pure_model_time_s": 4120.928,
+        "pit_loss_s": 22.7,
+        "traffic_loss_s": 1.203,
+        "sc_bunching_s": -0.0,
+        "position": 4,
+        "car_ahead": "LAW",
+        "car_behind": "HUL",
+        "gap_ahead_s": 0.567,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 48,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-0b8d235167",
+        "time_range_s": [
+          4122.128,
+          4123.928
+        ],
+        "saving_vs_time_best_s": 1.411,
+        "second_best_gap_s": 0.024
+      }
+    },
+    {
+      "session_id": "2023_italy_R",
+      "driver": "VER",
+      "lap": 19,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.04,
+      "plan": {
+        "race_time_from_cutoff_s": 2745.661,
+        "pure_model_time_s": 2745.661,
+        "pit_loss_s": 25.4,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "SAI",
+        "gap_ahead_s": null,
+        "gap_behind_s": 39.026,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-cd3f6edaf1",
+        "time_range_s": [
+          2742.661,
+          2748.661
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.914
+      }
+    },
+    {
+      "session_id": "2023_singapore_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.26,
+      "plan": {
+        "race_time_from_cutoff_s": 4273.128,
+        "pure_model_time_s": 4259.649,
+        "pit_loss_s": 17.82,
+        "traffic_loss_s": 18.307,
+        "sc_bunching_s": -4.828,
+        "position": 14,
+        "car_ahead": "ALB",
+        "car_behind": "PER",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 7.424,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 22,
+            "compound": "MEDIUM"
+          }
+        ],
+        "plan_id": "plan-c78be6b5ec",
+        "time_range_s": [
+          4271.328,
+          4274.928
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.0
+      }
+    },
+    {
+      "session_id": "2023_japan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.05,
+      "plan": {
+        "race_time_from_cutoff_s": 3201.232,
+        "pure_model_time_s": 3201.232,
+        "pit_loss_s": 22.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "RUS",
+        "gap_ahead_s": null,
+        "gap_behind_s": 63.357,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-dc8a8c98b6",
+        "time_range_s": [
+          3198.232,
+          3204.232
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.474
+      }
+    },
+    {
+      "session_id": "2023_qatar_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.82,
+      "plan": {
+        "race_time_from_cutoff_s": 3279.435,
+        "pure_model_time_s": 3279.435,
+        "pit_loss_s": 56.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PIA",
+        "gap_ahead_s": null,
+        "gap_behind_s": 2.597,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 41,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-275eaae8aa",
+        "time_range_s": [
+          3273.435,
+          3285.435
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.468
+      }
+    },
+    {
+      "session_id": "2023_unitedstates_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.12,
+      "plan": {
+        "race_time_from_cutoff_s": 3620.382,
+        "pure_model_time_s": 3619.982,
+        "pit_loss_s": 21.0,
+        "traffic_loss_s": 0.4,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "HAM",
+        "gap_ahead_s": null,
+        "gap_behind_s": 40.552,
+        "overtakes": 2,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 40,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-8a4e2e3898",
+        "time_range_s": [
+          3617.382,
+          3661.934
+        ],
+        "saving_vs_time_best_s": 41.552,
+        "second_best_gap_s": 0.524
+      }
+    },
+    {
+      "session_id": "2023_mexicocity_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.29,
+      "plan": {
+        "race_time_from_cutoff_s": 4246.542,
+        "pure_model_time_s": 4220.465,
+        "pit_loss_s": 23.1,
+        "traffic_loss_s": 26.077,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "SAI",
+        "gap_ahead_s": 21.203,
+        "gap_behind_s": 10.982,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 37,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-a40b9a8925",
+        "time_range_s": [
+          4245.845,
+          4249.742
+        ],
+        "saving_vs_time_best_s": 28.048,
+        "second_best_gap_s": 3.771
+      }
+    },
+    {
+      "session_id": "2023_saopaulo_R",
+      "driver": "VER",
+      "lap": 4,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.64,
+      "plan": {
+        "race_time_from_cutoff_s": 8844.52,
+        "pure_model_time_s": 8844.52,
+        "pit_loss_s": 44.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "ALO",
+        "gap_ahead_s": null,
+        "gap_behind_s": 615.319,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 4,
+            "compound": "HARD"
+          },
+          {
+            "lap": 48,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-80afe850a7",
+        "time_range_s": [
+          8838.52,
+          8850.52
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.679
+      }
+    },
+    {
+      "session_id": "2023_lasvegas_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.08,
+      "plan": {
+        "race_time_from_cutoff_s": 2938.319,
+        "pure_model_time_s": 2938.319,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "PER",
+        "gap_ahead_s": 33.778,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          2938.319,
+          2938.319
+        ],
+        "saving_vs_time_best_s": 68.351,
+        "second_best_gap_s": 8.384
+      }
+    },
+    {
+      "session_id": "2023_abudhabi_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.52,
+      "plan": {
+        "race_time_from_cutoff_s": 3396.444,
+        "pure_model_time_s": 3387.583,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 8.861,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "RUS",
+        "gap_ahead_s": null,
+        "gap_behind_s": 23.596,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3396.444,
+          3396.444
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 8.784
+      }
+    },
+    {
+      "session_id": "2024_bahrain_R",
+      "driver": "VER",
+      "lap": 12,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.88,
+      "plan": {
+        "race_time_from_cutoff_s": 4337.295,
+        "pure_model_time_s": 4337.295,
+        "pit_loss_s": 48.6,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PER",
+        "gap_ahead_s": null,
+        "gap_behind_s": 46.83,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 12,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 36,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-095386fc5a",
+        "time_range_s": [
+          4331.295,
+          4343.295
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.434
+      }
+    },
+    {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.09,
+      "plan": {
+        "race_time_from_cutoff_s": 2772.889,
+        "pure_model_time_s": 2772.889,
+        "pit_loss_s": 21.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PER",
+        "gap_ahead_s": null,
+        "gap_behind_s": 18.225,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2769.889,
+          2775.889
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.251
+      }
+    },
+    {
+      "session_id": "2024_australia_R",
+      "driver": "ALB",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.41,
+      "plan": {
+        "race_time_from_cutoff_s": 3135.773,
+        "pure_model_time_s": 3135.573,
+        "pit_loss_s": 20.7,
+        "traffic_loss_s": 0.2,
+        "sc_bunching_s": 0.0,
+        "position": 8,
+        "car_ahead": "ALO",
+        "car_behind": "GAS",
+        "gap_ahead_s": 10.629,
+        "gap_behind_s": 29.845,
+        "overtakes": 1,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 41,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-31c30e5de4",
+        "time_range_s": [
+          3134.705,
+          3168.719
+        ],
+        "saving_vs_time_best_s": 30.945,
+        "second_best_gap_s": 0.734
+      }
+    },
+    {
+      "session_id": "2024_japan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.9,
+      "plan": {
+        "race_time_from_cutoff_s": 3173.841,
+        "pure_model_time_s": 3170.14,
+        "pit_loss_s": 22.2,
+        "traffic_loss_s": 3.701,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "LEC",
+        "gap_ahead_s": null,
+        "gap_behind_s": 19.436,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-dc8a8c98b6",
+        "time_range_s": [
+          3170.841,
+          3176.841
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 19.936
+      }
+    },
+    {
+      "session_id": "2024_china_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.5,
+      "plan": {
+        "race_time_from_cutoff_s": 3592.79,
+        "pure_model_time_s": 3592.79,
+        "pit_loss_s": 23.5,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 56.754,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3589.79,
+          3595.79
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.514
+      }
+    },
+    {
+      "session_id": "2024_miami_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.19,
+      "plan": {
+        "race_time_from_cutoff_s": 3400.067,
+        "pure_model_time_s": 3400.067,
+        "pit_loss_s": 20.3,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PIA",
+        "gap_ahead_s": null,
+        "gap_behind_s": 19.252,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3397.067,
+          3403.067
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.576
+      }
+    },
+    {
+      "session_id": "2024_emiliaromagna_R",
+      "driver": "VER",
+      "lap": 25,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.52,
+      "plan": {
+        "race_time_from_cutoff_s": 3065.9,
+        "pure_model_time_s": 3065.9,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 22.242,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3065.9,
+          3065.9
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 27.086
+      }
+    },
+    {
+      "session_id": "2024_monaco_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.34,
+      "plan": {
+        "race_time_from_cutoff_s": 4564.322,
+        "pure_model_time_s": 4559.802,
+        "pit_loss_s": 21.2,
+        "traffic_loss_s": 4.52,
+        "sc_bunching_s": 0.0,
+        "position": 6,
+        "car_ahead": "NOR",
+        "car_behind": "RUS",
+        "gap_ahead_s": 45.238,
+        "gap_behind_s": 3.297,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 52,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-f477f57555",
+        "time_range_s": [
+          4561.322,
+          4567.322
+        ],
+        "saving_vs_time_best_s": 3.797,
+        "second_best_gap_s": 0.201
+      }
+    },
+    {
+      "session_id": "2024_canada_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "INTERMEDIATE",
+      "pace_basis": "recent_wet_laps",
+      "ok": true,
+      "elapsed_s": 1.4,
+      "plan": {
+        "race_time_from_cutoff_s": 4337.359,
+        "pure_model_time_s": 4335.03,
+        "pit_loss_s": 19.8,
+        "traffic_loss_s": 2.329,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 31,
+            "compound": "INTERMEDIATE"
+          }
+        ],
+        "plan_id": "plan-8cb32204c0",
+        "time_range_s": [
+          4334.359,
+          4341.645
+        ],
+        "saving_vs_time_best_s": 9.199,
+        "second_best_gap_s": 9.699
+      }
+    },
+    {
+      "session_id": "2024_spain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.81,
+      "plan": {
+        "race_time_from_cutoff_s": 3649.209,
+        "pure_model_time_s": 3649.209,
+        "pit_loss_s": 23.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "RUS",
+        "car_behind": "HAM",
+        "gap_ahead_s": 2.719,
+        "gap_behind_s": 7.315,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 52,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-f477f57555",
+        "time_range_s": [
+          3646.209,
+          3652.209
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.083
+      }
+    },
+    {
+      "session_id": "2024_austria_R",
+      "driver": "VER",
+      "lap": 18,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.56,
+      "plan": {
+        "race_time_from_cutoff_s": 3722.985,
+        "pure_model_time_s": 3722.985,
+        "pit_loss_s": 42.6,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 15.73,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 18,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 48,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-c3049d0ead",
+        "time_range_s": [
+          3716.985,
+          3728.985
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.216
+      }
+    },
+    {
+      "session_id": "2024_greatbritain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.81,
+      "plan": {
+        "race_time_from_cutoff_s": 3026.73,
+        "pure_model_time_s": 3026.73,
+        "pit_loss_s": 21.8,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 6,
+        "car_ahead": "SAI",
+        "car_behind": "HUL",
+        "gap_ahead_s": 19.78,
+        "gap_behind_s": 18.088,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 22,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-0a50c1d2f2",
+        "time_range_s": [
+          3023.73,
+          3029.73
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.585
+      }
+    },
+    {
+      "session_id": "2024_hungary_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.72,
+      "plan": {
+        "race_time_from_cutoff_s": 4191.761,
+        "pure_model_time_s": 4190.494,
+        "pit_loss_s": 42.4,
+        "traffic_loss_s": 1.267,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "PIA",
+        "car_behind": "HAM",
+        "gap_ahead_s": 18.379,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 51,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-8a9fe2eee8",
+        "time_range_s": [
+          4188.761,
+          4196.494
+        ],
+        "saving_vs_time_best_s": 0.285,
+        "second_best_gap_s": 0.429
+      }
+    },
+    {
+      "session_id": "2024_belgium_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.86,
+      "plan": {
+        "race_time_from_cutoff_s": 2598.005,
+        "pure_model_time_s": 2598.005,
+        "pit_loss_s": 18.5,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 7,
+        "car_ahead": "RUS",
+        "car_behind": "NOR",
+        "gap_ahead_s": 5.598,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2595.005,
+          2601.005
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.652
+      }
+    },
+    {
+      "session_id": "2024_netherlands_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.65,
+      "plan": {
+        "race_time_from_cutoff_s": 3952.709,
+        "pure_model_time_s": 3952.709,
+        "pit_loss_s": 22.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "NOR",
+        "car_behind": "HAM",
+        "gap_ahead_s": 37.194,
+        "gap_behind_s": 16.737,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 30,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-49385a39eb",
+        "time_range_s": [
+          3949.709,
+          3969.435
+        ],
+        "saving_vs_time_best_s": 18.737,
+        "second_best_gap_s": 0.361
+      }
+    },
+    {
+      "session_id": "2024_italy_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.05,
+      "plan": {
+        "race_time_from_cutoff_s": 2807.194,
+        "pure_model_time_s": 2803.138,
+        "pit_loss_s": 25.4,
+        "traffic_loss_s": 4.056,
+        "sc_bunching_s": 0.0,
+        "position": 6,
+        "car_ahead": "PER",
+        "car_behind": "RUS",
+        "gap_ahead_s": 1.015,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 25,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-65b3b32069",
+        "time_range_s": [
+          2807.194,
+          2809.906
+        ],
+        "saving_vs_time_best_s": 0.063,
+        "second_best_gap_s": 0.021
+      }
+    },
+    {
+      "session_id": "2024_azerbaijan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.12,
+      "plan": {
+        "race_time_from_cutoff_s": 3338.996,
+        "pure_model_time_s": 3332.6,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 6.396,
+        "sc_bunching_s": 0.0,
+        "position": 4,
+        "car_ahead": "SAI",
+        "car_behind": "RUS",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 8.874,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3338.996,
+          3338.996
+        ],
+        "saving_vs_time_best_s": 36.472,
+        "second_best_gap_s": 9.874
+      }
+    },
+    {
+      "session_id": "2024_singapore_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.35,
+      "plan": {
+        "race_time_from_cutoff_s": 4098.935,
+        "pure_model_time_s": 4098.935,
+        "pit_loss_s": 29.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "NOR",
+        "car_behind": "HAM",
+        "gap_ahead_s": 57.156,
+        "gap_behind_s": 14.039,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          4095.935,
+          4101.935
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 14.681
+      }
+    },
+    {
+      "session_id": "2024_unitedstates_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.13,
+      "plan": {
+        "race_time_from_cutoff_s": 3572.228,
+        "pure_model_time_s": 3572.228,
+        "pit_loss_s": 21.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "SAI",
+        "gap_ahead_s": 23.931,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3569.228,
+          3575.228
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.123
+      }
+    },
+    {
+      "session_id": "2024_mexicocity_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.71,
+      "plan": {
+        "race_time_from_cutoff_s": 4162.969,
+        "pure_model_time_s": 4162.969,
+        "pit_loss_s": 23.1,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 3,
+        "car_ahead": "LEC",
+        "car_behind": "NOR",
+        "gap_ahead_s": 14.676,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 48,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-3630872156",
+        "time_range_s": [
+          4159.969,
+          4165.969
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.248
+      }
+    },
+    {
+      "session_id": "2024_saopaulo_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "INTERMEDIATE",
+      "pace_basis": "recent_wet_laps",
+      "ok": true,
+      "elapsed_s": 1.27,
+      "plan": {
+        "race_time_from_cutoff_s": 4151.634,
+        "pure_model_time_s": 4151.302,
+        "pit_loss_s": 22.1,
+        "traffic_loss_s": 0.332,
+        "sc_bunching_s": 0.0,
+        "position": 6,
+        "car_ahead": "LEC",
+        "car_behind": "LAW",
+        "gap_ahead_s": 1.376,
+        "gap_behind_s": 20.716,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 34,
+            "compound": "INTERMEDIATE"
+          }
+        ],
+        "plan_id": "plan-860734206a",
+        "time_range_s": [
+          4148.634,
+          4154.634
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 22.716
+      }
+    },
+    {
+      "session_id": "2024_lasvegas_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.08,
+      "plan": {
+        "race_time_from_cutoff_s": 2920.007,
+        "pure_model_time_s": 2920.007,
+        "pit_loss_s": 22.5,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "RUS",
+        "car_behind": "SAI",
+        "gap_ahead_s": 6.255,
+        "gap_behind_s": 5.735,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2917.007,
+          2923.007
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.699
+      }
+    },
+    {
+      "session_id": "2024_qatar_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.97,
+      "plan": {
+        "race_time_from_cutoff_s": 3128.55,
+        "pure_model_time_s": 3128.55,
+        "pit_loss_s": 28.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 8.939,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 27,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-d1ee3433a3",
+        "time_range_s": [
+          3125.55,
+          3131.55
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.846
+      }
+    },
+    {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.12,
+      "plan": {
+        "race_time_from_cutoff_s": 3418.342,
+        "pure_model_time_s": 3394.113,
+        "pit_loss_s": 22.8,
+        "traffic_loss_s": 24.229,
+        "sc_bunching_s": 0.0,
+        "position": 7,
+        "car_ahead": "LEC",
+        "car_behind": "HAM",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3417.842,
+          3418.342
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.0
+      }
+    },
+    {
+      "session_id": "2025_australia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "INTERMEDIATE",
+      "pace_basis": "recent_wet_laps",
+      "ok": true,
+      "elapsed_s": 0.89,
+      "plan": {
+        "race_time_from_cutoff_s": 3419.173,
+        "pure_model_time_s": 3419.173,
+        "pit_loss_s": 20.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "PIA",
+        "car_behind": "RUS",
+        "gap_ahead_s": 60.05,
+        "gap_behind_s": 2.805,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 29,
+            "compound": "INTERMEDIATE"
+          }
+        ],
+        "plan_id": "plan-2d1a56bfcb",
+        "time_range_s": [
+          3416.173,
+          3422.173
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.66
+      }
+    },
+    {
+      "session_id": "2025_china_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.38,
+      "plan": {
+        "race_time_from_cutoff_s": 3530.173,
+        "pure_model_time_s": 3512.88,
+        "pit_loss_s": 23.5,
+        "traffic_loss_s": 17.293,
+        "sc_bunching_s": -0.0,
+        "position": 6,
+        "car_ahead": "LEC",
+        "car_behind": "SAI",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 17.27,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 26,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-c890fa2cf7",
+        "time_range_s": [
+          3527.173,
+          3547.944
+        ],
+        "saving_vs_time_best_s": 17.77,
+        "second_best_gap_s": 0.0
+      }
+    },
+    {
+      "session_id": "2025_japan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.77,
+      "plan": {
+        "race_time_from_cutoff_s": 3056.045,
+        "pure_model_time_s": 3056.045,
+        "pit_loss_s": 22.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-dc8a8c98b6",
+        "time_range_s": [
+          3053.045,
+          3059.045
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.119
+      }
+    },
+    {
+      "session_id": "2025_bahrain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.17,
+      "plan": {
+        "race_time_from_cutoff_s": 3637.486,
+        "pure_model_time_s": 3637.256,
+        "pit_loss_s": 24.3,
+        "traffic_loss_s": 0.23,
+        "sc_bunching_s": -0.0,
+        "position": 10,
+        "car_ahead": "HAM",
+        "car_behind": "SAI",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 37,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-a40b9a8925",
+        "time_range_s": [
+          3637.486,
+          3643.906
+        ],
+        "saving_vs_time_best_s": 0.479,
+        "second_best_gap_s": 0.479
+      }
+    },
+    {
+      "session_id": "2025_saudiarabia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.93,
+      "plan": {
+        "race_time_from_cutoff_s": 2792.155,
+        "pure_model_time_s": 2792.155,
+        "pit_loss_s": 21.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "RUS",
+        "gap_ahead_s": null,
+        "gap_behind_s": 28.97,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2789.155,
+          2795.155
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.43
+      }
+    },
+    {
+      "session_id": "2025_miami_R",
+      "driver": "VER",
+      "lap": 25,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.8,
+      "plan": {
+        "race_time_from_cutoff_s": 2909.714,
+        "pure_model_time_s": 2909.714,
+        "pit_loss_s": 20.3,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 3,
+        "car_ahead": "NOR",
+        "car_behind": "HAM",
+        "gap_ahead_s": 42.503,
+        "gap_behind_s": 32.703,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 25,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-4828596143",
+        "time_range_s": [
+          2906.714,
+          2912.714
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.313
+      }
+    },
+    {
+      "session_id": "2025_emiliaromagna_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.53,
+      "plan": {
+        "race_time_from_cutoff_s": 3471.269,
+        "pure_model_time_s": 3471.269,
+        "pit_loss_s": 28.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 42,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-dfdc94af0f",
+        "time_range_s": [
+          3468.269,
+          3474.269
+        ],
+        "saving_vs_time_best_s": 20.285,
+        "second_best_gap_s": 1.443
+      }
+    },
+    {
+      "session_id": "2025_monaco_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.29,
+      "plan": {
+        "race_time_from_cutoff_s": 4294.252,
+        "pure_model_time_s": 4294.252,
+        "pit_loss_s": 42.4,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "PIA",
+        "gap_ahead_s": 28.253,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 51,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2598fcd88b",
+        "time_range_s": [
+          4288.252,
+          4300.283
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.007
+      }
+    },
+    {
+      "session_id": "2025_spain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.21,
+      "plan": {
+        "race_time_from_cutoff_s": 3659.749,
+        "pure_model_time_s": 3658.826,
+        "pit_loss_s": 23.0,
+        "traffic_loss_s": 0.923,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PIA",
+        "gap_ahead_s": null,
+        "gap_behind_s": 8.84,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 40,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-dc57151f8e",
+        "time_range_s": [
+          3656.749,
+          3662.749
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.569
+      }
+    },
+    {
+      "session_id": "2025_canada_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.11,
+      "plan": {
+        "race_time_from_cutoff_s": 3760.639,
+        "pure_model_time_s": 3757.183,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 3.456,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "RUS",
+        "car_behind": "ANT",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 16.633,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3760.639,
+          3760.639
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 8.294
+      }
+    },
+    {
+      "session_id": "2025_austria_R",
+      "driver": "ALO",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.12,
+      "plan": {
+        "race_time_from_cutoff_s": 3559.194,
+        "pure_model_time_s": 3546.642,
+        "pit_loss_s": 42.6,
+        "traffic_loss_s": 12.552,
+        "sc_bunching_s": 0.0,
+        "position": 9,
+        "car_ahead": "COL",
+        "car_behind": "BEA",
+        "gap_ahead_s": 2.738,
+        "gap_behind_s": 6.367,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 46,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-7addb8b5d2",
+        "time_range_s": [
+          3554.63,
+          3568.962
+        ],
+        "saving_vs_time_best_s": 7.268,
+        "second_best_gap_s": 6.768
+      }
+    },
+    {
+      "session_id": "2025_greatbritain_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "INTERMEDIATE",
+      "pace_basis": "recent_wet_laps",
+      "ok": true,
+      "elapsed_s": 0.84,
+      "plan": {
+        "race_time_from_cutoff_s": 3488.742,
+        "pure_model_time_s": 3492.732,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -3.989,
+        "position": 2,
+        "car_ahead": "PIA",
+        "car_behind": "HUL",
+        "gap_ahead_s": 44.08,
+        "gap_behind_s": 7.63,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3488.742,
+          3488.742
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 9.38
+      }
+    },
+    {
+      "session_id": "2025_belgium_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.84,
+      "plan": {
+        "race_time_from_cutoff_s": 2559.577,
+        "pure_model_time_s": 2559.577,
+        "pit_loss_s": 18.5,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 4,
+        "car_ahead": "LEC",
+        "car_behind": "RUS",
+        "gap_ahead_s": 7.126,
+        "gap_behind_s": 15.006,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2556.577,
+          2562.577
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.11
+      }
+    },
+    {
+      "session_id": "2025_hungary_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.09,
+      "plan": {
+        "race_time_from_cutoff_s": 4098.613,
+        "pure_model_time_s": 4080.243,
+        "pit_loss_s": 21.2,
+        "traffic_loss_s": 18.37,
+        "sc_bunching_s": -0.0,
+        "position": 6,
+        "car_ahead": "ALO",
+        "car_behind": "HUL",
+        "gap_ahead_s": 50.212,
+        "gap_behind_s": 3.937,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 47,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-3d6d187f16",
+        "time_range_s": [
+          4096.264,
+          4101.613
+        ],
+        "saving_vs_time_best_s": 4.437,
+        "second_best_gap_s": 1.589
+      }
+    },
+    {
+      "session_id": "2025_netherlands_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.68,
+      "plan": {
+        "race_time_from_cutoff_s": 3935.362,
+        "pure_model_time_s": 3935.362,
+        "pit_loss_s": 45.4,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "NOR",
+        "car_behind": "HAD",
+        "gap_ahead_s": 56.687,
+        "gap_behind_s": 0.656,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          },
+          {
+            "lap": 52,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-a5dee9900f",
+        "time_range_s": [
+          3929.362,
+          3941.362
+        ],
+        "saving_vs_time_best_s": 0.344,
+        "second_best_gap_s": 0.167
+      }
+    },
+    {
+      "session_id": "2025_italy_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.97,
+      "plan": {
+        "race_time_from_cutoff_s": 2712.25,
+        "pure_model_time_s": 2712.25,
+        "pit_loss_s": 25.4,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 18.653,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-dc8a8c98b6",
+        "time_range_s": [
+          2709.25,
+          2715.25
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.439
+      }
+    },
+    {
+      "session_id": "2025_azerbaijan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.97,
+      "plan": {
+        "race_time_from_cutoff_s": 3249.953,
+        "pure_model_time_s": 3249.953,
+        "pit_loss_s": 21.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "SAI",
+        "gap_ahead_s": null,
+        "gap_behind_s": 22.901,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-cd3f6edaf1",
+        "time_range_s": [
+          3246.953,
+          3252.953
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 10.845
+      }
+    },
+    {
+      "session_id": "2025_singapore_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.64,
+      "plan": {
+        "race_time_from_cutoff_s": 4037.191,
+        "pure_model_time_s": 4037.191,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "RUS",
+        "car_behind": "NOR",
+        "gap_ahead_s": 12.561,
+        "gap_behind_s": 14.877,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          4037.191,
+          4037.191
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 15.877
+      }
+    },
+    {
+      "session_id": "2025_unitedstates_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.25,
+      "plan": {
+        "race_time_from_cutoff_s": 3553.256,
+        "pure_model_time_s": 3553.256,
+        "pit_loss_s": 21.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "LEC",
+        "gap_ahead_s": null,
+        "gap_behind_s": 31.266,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3550.256,
+          3556.256
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.907
+      }
+    },
+    {
+      "session_id": "2025_mexicocity_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.74,
+      "plan": {
+        "race_time_from_cutoff_s": 4213.306,
+        "pure_model_time_s": 4213.306,
+        "pit_loss_s": 23.1,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 2,
+        "car_ahead": "NOR",
+        "car_behind": "LEC",
+        "gap_ahead_s": 68.88,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 48,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-3630872156",
+        "time_range_s": [
+          4210.306,
+          4216.706
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.248
+      }
+    },
+    {
+      "session_id": "2025_saopaulo_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.45,
+      "plan": {
+        "race_time_from_cutoff_s": 3812.199,
+        "pure_model_time_s": 3812.199,
+        "pit_loss_s": 22.1,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "NOR",
+        "car_behind": "PIA",
+        "gap_ahead_s": 30.552,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 38,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-0676980c7b",
+        "time_range_s": [
+          3809.199,
+          3815.199
+        ],
+        "saving_vs_time_best_s": 45.469,
+        "second_best_gap_s": 0.182
+      }
+    },
+    {
+      "session_id": "2025_lasvegas_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.83,
+      "plan": {
+        "race_time_from_cutoff_s": 2851.945,
+        "pure_model_time_s": 2851.945,
+        "pit_loss_s": 22.5,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-2af5c7cfdf",
+        "time_range_s": [
+          2848.945,
+          2854.945
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 3.43
+      }
+    },
+    {
+      "session_id": "2025_qatar_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.96,
+      "plan": {
+        "race_time_from_cutoff_s": 3162.767,
+        "pure_model_time_s": 3162.767,
+        "pit_loss_s": 28.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PIA",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 32,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-ddc07304b9",
+        "time_range_s": [
+          3159.767,
+          3165.767
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.901
+      }
+    },
+    {
+      "session_id": "2025_abudhabi_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.19,
+      "plan": {
+        "race_time_from_cutoff_s": 3378.609,
+        "pure_model_time_s": 3378.609,
+        "pit_loss_s": 22.8,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "PIA",
+        "gap_ahead_s": null,
+        "gap_behind_s": 2.298,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3375.609,
+          3381.609
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.971
+      }
+    },
+    {
+      "session_id": "2026_australia_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.42,
+      "plan": {
+        "race_time_from_cutoff_s": 3166.684,
+        "pure_model_time_s": 3155.134,
+        "pit_loss_s": 20.7,
+        "traffic_loss_s": 11.55,
+        "sc_bunching_s": -0.0,
+        "position": 6,
+        "car_ahead": "NOR",
+        "car_behind": "BEA",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 13.3,
+        "overtakes": 4,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3166.684,
+          3212.569
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.0
+      }
+    },
+    {
+      "session_id": "2026_china_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.23,
+      "plan": {
+        "race_time_from_cutoff_s": 3546.475,
+        "pure_model_time_s": 3546.275,
+        "pit_loss_s": 23.5,
+        "traffic_loss_s": 0.2,
+        "sc_bunching_s": 0.0,
+        "position": 7,
+        "car_ahead": "GAS",
+        "car_behind": "LAW",
+        "gap_ahead_s": 9.329,
+        "gap_behind_s": 8.284,
+        "overtakes": 1,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3543.475,
+          3553.669
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 13.891
+      }
+    },
+    {
+      "session_id": "2026_japan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.82,
+      "plan": {
+        "race_time_from_cutoff_s": 3134.898,
+        "pure_model_time_s": 3130.196,
+        "pit_loss_s": 22.2,
+        "traffic_loss_s": 4.702,
+        "sc_bunching_s": 0.0,
+        "position": 6,
+        "car_ahead": "PIA",
+        "car_behind": "LEC",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-dc8a8c98b6",
+        "time_range_s": [
+          3131.898,
+          3137.898
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.5
+      }
+    },
+    {
+      "session_id": "2026_miami_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.3,
+      "plan": {
+        "race_time_from_cutoff_s": 3449.128,
+        "pure_model_time_s": 3449.128,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "NOR",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3449.128,
+          3449.528
+        ],
+        "saving_vs_time_best_s": 4.595,
+        "second_best_gap_s": 4.595
+      }
+    },
+    {
+      "session_id": "2026_canada_R",
+      "driver": "VER",
+      "lap": 11,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.66,
+      "plan": {
+        "race_time_from_cutoff_s": 4312.496,
+        "pure_model_time_s": 4312.496,
+        "pit_loss_s": 39.6,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "ANT",
+        "car_behind": "HAM",
+        "gap_ahead_s": 43.189,
+        "gap_behind_s": 16.107,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 11,
+            "compound": "MEDIUM"
+          },
+          {
+            "lap": 46,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-d00bd9b353",
+        "time_range_s": [
+          4306.496,
+          4318.496
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.786
+      }
+    },
+    {
+      "session_id": "2026_monaco_R",
+      "driver": "ALB",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.56,
+      "plan": {
+        "race_time_from_cutoff_s": 4501.194,
+        "pure_model_time_s": 4497.976,
+        "pit_loss_s": 21.2,
+        "traffic_loss_s": 3.218,
+        "sc_bunching_s": 0.0,
+        "position": 10,
+        "car_ahead": "HUL",
+        "car_behind": "SAI",
+        "gap_ahead_s": 1.67,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 52,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-f477f57555",
+        "time_range_s": [
+          4498.194,
+          4504.194
+        ],
+        "saving_vs_time_best_s": 2.523,
+        "second_best_gap_s": 0.318
+      }
+    },
+    {
+      "session_id": "2026_barcelona_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.81,
+      "plan": {
+        "race_time_from_cutoff_s": 3778.345,
+        "pure_model_time_s": 3778.345,
+        "pit_loss_s": 23.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 6,
+        "car_ahead": "NOR",
+        "car_behind": "PIA",
+        "gap_ahead_s": 15.708,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 47,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-3d6d187f16",
+        "time_range_s": [
+          3775.345,
+          3781.345
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.196
+      }
+    },
+    {
+      "session_id": "2026_austria_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.8,
+      "plan": {
+        "race_time_from_cutoff_s": 3658.857,
+        "pure_model_time_s": 3647.532,
+        "pit_loss_s": 21.3,
+        "traffic_loss_s": 11.325,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "RUS",
+        "car_behind": "HAM",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 1.08,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 48,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-3630872156",
+        "time_range_s": [
+          3658.026,
+          3661.857
+        ],
+        "saving_vs_time_best_s": 1.658,
+        "second_best_gap_s": 2.02
+      }
+    },
+    {
+      "session_id": "2026_greatbritain_R",
+      "driver": "VER",
+      "lap": 16,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.24,
+      "plan": {
+        "race_time_from_cutoff_s": 3384.026,
+        "pure_model_time_s": 3382.818,
+        "pit_loss_s": 21.8,
+        "traffic_loss_s": 1.207,
+        "sc_bunching_s": -0.0,
+        "position": 4,
+        "car_ahead": "HAM",
+        "car_behind": "RUS",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 1.673,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 21,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-d9b4370ac2",
+        "time_range_s": [
+          3381.026,
+          3387.026
+        ],
+        "saving_vs_time_best_s": 1.013,
+        "second_best_gap_s": 1.013
+      }
+    },
+    {
+      "session_id": "2026_belgium_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.77,
+      "plan": {
+        "race_time_from_cutoff_s": 2681.011,
+        "pure_model_time_s": 2681.011,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "LEC",
+        "car_behind": "HAM",
+        "gap_ahead_s": 33.278,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          2681.011,
+          2681.011
+        ],
+        "saving_vs_time_best_s": 0.219,
+        "second_best_gap_s": 0.219
+      }
+    },
+    {
+      "session_id": "2026_hungary_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.02,
+      "plan": {
+        "race_time_from_cutoff_s": 4258.677,
+        "pure_model_time_s": 4258.677,
+        "pit_loss_s": 21.2,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": -0.0,
+        "position": 4,
+        "car_ahead": "ANT",
+        "car_behind": "LEC",
+        "gap_ahead_s": 13.361,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 52,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-f477f57555",
+        "time_range_s": [
+          4255.677,
+          4261.677
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.539
+      }
+    },
+    {
+      "session_id": "2026_netherlands_R",
+      "driver": "ALB",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 2.13,
+      "plan": {
+        "race_time_from_cutoff_s": 4078.828,
+        "pure_model_time_s": 4078.73,
+        "pit_loss_s": 22.7,
+        "traffic_loss_s": 0.098,
+        "sc_bunching_s": -0.0,
+        "position": 11,
+        "car_ahead": "ALO",
+        "car_behind": "SAI",
+        "gap_ahead_s": 0.739,
+        "gap_behind_s": 15.74,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 52,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-f477f57555",
+        "time_range_s": [
+          4078.828,
+          4081.73
+        ],
+        "saving_vs_time_best_s": 0.144,
+        "second_best_gap_s": 1.083
+      }
+    },
+    {
+      "session_id": "2026_italy_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.22,
+      "plan": {
+        "race_time_from_cutoff_s": 2820.281,
+        "pure_model_time_s": 2820.281,
+        "pit_loss_s": 25.4,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "ANT",
+        "car_behind": "PIA",
+        "gap_ahead_s": 9.888,
+        "gap_behind_s": 20.16,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 23,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-dc8a8c98b6",
+        "time_range_s": [
+          2817.281,
+          2823.281
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.876
+      }
+    },
+    {
+      "session_id": "2026_madrid_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.57,
+      "plan": {
+        "race_time_from_cutoff_s": 3630.236,
+        "pure_model_time_s": 3630.236,
+        "pit_loss_s": 0.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 2,
+        "car_ahead": "ANT",
+        "car_behind": "NOR",
+        "gap_ahead_s": 12.76,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [],
+        "plan_id": "plan-4f53cda18c",
+        "time_range_s": [
+          3630.236,
+          3630.236
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 5.477
+      }
+    },
+    {
+      "session_id": "2026_azerbaijan_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 0.75,
+      "plan": {
+        "race_time_from_cutoff_s": 3323.913,
+        "pure_model_time_s": 3323.404,
+        "pit_loss_s": 21.7,
+        "traffic_loss_s": 0.509,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "PIA",
+        "car_behind": "HAD",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3320.913,
+          3326.913
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 20.244
+      }
+    },
+    {
+      "session_id": "2026_kualalumpur_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.46,
+      "plan": {
+        "race_time_from_cutoff_s": 3519.668,
+        "pure_model_time_s": 3519.668,
+        "pit_loss_s": 23.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "RUS",
+        "gap_ahead_s": null,
+        "gap_behind_s": 24.84,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "MEDIUM"
+          }
+        ],
+        "plan_id": "plan-7e560952c8",
+        "time_range_s": [
+          3516.668,
+          3522.668
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.063
+      }
+    },
+    {
+      "session_id": "2026_singapore_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.31,
+      "plan": {
+        "race_time_from_cutoff_s": 4067.12,
+        "pure_model_time_s": 4067.12,
+        "pit_loss_s": 29.7,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "LEC",
+        "gap_ahead_s": null,
+        "gap_behind_s": 32.441,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          4064.12,
+          4070.12
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.016
+      }
+    },
+    {
+      "session_id": "2026_unitedstates_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.35,
+      "plan": {
+        "race_time_from_cutoff_s": 3613.58,
+        "pure_model_time_s": 3593.302,
+        "pit_loss_s": 21.0,
+        "traffic_loss_s": 20.278,
+        "sc_bunching_s": 0.0,
+        "position": 3,
+        "car_ahead": "HAD",
+        "car_behind": "NOR",
+        "gap_ahead_s": 0.5,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 20,
+            "compound": "HARD"
+          }
+        ],
+        "plan_id": "plan-74de5eb677",
+        "time_range_s": [
+          3610.58,
+          3618.382
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 0.0
+      }
+    },
+    {
+      "session_id": "2026_mexicocity_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "MEDIUM",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.94,
+      "plan": {
+        "race_time_from_cutoff_s": 4111.816,
+        "pure_model_time_s": 4111.816,
+        "pit_loss_s": 23.1,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "LEC",
+        "gap_ahead_s": null,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 48,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-3630872156",
+        "time_range_s": [
+          4108.816,
+          4114.816
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 2.248
+      }
+    },
+    {
+      "session_id": "2026_saopaulo_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "SOFT",
+      "pace_basis": "neutralised_lap_fallback",
+      "ok": true,
+      "elapsed_s": 1.88,
+      "plan": {
+        "race_time_from_cutoff_s": 4040.978,
+        "pure_model_time_s": 4022.658,
+        "pit_loss_s": 22.1,
+        "traffic_loss_s": 18.32,
+        "sc_bunching_s": -0.0,
+        "position": 1,
+        "car_ahead": null,
+        "car_behind": "ANT",
+        "gap_ahead_s": null,
+        "gap_behind_s": 4.376,
+        "overtakes": 1,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 38,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-0676980c7b",
+        "time_range_s": [
+          4040.757,
+          4043.978
+        ],
+        "saving_vs_time_best_s": 4.876,
+        "second_best_gap_s": 1.663
+      }
+    },
+    {
+      "session_id": "2026_qatar_R",
+      "driver": "VER",
+      "lap": 20,
+      "compound": "HARD",
+      "pace_basis": "recent_clean_laps",
+      "ok": true,
+      "elapsed_s": 1.26,
+      "plan": {
+        "race_time_from_cutoff_s": 3262.837,
+        "pure_model_time_s": 3262.837,
+        "pit_loss_s": 28.0,
+        "traffic_loss_s": 0.0,
+        "sc_bunching_s": 0.0,
+        "position": 4,
+        "car_ahead": "PIA",
+        "car_behind": "NOR",
+        "gap_ahead_s": 9.036,
+        "gap_behind_s": 0.5,
+        "overtakes": 0,
+        "retired": false,
+        "stops": [
+          {
+            "lap": 30,
+            "compound": "SOFT"
+          }
+        ],
+        "plan_id": "plan-49385a39eb",
+        "time_range_s": [
+          3261.649,
+          3272.57
+        ],
+        "saving_vs_time_best_s": 0.0,
+        "second_best_gap_s": 1.395
+      }
+    }
+  ]
+}

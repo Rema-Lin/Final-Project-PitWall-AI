@@ -1,0 +1,2165 @@
+{
+ "generated_at": "2026-12-27T14:56:00+08:00",
+ "stage": "main",
+ "models": {
+  "Qwen3-4B": {
+   "runs": 180,
+   "right": 106,
+   "wrong": 74,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.5889,
+   "original_rule": [
+    118,
+    180
+   ],
+   "old_key_right": 118,
+   "old_key_tool_and_arguments": 0.7778,
+   "lenient_right": 106,
+   "tool_timeout_runs": [],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 3,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 0,
+    "formal_10": 2,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 3,
+    "formal_21": 3,
+    "formal_22": 3,
+    "formal_23": 0,
+    "formal_24": 0,
+    "formal_25": 3,
+    "formal_26": 0,
+    "formal_27": 3,
+    "formal_28": 0,
+    "formal_29": 2,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 0,
+    "formal_40": 0,
+    "formal_41": 0,
+    "formal_42": 0,
+    "formal_43": 0,
+    "formal_44": 0,
+    "formal_45": 0,
+    "formal_46": 0,
+    "formal_47": 3,
+    "formal_48": 0,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 0,
+    "formal_57": 3,
+    "formal_58": 0,
+    "formal_59": 0,
+    "formal_60": 0
+   },
+   "tool_and_arguments": 0.7111,
+   "refuse_or_ask": 0.75,
+   "template_rescues": 5,
+   "retries": 0,
+   "model_s": {
+    "p50": 2.067,
+    "p95": 6.011
+   },
+   "total_s": {
+    "p50": 2.147,
+    "p95": 24.762
+   },
+   "read_tokens_per_s": 7568.563749365771,
+   "write_tokens_per_s": 169.8449912401864,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 0.6,
+    "counterfactual": 0.8,
+    "prediction": 0.6,
+    "query": 0.8667,
+    "safety_car": 0.2,
+    "strategy": 0.4667
+   },
+   "colloquial": {
+    "history": [
+     12,
+     22
+    ],
+    "scenario": [
+     9,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen3-8B": {
+   "runs": 180,
+   "right": 116,
+   "wrong": 64,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.6444,
+   "original_rule": [
+    127,
+    180
+   ],
+   "old_key_right": 127,
+   "old_key_tool_and_arguments": 0.8833,
+   "lenient_right": 116,
+   "tool_timeout_runs": [],
+   "right_by_question": {
+    "formal_01": 2,
+    "formal_02": 1,
+    "formal_03": 3,
+    "formal_04": 0,
+    "formal_05": 0,
+    "formal_06": 3,
+    "formal_07": 0,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 0,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 2,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 0,
+    "formal_21": 3,
+    "formal_22": 2,
+    "formal_23": 0,
+    "formal_24": 3,
+    "formal_25": 3,
+    "formal_26": 3,
+    "formal_27": 3,
+    "formal_28": 2,
+    "formal_29": 1,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 2,
+    "formal_38": 3,
+    "formal_39": 3,
+    "formal_40": 3,
+    "formal_41": 1,
+    "formal_42": 3,
+    "formal_43": 2,
+    "formal_44": 3,
+    "formal_45": 2,
+    "formal_46": 0,
+    "formal_47": 1,
+    "formal_48": 2,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 0,
+    "formal_59": 0,
+    "formal_60": 0
+   },
+   "tool_and_arguments": 0.8167,
+   "refuse_or_ask": 0.875,
+   "template_rescues": 21,
+   "retries": 0,
+   "model_s": {
+    "p50": 4.147,
+    "p95": 9.622
+   },
+   "total_s": {
+    "p50": 4.355,
+    "p95": 31.338
+   },
+   "read_tokens_per_s": 4643.525880482136,
+   "write_tokens_per_s": 122.52218433592977,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 0.7,
+    "counterfactual": 0.9667,
+    "prediction": 0.4667,
+    "query": 0.5,
+    "safety_car": 0.5667,
+    "strategy": 0.6667
+   },
+   "colloquial": {
+    "history": [
+     13,
+     22
+    ],
+    "scenario": [
+     8,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen3.5-9B": {
+   "runs": 180,
+   "right": 135,
+   "wrong": 45,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.75,
+   "original_rule": [
+    146,
+    180
+   ],
+   "old_key_right": 146,
+   "old_key_tool_and_arguments": 0.9222,
+   "lenient_right": 137,
+   "tool_timeout_runs": [],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 3,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 0,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 3,
+    "formal_21": 3,
+    "formal_22": 3,
+    "formal_23": 3,
+    "formal_24": 3,
+    "formal_25": 0,
+    "formal_26": 0,
+    "formal_27": 3,
+    "formal_28": 3,
+    "formal_29": 3,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 1,
+    "formal_35": 1,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 1,
+    "formal_40": 3,
+    "formal_41": 3,
+    "formal_42": 3,
+    "formal_43": 3,
+    "formal_44": 3,
+    "formal_45": 3,
+    "formal_46": 3,
+    "formal_47": 3,
+    "formal_48": 2,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 0,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 1,
+    "formal_55": 0,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 3,
+    "formal_59": 0,
+    "formal_60": 3
+   },
+   "tool_and_arguments": 0.8611,
+   "refuse_or_ask": 0.6667,
+   "template_rescues": 13,
+   "retries": 0,
+   "model_s": {
+    "p50": 4.249,
+    "p95": 7.666
+   },
+   "total_s": {
+    "p50": 4.517,
+    "p95": 9.197
+   },
+   "read_tokens_per_s": 4678.309116795604,
+   "write_tokens_per_s": 125.70302659965832,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 0.6333,
+    "counterfactual": 0.8,
+    "prediction": 0.6,
+    "query": 0.9,
+    "safety_car": 0.8667,
+    "strategy": 0.7
+   },
+   "colloquial": {
+    "history": [
+     19,
+     22
+    ],
+    "scenario": [
+     13,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen3.5-27B": {
+   "runs": 180,
+   "right": 159,
+   "wrong": 21,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.8833,
+   "original_rule": [
+    171,
+    180
+   ],
+   "old_key_right": 171,
+   "old_key_tool_and_arguments": 0.9833,
+   "lenient_right": 159,
+   "tool_timeout_runs": [],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 3,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 3,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 3,
+    "formal_21": 3,
+    "formal_22": 3,
+    "formal_23": 3,
+    "formal_24": 3,
+    "formal_25": 3,
+    "formal_26": 3,
+    "formal_27": 3,
+    "formal_28": 3,
+    "formal_29": 3,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 3,
+    "formal_40": 3,
+    "formal_41": 3,
+    "formal_42": 3,
+    "formal_43": 3,
+    "formal_44": 3,
+    "formal_45": 3,
+    "formal_46": 3,
+    "formal_47": 0,
+    "formal_48": 3,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 3,
+    "formal_59": 3,
+    "formal_60": 3
+   },
+   "tool_and_arguments": 0.9167,
+   "refuse_or_ask": 1.0,
+   "template_rescues": 0,
+   "retries": 0,
+   "model_s": {
+    "p50": 10.05,
+    "p95": 15.301
+   },
+   "total_s": {
+    "p50": 10.122,
+    "p95": 22.51
+   },
+   "read_tokens_per_s": 1487.9678939041864,
+   "write_tokens_per_s": 44.586970315367076,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 1.0,
+    "counterfactual": 1.0,
+    "prediction": 0.6,
+    "query": 1.0,
+    "safety_car": 0.8,
+    "strategy": 0.9
+   },
+   "colloquial": {
+    "history": [
+     21,
+     22
+    ],
+    "scenario": [
+     14,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen3.6-27B": {
+   "runs": 180,
+   "right": 162,
+   "wrong": 18,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.9,
+   "original_rule": [
+    174,
+    180
+   ],
+   "old_key_right": 174,
+   "old_key_tool_and_arguments": 1.0,
+   "lenient_right": 162,
+   "tool_timeout_runs": [],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 3,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 3,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 3,
+    "formal_21": 3,
+    "formal_22": 3,
+    "formal_23": 3,
+    "formal_24": 3,
+    "formal_25": 3,
+    "formal_26": 3,
+    "formal_27": 3,
+    "formal_28": 3,
+    "formal_29": 3,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 3,
+    "formal_40": 3,
+    "formal_41": 3,
+    "formal_42": 3,
+    "formal_43": 3,
+    "formal_44": 3,
+    "formal_45": 3,
+    "formal_46": 3,
+    "formal_47": 3,
+    "formal_48": 3,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 3,
+    "formal_59": 3,
+    "formal_60": 3
+   },
+   "tool_and_arguments": 0.9333,
+   "refuse_or_ask": 1.0,
+   "template_rescues": 0,
+   "retries": 0,
+   "model_s": {
+    "p50": 9.657,
+    "p95": 14.977
+   },
+   "total_s": {
+    "p50": 9.93,
+    "p95": 19.172
+   },
+   "read_tokens_per_s": 1481.3847957764285,
+   "write_tokens_per_s": 44.20831708303034,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 1.0,
+    "counterfactual": 1.0,
+    "prediction": 0.6,
+    "query": 1.0,
+    "safety_car": 0.9,
+    "strategy": 0.9
+   },
+   "colloquial": {
+    "history": [
+     22,
+     22
+    ],
+    "scenario": [
+     14,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen3.8-27B": {
+   "runs": 180,
+   "right": 161,
+   "wrong": 19,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.8944,
+   "original_rule": [
+    173,
+    180
+   ],
+   "old_key_right": 173,
+   "old_key_tool_and_arguments": 0.9833,
+   "lenient_right": 165,
+   "tool_timeout_runs": [],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 3,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 3,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 3,
+    "formal_21": 3,
+    "formal_22": 3,
+    "formal_23": 3,
+    "formal_24": 0,
+    "formal_25": 3,
+    "formal_26": 3,
+    "formal_27": 3,
+    "formal_28": 3,
+    "formal_29": 3,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 3,
+    "formal_40": 3,
+    "formal_41": 3,
+    "formal_42": 3,
+    "formal_43": 3,
+    "formal_44": 3,
+    "formal_45": 3,
+    "formal_46": 3,
+    "formal_47": 3,
+    "formal_48": 3,
+    "formal_49": 3,
+    "formal_50": 2,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 3,
+    "formal_59": 3,
+    "formal_60": 3
+   },
+   "tool_and_arguments": 0.9167,
+   "refuse_or_ask": 1.0,
+   "template_rescues": 0,
+   "retries": 0,
+   "model_s": {
+    "p50": 9.866,
+    "p95": 16.349
+   },
+   "total_s": {
+    "p50": 9.922,
+    "p95": 20.144
+   },
+   "read_tokens_per_s": 1539.5394889750528,
+   "write_tokens_per_s": 45.801011107439145,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 1.0,
+    "counterfactual": 1.0,
+    "prediction": 0.6,
+    "query": 1.0,
+    "safety_car": 0.9667,
+    "strategy": 0.8
+   },
+   "colloquial": {
+    "history": [
+     22,
+     22
+    ],
+    "scenario": [
+     14,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen3.5-35B-A3B": {
+   "runs": 180,
+   "right": 159,
+   "wrong": 21,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.8833,
+   "original_rule": [
+    171,
+    180
+   ],
+   "old_key_right": 171,
+   "old_key_tool_and_arguments": 0.9833,
+   "lenient_right": 160,
+   "tool_timeout_runs": [],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 0,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 3,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 3,
+    "formal_21": 3,
+    "formal_22": 3,
+    "formal_23": 3,
+    "formal_24": 3,
+    "formal_25": 3,
+    "formal_26": 3,
+    "formal_27": 3,
+    "formal_28": 3,
+    "formal_29": 3,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 3,
+    "formal_40": 3,
+    "formal_41": 3,
+    "formal_42": 3,
+    "formal_43": 3,
+    "formal_44": 3,
+    "formal_45": 3,
+    "formal_46": 3,
+    "formal_47": 3,
+    "formal_48": 3,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 3,
+    "formal_59": 3,
+    "formal_60": 3
+   },
+   "tool_and_arguments": 0.9167,
+   "refuse_or_ask": 1.0,
+   "template_rescues": 0,
+   "retries": 0,
+   "model_s": {
+    "p50": 3.328,
+    "p95": 7.524
+   },
+   "total_s": {
+    "p50": 3.771,
+    "p95": 8.932
+   },
+   "read_tokens_per_s": 5018.046467572783,
+   "write_tokens_per_s": 166.90915732920155,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 1.0,
+    "counterfactual": 1.0,
+    "prediction": 0.6,
+    "query": 0.9,
+    "safety_car": 0.9,
+    "strategy": 0.9
+   },
+   "colloquial": {
+    "history": [
+     19,
+     22
+    ],
+    "scenario": [
+     13,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen3.6-35B-A3B": {
+   "runs": 180,
+   "right": 152,
+   "wrong": 24,
+   "truncated": 0,
+   "overflow": 4,
+   "service": 0,
+   "model_success": 0.8444,
+   "original_rule": [
+    161,
+    176
+   ],
+   "old_key_right": 161,
+   "old_key_tool_and_arguments": 0.9722,
+   "lenient_right": 156,
+   "tool_timeout_runs": [
+    "formal_50 r2"
+   ],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 3,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 2,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 0,
+    "formal_21": 3,
+    "formal_22": 2,
+    "formal_23": 3,
+    "formal_24": 3,
+    "formal_25": 3,
+    "formal_26": 3,
+    "formal_27": 3,
+    "formal_28": 3,
+    "formal_29": 3,
+    "formal_30": 0,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 2,
+    "formal_40": 3,
+    "formal_41": 3,
+    "formal_42": 3,
+    "formal_43": 3,
+    "formal_44": 3,
+    "formal_45": 3,
+    "formal_46": 3,
+    "formal_47": 3,
+    "formal_48": 3,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 3,
+    "formal_59": 0,
+    "formal_60": 2
+   },
+   "tool_and_arguments": 0.9222,
+   "refuse_or_ask": 1.0,
+   "template_rescues": 7,
+   "retries": 0,
+   "model_s": {
+    "p50": 3.796,
+    "p95": 9.759
+   },
+   "total_s": {
+    "p50": 4.362,
+    "p95": 34.579
+   },
+   "read_tokens_per_s": 5139.1063733444735,
+   "write_tokens_per_s": 164.30556787516588,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 0.8667,
+    "counterfactual": 0.9667,
+    "prediction": 0.5,
+    "query": 0.9667,
+    "safety_car": 0.9,
+    "strategy": 0.8667
+   },
+   "colloquial": {
+    "history": [
+     20,
+     22
+    ],
+    "scenario": [
+     12,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  },
+  "Qwen4-35B-A3B": {
+   "runs": 180,
+   "right": 159,
+   "wrong": 21,
+   "truncated": 0,
+   "overflow": 0,
+   "service": 0,
+   "model_success": 0.8833,
+   "original_rule": [
+    171,
+    180
+   ],
+   "old_key_right": 171,
+   "old_key_tool_and_arguments": 0.9722,
+   "lenient_right": 159,
+   "tool_timeout_runs": [
+    "formal_30 r1",
+    "formal_50 r0"
+   ],
+   "right_by_question": {
+    "formal_01": 3,
+    "formal_02": 3,
+    "formal_03": 3,
+    "formal_04": 3,
+    "formal_05": 3,
+    "formal_06": 3,
+    "formal_07": 3,
+    "formal_08": 3,
+    "formal_09": 3,
+    "formal_10": 3,
+    "formal_11": 3,
+    "formal_12": 0,
+    "formal_13": 3,
+    "formal_14": 0,
+    "formal_15": 3,
+    "formal_16": 0,
+    "formal_17": 3,
+    "formal_18": 0,
+    "formal_19": 3,
+    "formal_20": 3,
+    "formal_21": 2,
+    "formal_22": 3,
+    "formal_23": 3,
+    "formal_24": 3,
+    "formal_25": 3,
+    "formal_26": 3,
+    "formal_27": 3,
+    "formal_28": 3,
+    "formal_29": 3,
+    "formal_30": 1,
+    "formal_31": 3,
+    "formal_32": 3,
+    "formal_33": 3,
+    "formal_34": 3,
+    "formal_35": 3,
+    "formal_36": 3,
+    "formal_37": 3,
+    "formal_38": 3,
+    "formal_39": 3,
+    "formal_40": 3,
+    "formal_41": 3,
+    "formal_42": 3,
+    "formal_43": 3,
+    "formal_44": 3,
+    "formal_45": 3,
+    "formal_46": 3,
+    "formal_47": 3,
+    "formal_48": 3,
+    "formal_49": 3,
+    "formal_50": 0,
+    "formal_51": 3,
+    "formal_52": 3,
+    "formal_53": 3,
+    "formal_54": 3,
+    "formal_55": 3,
+    "formal_56": 3,
+    "formal_57": 3,
+    "formal_58": 3,
+    "formal_59": 0,
+    "formal_60": 3
+   },
+   "tool_and_arguments": 0.9056,
+   "refuse_or_ask": 1.0,
+   "template_rescues": 1,
+   "retries": 0,
+   "model_s": {
+    "p50": 3.729,
+    "p95": 5.852
+   },
+   "total_s": {
+    "p50": 3.863,
+    "p95": 15.57
+   },
+   "read_tokens_per_s": 3905.8935450007657,
+   "write_tokens_per_s": 119.22258897234913,
+   "by_category": {
+    "ambiguous_or_out_of_scope": 0.9,
+    "counterfactual": 1.0,
+    "prediction": 0.6,
+    "query": 1.0,
+    "safety_car": 0.9,
+    "strategy": 0.9
+   },
+   "colloquial": {
+    "history": [
+     22,
+     22
+    ],
+    "scenario": [
+     14,
+     15
+    ],
+    "explain": [
+     8,
+     8
+    ]
+   }
+  }
+ },
+ "pairs": {
+  "Qwen3-8B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.0556,
+   "ci95": [
+    -0.0667,
+    0.1833
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-9B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.1611,
+   "ci95": [
+    0.0278,
+    0.3
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1667,
+    0.4222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.3111,
+   "ci95": [
+    0.1944,
+    0.4333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.3056,
+   "ci95": [
+    0.1944,
+    0.4278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1722,
+    0.4222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2556,
+   "ci95": [
+    0.1389,
+    0.3833
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1833,
+    0.4167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-9B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.1056,
+   "ci95": [
+    -0.0167,
+    0.2278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2389,
+   "ci95": [
+    0.1444,
+    0.3389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2556,
+   "ci95": [
+    0.1611,
+    0.35
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.25,
+   "ci95": [
+    0.1444,
+    0.3556
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2389,
+   "ci95": [
+    0.1444,
+    0.3333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2,
+   "ci95": [
+    0.1111,
+    0.2833
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2389,
+   "ci95": [
+    0.15,
+    0.3333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1333,
+   "ci95": [
+    0.0444,
+    0.2278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.15,
+   "ci95": [
+    0.0667,
+    0.2333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1444,
+   "ci95": [
+    0.05,
+    0.2389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1333,
+   "ci95": [
+    0.0444,
+    0.2278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.0944,
+   "ci95": [
+    0.0111,
+    0.1778
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1333,
+   "ci95": [
+    0.0556,
+    0.2167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0167,
+   "ci95": [
+    0.0,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.8-27B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0111,
+   "ci95": [
+    -0.0389,
+    0.0611
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0,
+   "ci95": [
+    -0.05,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": -0.0389,
+   "ci95": [
+    -0.1,
+    0.0167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": -0.0,
+   "ci95": [
+    -0.05,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.8-27B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0056,
+   "ci95": [
+    -0.05,
+    0.0333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0167,
+   "ci95": [
+    -0.05,
+    0.0
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0556,
+   "ci95": [
+    -0.1056,
+    -0.0111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "worse"
+  },
+  "Qwen4-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0167,
+   "ci95": [
+    -0.0556,
+    0.0111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.0111,
+   "ci95": [
+    -0.0611,
+    0.0389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.05,
+   "ci95": [
+    -0.1167,
+    0.0167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.0111,
+   "ci95": [
+    -0.0667,
+    0.0389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-35B-A3B": {
+   "paired_cases": 60,
+   "difference": -0.0389,
+   "ci95": [
+    -0.1,
+    0.0167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-35B-A3B": {
+   "paired_cases": 60,
+   "difference": -0.0,
+   "ci95": [
+    -0.05,
+    0.0444
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.6-35B-A3B": {
+   "paired_cases": 60,
+   "difference": 0.0389,
+   "ci95": [
+    0.0056,
+    0.0833
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  }
+ },
+ "pairs_original_rule": {
+  "Qwen3-8B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.05,
+   "ci95": [
+    -0.0722,
+    0.1833
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-9B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.1556,
+   "ci95": [
+    0.0222,
+    0.3
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1667,
+    0.4222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.3111,
+   "ci95": [
+    0.1944,
+    0.4333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.3056,
+   "ci95": [
+    0.1944,
+    0.4278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1722,
+    0.4222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3-4B": {
+   "paired_cases": 59,
+   "difference": 0.2655,
+   "ci95": [
+    0.1469,
+    0.3842
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1833,
+    0.4167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-9B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.1056,
+   "ci95": [
+    -0.0222,
+    0.2278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2444,
+   "ci95": [
+    0.15,
+    0.3389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2611,
+   "ci95": [
+    0.1667,
+    0.3556
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2556,
+   "ci95": [
+    0.15,
+    0.3611
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2444,
+   "ci95": [
+    0.1556,
+    0.3389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3-8B": {
+   "paired_cases": 59,
+   "difference": 0.209,
+   "ci95": [
+    0.1243,
+    0.2994
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2444,
+   "ci95": [
+    0.1556,
+    0.3389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1389,
+   "ci95": [
+    0.0444,
+    0.2278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1556,
+   "ci95": [
+    0.0722,
+    0.2389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.15,
+   "ci95": [
+    0.0556,
+    0.2444
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1389,
+   "ci95": [
+    0.05,
+    0.2333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 59,
+   "difference": 0.1073,
+   "ci95": [
+    0.0226,
+    0.1921
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1389,
+   "ci95": [
+    0.0611,
+    0.2222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0167,
+   "ci95": [
+    0.0,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.8-27B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0111,
+   "ci95": [
+    -0.0389,
+    0.0611
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0,
+   "ci95": [
+    -0.05,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 59,
+   "difference": -0.0339,
+   "ci95": [
+    -0.096,
+    0.0226
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": -0.0,
+   "ci95": [
+    -0.05,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.8-27B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0056,
+   "ci95": [
+    -0.05,
+    0.0333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0167,
+   "ci95": [
+    -0.05,
+    0.0
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 59,
+   "difference": -0.0508,
+   "ci95": [
+    -0.1073,
+    -0.0113
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "worse"
+  },
+  "Qwen4-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0167,
+   "ci95": [
+    -0.0556,
+    0.0111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.0111,
+   "ci95": [
+    -0.0611,
+    0.0389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 59,
+   "difference": -0.0452,
+   "ci95": [
+    -0.113,
+    0.0169
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.0111,
+   "ci95": [
+    -0.0667,
+    0.0389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-35B-A3B": {
+   "paired_cases": 59,
+   "difference": -0.0339,
+   "ci95": [
+    -0.1017,
+    0.0226
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-35B-A3B": {
+   "paired_cases": 60,
+   "difference": -0.0,
+   "ci95": [
+    -0.05,
+    0.0444
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.6-35B-A3B": {
+   "paired_cases": 59,
+   "difference": 0.0339,
+   "ci95": [
+    -0.0,
+    0.0847
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  }
+ },
+ "pairs_lenient": {
+  "Qwen3-8B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.0556,
+   "ci95": [
+    -0.0667,
+    0.1833
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-9B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.1722,
+   "ci95": [
+    0.0389,
+    0.3111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1667,
+    0.4222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.3111,
+   "ci95": [
+    0.1944,
+    0.4333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.3278,
+   "ci95": [
+    0.2167,
+    0.4556
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.3,
+   "ci95": [
+    0.1833,
+    0.4278
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2778,
+   "ci95": [
+    0.1667,
+    0.4056
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3-4B": {
+   "paired_cases": 60,
+   "difference": 0.2944,
+   "ci95": [
+    0.1833,
+    0.4167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-9B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.1167,
+   "ci95": [
+    -0.0111,
+    0.2444
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2389,
+   "ci95": [
+    0.1444,
+    0.3389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2556,
+   "ci95": [
+    0.1611,
+    0.35
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2722,
+   "ci95": [
+    0.1611,
+    0.3778
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2444,
+   "ci95": [
+    0.15,
+    0.3389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2222,
+   "ci95": [
+    0.1389,
+    0.3056
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3-8B": {
+   "paired_cases": 60,
+   "difference": 0.2389,
+   "ci95": [
+    0.15,
+    0.3333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1222,
+   "ci95": [
+    0.0389,
+    0.2111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1389,
+   "ci95": [
+    0.0611,
+    0.2222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.8-27B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1556,
+   "ci95": [
+    0.0611,
+    0.2444
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1278,
+   "ci95": [
+    0.0444,
+    0.2167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1056,
+   "ci95": [
+    0.0222,
+    0.1889
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-9B": {
+   "paired_cases": 60,
+   "difference": 0.1222,
+   "ci95": [
+    0.0389,
+    0.2111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "better"
+  },
+  "Qwen3.6-27B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0167,
+   "ci95": [
+    0.0,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.8-27B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0333,
+   "ci95": [
+    -0.0333,
+    0.1
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": 0.0056,
+   "ci95": [
+    -0.0444,
+    0.0556
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": -0.0167,
+   "ci95": [
+    -0.0778,
+    0.0389
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-27B": {
+   "paired_cases": 60,
+   "difference": -0.0,
+   "ci95": [
+    -0.05,
+    0.05
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.8-27B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": 0.0167,
+   "ci95": [
+    -0.0333,
+    0.0833
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0111,
+   "ci95": [
+    -0.05,
+    0.0111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0333,
+   "ci95": [
+    -0.0833,
+    0.0167
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.6-27B": {
+   "paired_cases": 60,
+   "difference": -0.0167,
+   "ci95": [
+    -0.0556,
+    0.0111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.5-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.0278,
+   "ci95": [
+    -0.0889,
+    0.0333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.05,
+   "ci95": [
+    -0.1056,
+    0.0111
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.8-27B": {
+   "paired_cases": 60,
+   "difference": -0.0333,
+   "ci95": [
+    -0.0944,
+    0.0222
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen3.6-35B-A3B - Qwen3.5-35B-A3B": {
+   "paired_cases": 60,
+   "difference": -0.0222,
+   "ci95": [
+    -0.0833,
+    0.0333
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.5-35B-A3B": {
+   "paired_cases": 60,
+   "difference": -0.0056,
+   "ci95": [
+    -0.0556,
+    0.0444
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  },
+  "Qwen4-35B-A3B - Qwen3.6-35B-A3B": {
+   "paired_cases": 60,
+   "difference": 0.0167,
+   "ci95": [
+    -0.0222,
+    0.0667
+   ],
+   "method": "paired by question; cluster bootstrap over questions",
+   "verdict": "tie"
+  }
+ },
+ "ladders": [
+  [
+   "27B 版本",
+   [
+    "Qwen3.5-27B",
+    "Qwen3.6-27B",
+    "Qwen3.8-27B"
+   ]
+  ],
+  [
+   "35B-A3B 版本",
+   [
+    "Qwen3.5-35B-A3B",
+    "Qwen3.6-35B-A3B",
+    "Qwen4-35B-A3B"
+   ]
+  ],
+  [
+   "大小（3.5 版）",
+   [
+    "Qwen3.5-9B",
+    "Qwen3.5-27B"
+   ]
+  ],
+  [
+   "小模型",
+   [
+    "Qwen3-4B",
+    "Qwen3-8B",
+    "Qwen3.5-9B"
+   ]
+  ]
+ ]
+}

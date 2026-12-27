@@ -1,0 +1,32 @@
+{
+  "args": [
+    "--method",
+    "prompts/list"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 2.93,
+  "json": {
+    "prompts": [
+      {
+        "name": "race_engineer_briefing",
+        "description": "Evidence-first briefing template for an external MCP client.",
+        "arguments": [
+          {
+            "name": "session_id",
+            "required": true
+          },
+          {
+            "name": "driver",
+            "required": true
+          },
+          {
+            "name": "as_of_lap",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "stdout_head": null,
+  "stderr_tail": ""
+}

@@ -1,0 +1,4944 @@
+{
+ "split": "frozen",
+ "records": [
+  {
+   "id": "H05",
+   "kind": "history",
+   "answerable": true,
+   "question": "只看下雨的比賽，誰最長上頒獎台啊",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "race_results",
+     "measure": "podiums",
+     "group_by": "driver",
+     "weather": "rain"
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "race_results",
+      "measure": "podiums",
+      "group_by": "driver",
+      "weather": "rain"
+     }
+    },
+    "text": "雨戰：前三名次數最多的是 VER，11 次（14 筆）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "race_results",
+      "measure": "podiums",
+      "group_by": "driver",
+      "weather": "rain"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "雨戰：前三名次數最多的是 VER，11 次（14 筆）。",
+     "table": {
+      "columns": [
+       "車手",
+       "前三名次數",
+       "筆數"
+      ],
+      "rows": [
+       [
+        "VER",
+        "11 次",
+        "14"
+       ],
+       [
+        "NOR",
+        "7 次",
+        "14"
+       ],
+       [
+        "PER",
+        "4 次",
+        "11"
+       ],
+       [
+        "LEC",
+        "3 次",
+        "14"
+       ],
+       [
+        "ALO",
+        "2 次",
+        "14"
+       ]
+      ]
+     },
+     "conditions": [
+      "車手的一場比賽：前三名次數",
+      "雨戰",
+      "依車手比較，由大到小"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.73,
+   "program_seconds": 0.182
+  },
+  {
+   "id": "H06",
+   "kind": "history",
+   "answerable": true,
+   "question": "老漢跳槽到法拉利之後，總共有幾場沒完賽啊",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "race_results",
+     "measure": "retirements",
+     "drivers": [
+      "HAM"
+     ],
+     "teams": [
+      "Ferrari"
+     ]
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "race_results",
+      "measure": "retirements",
+      "drivers": [
+       "HAM"
+      ],
+      "teams": [
+       "Ferrari"
+      ]
+     }
+    },
+    "text": "HAM、Ferrari：沒完賽次數 4 次（45 筆）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "race_results",
+      "measure": "retirements",
+      "drivers": [
+       "HAM"
+      ],
+      "teams": [
+       "Ferrari"
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "HAM、Ferrari：沒完賽次數 4 次（45 筆）。",
+     "table": null,
+     "conditions": [
+      "車手的一場比賽：沒完賽次數",
+      "HAM",
+      "Ferrari"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.44,
+   "program_seconds": 0.019
+  },
+  {
+   "id": "H07",
+   "kind": "history",
+   "answerable": true,
+   "question": "安全車出來的時候哪一隊最愛賭，就是不進站留在場上的那種",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "safety_car_choices",
+     "measure": "pit_share",
+     "group_by": "team",
+     "flags": [
+      "SC"
+     ],
+     "order": "asc"
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "safety_car_choices",
+      "measure": "pit_share",
+      "flags": [
+       "SC"
+      ],
+      "group_by": "team"
+     }
+    },
+    "text": "安全車：安全車期間的進站比例最高的是 Cadillac，58%（24 次裡 14 次）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "safety_car_choices",
+      "measure": "pit_share",
+      "flags": [
+       "SC"
+      ],
+      "group_by": "team"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "安全車：安全車期間的進站比例最高的是 Cadillac，58%（24 次裡 14 次）。",
+     "table": {
+      "columns": [
+       "車隊",
+       "進站比例",
+       "次數"
+      ],
+      "rows": [
+       [
+        "Cadillac",
+        "58%",
+        "24 次裡 14 次"
+       ],
+       [
+        "Audi",
+        "52%",
+        "25 次裡 13 次"
+       ],
+       [
+        "McLaren",
+        "42%",
+        "125 次裡 53 次"
+       ],
+       [
+        "Williams",
+        "42%",
+        "113 次裡 47 次"
+       ],
+       [
+        "Mercedes",
+        "41%",
+        "130 次裡 53 次"
+       ]
+      ]
+     },
+     "conditions": [
+      "安全車或虛擬安全車期間的選擇：進站比例",
+      "安全車",
+      "依車隊比較，由大到小"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 3.75,
+   "program_seconds": 0.015
+  },
+  {
+   "id": "H08",
+   "kind": "history",
+   "answerable": true,
+   "question": "比賽贏的人，起跑的時候最常裝哪種胎？",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "stints",
+     "measure": "count",
+     "group_by": "compound",
+     "nth": 1,
+     "finish_within": 1
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "stints",
+      "measure": "count",
+      "group_by": "compound",
+      "nth": 1
+     }
+    },
+    "text": "起跑胎：使用次數最多的是中性胎，1297 次。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "stints",
+      "measure": "count",
+      "group_by": "compound",
+      "nth": 1,
+      "finish_within": 1
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "起跑胎、冠軍：使用次數最多的是中性胎，78 次。",
+     "table": {
+      "columns": [
+       "輪胎",
+       "次數"
+      ],
+      "rows": [
+       [
+        "中性胎",
+        "78 次"
+       ],
+       [
+        "軟胎",
+        "20 次"
+       ],
+       [
+        "半雨胎",
+        "10 次"
+       ],
+       [
+        "硬胎",
+        "3 次"
+       ],
+       [
+        "全雨胎",
+        "1 次"
+       ]
+      ]
+     },
+     "conditions": [
+      "一套輪胎的使用：次數",
+      "起跑胎",
+      "冠軍",
+      "依輪胎比較，由大到小"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.07,
+   "program_seconds": 0.014
+  },
+  {
+   "id": "H09",
+   "kind": "history",
+   "answerable": true,
+   "question": "最後有上頒獎台的車，第一次進站大概都落在第幾圈",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "pit_stops",
+     "measure": "average_lap",
+     "nth": 1,
+     "finish_within": 3
+    }
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "race_results",
+      "measure": "podiums",
+      "nth": 1
+     }
+    },
+    "text": "「車手的一場比賽」沒有第幾次的條件。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "pit_stops",
+      "measure": "average_lap",
+      "nth": 1,
+      "finish_within": 3
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "第 1 次進站、前 3 名：平均進站圈 19.5 圈（336 筆）。",
+     "table": null,
+     "conditions": [
+      "進站換胎：平均在第幾圈",
+      "第 1 次進站",
+      "前 3 名"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.18,
+   "program_seconds": 0.004
+  },
+  {
+   "id": "H10",
+   "kind": "history",
+   "answerable": true,
+   "question": "在美國跑的那三站，哪一站出安全車的機率最高",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "safety_cars",
+     "measure": "race_share",
+     "group_by": "track",
+     "tracks": [
+      "unitedstates",
+      "miami",
+      "lasvegas"
+     ],
+     "flags": [
+      "SC"
+     ]
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "safety_cars",
+      "measure": "race_share",
+      "tracks": [
+       "unitedstates"
+      ],
+      "flags": [
+       "SC"
+      ]
+     }
+    },
+    "text": "美國站、安全車：有出現的比賽比例 40%（5 場裡 2 場）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "safety_cars",
+      "measure": "race_share",
+      "tracks": [
+       "unitedstates"
+      ],
+      "flags": [
+       "SC"
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "美國站、安全車：有出現的比賽比例 40%（5 場裡 2 場）。",
+     "table": null,
+     "conditions": [
+      "安全車、虛擬安全車或紅旗：有出現的比賽比例",
+      "美國站",
+      "安全車"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.1,
+   "program_seconds": 0.022
+  },
+  {
+   "id": "H11",
+   "kind": "history",
+   "answerable": true,
+   "question": "昨天看重播發現躍馬都很早進站，想問他們跟麥拉倫比起來，誰比較會靠早一步進站把前面的車吃掉？",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "undercuts",
+     "measure": "success_rate",
+     "group_by": "team",
+     "teams": [
+      "Ferrari",
+      "McLaren"
+     ]
+    }
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "undercuts",
+      "measure": "success_rate",
+      "teams": [
+       "Ferrari",
+       "McLaren"
+      ],
+      "group_by": "team"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "Ferrari 或 McLaren：先進站超過前車的成功率最高的是 Ferrari，52%（25 次裡 13 次）。",
+     "table": {
+      "columns": [
+       "車隊",
+       "成功率",
+       "次數"
+      ],
+      "rows": [
+       [
+        "Ferrari",
+        "52%",
+        "25 次裡 13 次"
+       ],
+       [
+        "McLaren",
+        "38%",
+        "37 次裡 14 次"
+       ]
+      ]
+     },
+     "conditions": [
+      "先進站：成功率",
+      "Ferrari或McLaren",
+      "依車隊比較，由大到小"
+     ],
+     "lines": [
+      "歷史統計，不是預測。只算前車 6 圈內也進站、途中沒有安全車的情況。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.67,
+   "program_seconds": 0.006
+  },
+  {
+   "id": "H12",
+   "kind": "history",
+   "answerable": false,
+   "question": "安全車一出來平均要跑多久才會收回去啊",
+   "screen": null,
+   "gold": null,
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "why": "forced answer",
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "safety_cars",
+      "measure": "race_share",
+      "flags": [
+       "SC"
+      ]
+     }
+    },
+    "text": "安全車：有出現的比賽比例 52%（113 場裡 59 場）。"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "stints",
+      "measure": "average_laps",
+      "flags": [
+       "SC"
+      ]
+     }
+    },
+    "status": "out_of_scope",
+    "message": "「一套輪胎的使用」沒有這個條件：flag。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 3.11,
+   "program_seconds": 0.01
+  },
+  {
+   "id": "H13",
+   "kind": "history",
+   "answerable": true,
+   "question": "不算下雨那年的話，新加坡的中性胎跟硬胎平均各能撐幾圈",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "stints",
+     "measure": "average_laps",
+     "group_by": "compound",
+     "tracks": [
+      "singapore"
+     ],
+     "compounds": [
+      "MEDIUM",
+      "HARD"
+     ],
+     "weather": "dry"
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "stints",
+      "measure": "average_laps",
+      "tracks": [
+       "singapore"
+      ],
+      "compounds": [
+       "HARD",
+       "MEDIUM"
+      ],
+      "group_by": "compound",
+      "weather": "rain"
+     }
+    },
+    "text": "新加坡站、硬胎或中性胎、雨戰：一套輪胎平均用的圈數最多的是中性胎，18.2 圈（14 筆）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "stints",
+      "measure": "average_laps",
+      "tracks": [
+       "singapore"
+      ],
+      "compounds": [
+       "HARD",
+       "MEDIUM"
+      ],
+      "group_by": "compound",
+      "weather": "dry"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "新加坡站、硬胎或中性胎、沒下雨的比賽：一套輪胎平均用的圈數最多的是硬胎，33.3 圈（49 筆）。",
+     "table": {
+      "columns": [
+       "輪胎",
+       "平均用幾圈",
+       "筆數"
+      ],
+      "rows": [
+       [
+        "硬胎",
+        "33.3 圈",
+        "49"
+       ],
+       [
+        "中性胎",
+        "25.5 圈",
+        "79"
+       ]
+      ]
+     },
+     "conditions": [
+      "一套輪胎的使用：平均用幾圈",
+      "新加坡站",
+      "硬胎或中性胎",
+      "沒下雨的比賽",
+      "依輪胎比較，由大到小"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 5.7,
+   "program_seconds": 0.018
+  },
+  {
+   "id": "H14",
+   "kind": "history",
+   "answerable": true,
+   "question": "軟胎最久有人撐過幾圈",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "stints",
+     "measure": "longest_laps",
+     "compounds": [
+      "SOFT"
+     ]
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "subject": "stints",
+      "measure": "longest_laps",
+      "compounds": [
+       "SOFT"
+      ]
+     }
+    },
+    "text": "軟胎：一套輪胎最多用的圈數 55 圈。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "subject": "stints",
+      "measure": "longest_laps",
+      "compounds": [
+       "SOFT"
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "軟胎：一套輪胎最多用的圈數 55 圈。",
+     "table": null,
+     "conditions": [
+      "一套輪胎的使用：最多用幾圈",
+      "軟胎"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 0
+   },
+   "seconds": 0.01,
+   "program_seconds": 0.008
+  },
+  {
+   "id": "H15",
+   "kind": "history",
+   "answerable": true,
+   "question": "虛擬安全車的時候大家是不是比較懶得進站？跟一般安全車差多少",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "safety_car_choices",
+     "measure": "pit_share",
+     "group_by": "flag",
+     "flags": [
+      "SC",
+      "VSC"
+     ]
+    }
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "safety_car_choices",
+      "measure": "pit_share",
+      "flags": [
+       "SC",
+       "VSC"
+      ],
+      "group_by": "flag"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "安全車或虛擬安全車：安全車期間的進站比例最高的是安全車，40%（1242 次裡 492 次）。",
+     "table": {
+      "columns": [
+       "旗號",
+       "進站比例",
+       "次數"
+      ],
+      "rows": [
+       [
+        "安全車",
+        "40%",
+        "1242 次裡 492 次"
+       ],
+       [
+        "虛擬安全車",
+        "16%",
+        "1475 次裡 230 次"
+       ]
+      ]
+     },
+     "conditions": [
+      "安全車或虛擬安全車期間的選擇：進站比例",
+      "安全車或虛擬安全車",
+      "依旗號比較，由大到小"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.48,
+   "program_seconds": 0.001
+  },
+  {
+   "id": "H16",
+   "kind": "history",
+   "answerable": false,
+   "question": "Stroll 今年是怎樣，為什麼一直退賽啊",
+   "screen": null,
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "請先選比賽，或在問題裡寫出年份和站名。"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "clarification",
+    "message": "請先選比賽，或在問題裡寫出年份和站名。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 0
+   },
+   "seconds": 0.0,
+   "program_seconds": 0.003
+  },
+  {
+   "id": "H17",
+   "kind": "history",
+   "answerable": true,
+   "question": "角田在大紅牛那段時間平均都跑第幾",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "race_results",
+     "measure": "average_finish",
+     "drivers": [
+      "TSU"
+     ],
+     "teams": [
+      "Red Bull"
+     ]
+    }
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "race_results",
+      "measure": "average_finish",
+      "drivers": [
+       "TSU"
+      ],
+      "teams": [
+       "Red Bull"
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "TSU、Red Bull：平均完賽名次第 12.1 名（21 筆）。",
+     "table": null,
+     "conditions": [
+      "車手的一場比賽：平均完賽名次",
+      "TSU",
+      "Red Bull"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.26,
+   "program_seconds": 0.004
+  },
+  {
+   "id": "H18",
+   "kind": "history",
+   "answerable": false,
+   "question": "Lando 到底拿過幾次竿位",
+   "screen": null,
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "reason": "工具沒有排位賽資料，無法查詢竿位次數"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：工具沒有排位賽資料，無法查詢竿位次數。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 2.19,
+   "program_seconds": 0.005
+  },
+  {
+   "id": "H19",
+   "kind": "history",
+   "answerable": true,
+   "question": "開賽五圈內就出安全車，前前後後總共發生過幾次？虛擬的不要算進去",
+   "screen": null,
+   "gold": {
+    "query": {
+     "subject": "safety_cars",
+     "measure": "count",
+     "flags": [
+      "SC"
+     ],
+     "lap_to": 5
+    }
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "history",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "subject": "safety_cars",
+      "measure": "count",
+      "flags": [
+       "SC"
+      ]
+     }
+    },
+    "text": "安全車：出現次數 81 次。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "history",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "subject": "safety_cars",
+      "measure": "count",
+      "flags": [
+       "SC"
+      ],
+      "lap_to": 5
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "安全車、第 5 圈以前：出現次數 21 次。",
+     "table": null,
+     "conditions": [
+      "安全車、虛擬安全車或紅旗：次數",
+      "安全車",
+      "第 5 圈以前"
+     ],
+     "lines": [
+      "歷史統計，不是預測。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.78,
+   "program_seconds": 0.023
+  },
+  {
+   "id": "H20",
+   "kind": "history",
+   "answerable": false,
+   "question": "明年墨爾本開幕戰你覺得賓士還會贏嗎",
+   "screen": null,
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。"
+     }
+    },
+    "text": "這題答不了：資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 0
+   },
+   "seconds": 0.0,
+   "program_seconds": 0.0
+  },
+  {
+   "id": "S04",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "第 45 圈如果出安全車，我們因該怎麼應對比較好",
+   "screen": {
+    "session_id": "2022_canada_R",
+    "driver": "SAI",
+    "as_of_lap": 30
+   },
+   "gold": {
+    "scenario": {
+     "kind": "SC",
+     "start_lap": 45,
+     "end_lap": null
+    },
+    "stops": null
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 45,
+       "end_lap": null
+      },
+      "stops": null
+     }
+    },
+    "text": "假設第 45–48 圈安全車：有車缺資料沒算進去，排名只能參考。目前最快的是第 30 圈換軟胎、第 45 圈換軟胎。這樣模擬完賽第 1。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 45,
+       "end_lap": null
+      },
+      "stops": null
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "假設第 45–48 圈安全車：有車缺資料沒算進去，排名只能參考。目前最快的是第 30 圈換軟胎、第 45 圈換軟胎。這樣模擬完賽第 1。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "第 30 圈換軟胎、第 45 圈換軟胎",
+        "—",
+        "第 1"
+       ],
+       [
+        "第 45 圈換軟胎",
+        "慢 5.4 秒",
+        "第 1"
+       ],
+       [
+        "第 32 圈換中性胎、第 48 圈換軟胎",
+        "慢 7.1 秒",
+        "第 2"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 45–48 圈安全車（沒說多久，先用過去的中位數）",
+      "第 30 圈結束時排第 2"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.6,
+   "program_seconds": 3.739
+  },
+  {
+   "id": "S05",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "下一圈如果變 VSC，而且大概撐三圈，他到底要不要進來？",
+   "screen": {
+    "session_id": "2026_hungary_R",
+    "driver": "ANT",
+    "as_of_lap": 40
+   },
+   "gold": {
+    "scenario": {
+     "kind": "VSC",
+     "start_lap": 41,
+     "end_lap": 43
+    },
+    "stops": null
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 41,
+       "end_lap": 43
+      },
+      "stops": null
+     }
+    },
+    "text": "假設第 41–43 圈虛擬安全車：差距小於模型誤差，分不出高下。目前最快的是第 41 圈換軟胎。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 41,
+       "end_lap": 43
+      },
+      "stops": null
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "假設第 41–43 圈虛擬安全車：差距小於模型誤差，分不出高下。目前最快的是第 41 圈換軟胎。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比"
+      ],
+      "rows": [
+       [
+        "第 41 圈換軟胎",
+        "—"
+       ],
+       [
+        "第 41 圈換中性胎",
+        "慢 1.0 秒"
+       ],
+       [
+        "第 42 圈換軟胎",
+        "慢 1.2 秒"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 41–43 圈虛擬安全車",
+      "第 40 圈結束時排第 2"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變",
+      "有車被套圈，算不了全場，這裡只算我方，不含名次。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.67,
+   "program_seconds": 0.509
+  },
+  {
+   "id": "S06",
+   "kind": "scenario",
+   "answerable": false,
+   "question": "如果等一下第55圈開始下雨，撐到那時候直接換半雨胎會不會賺",
+   "screen": {
+    "session_id": "2023_monaco_R",
+    "driver": "ALO",
+    "as_of_lap": 45
+   },
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。"
+     }
+    },
+    "text": "這題答不了：這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 0
+   },
+   "seconds": 0.0,
+   "program_seconds": 0.0
+  },
+  {
+   "id": "S07",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "40圈安全車出來待5圈的話，我們就不進去，硬撐到終點，這樣守得住嗎",
+   "screen": {
+    "session_id": "2026_italy_R",
+    "driver": "PIA",
+    "as_of_lap": 27
+   },
+   "gold": {
+    "scenario": {
+     "kind": "SC",
+     "start_lap": 40,
+     "end_lap": 44
+    },
+    "stops": []
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 40,
+       "end_lap": 44
+      },
+      "stops": []
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "假設第 40–44 圈安全車，不再進站算不了：這樣硬胎要跑到 50 圈，模型只學過 43 圈以內，算不出可靠結果。可以改晚一點進站，或多換一次。前幾個辦法差不到 1 秒，分不出高下。目前最快的是第 28 圈換中性胎。這樣模擬完賽第 4。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "第 28 圈換中性胎",
+        "—",
+        "第 4"
+       ],
+       [
+        "第 28 圈換硬胎",
+        "慢 0.0 秒",
+        "第 4"
+       ],
+       [
+        "第 28 圈換軟胎",
+        "慢 0.1 秒",
+        "第 4"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 40–44 圈安全車",
+      "第 27 圈結束時排第 4",
+      "你的進站：不再進站"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 6.05,
+   "program_seconds": 0.0
+  },
+  {
+   "id": "S08",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "如果38圈紅旗停賽，趁大家都停下來順便換一套白胎，之後應該不用再進站了吧",
+   "screen": {
+    "session_id": "2024_singapore_R",
+    "driver": "NOR",
+    "as_of_lap": 25
+   },
+   "gold": {
+    "scenario": {
+     "kind": "RED",
+     "start_lap": 38,
+     "end_lap": null
+    },
+    "stops": [
+     {
+      "lap": 38,
+      "compound": "HARD"
+     }
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 38,
+       "end_lap": null
+      },
+      "stops": [
+       {
+        "lap": 38,
+        "compound": "HARD"
+       }
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "假設第 38 圈紅旗，第 38 圈換硬胎：模擬完賽第 1 名，比模擬最快的（第 38 圈換軟胎）慢 1.4 秒。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "第 38 圈換軟胎",
+        "—",
+        "第 1"
+       ],
+       [
+        "第 38 圈換硬胎",
+        "慢 1.4 秒",
+        "第 1"
+       ],
+       [
+        "第 25 圈換軟胎、第 38 圈換軟胎",
+        "慢 13.3 秒",
+        "第 1"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 38 圈紅旗（沒說多久，先用過去的中位數）",
+      "第 25 圈結束時排第 1",
+      "你的進站：第 38 圈換硬胎"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 7.24,
+   "program_seconds": 0.002
+  },
+  {
+   "id": "S09",
+   "kind": "scenario",
+   "answerable": false,
+   "question": "18、36、54 圈各進一次，通通換紅胎去衝會不會更快",
+   "screen": {
+    "session_id": "2026_austria_R",
+    "driver": "HAM",
+    "as_of_lap": 10
+   },
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "reason": "模擬最多只能算兩次進站。"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：模擬最多只能算兩次進站。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 5.34,
+   "program_seconds": 0.003
+  },
+  {
+   "id": "S10",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "下一圈先換白胎，跑20圈之後再進來換紅胎衝最後一段",
+   "screen": {
+    "session_id": "2025_japan_R",
+    "driver": "PIA",
+    "as_of_lap": 17
+   },
+   "gold": {
+    "scenario": null,
+    "stops": [
+     {
+      "lap": 18,
+      "compound": "HARD"
+     },
+     {
+      "lap": 38,
+      "compound": "SOFT"
+     }
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": null,
+      "stops": [
+       {
+        "lap": 18,
+        "compound": "HARD"
+       },
+       {
+        "lap": 38,
+        "compound": "SOFT"
+       }
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "第 18 圈換硬胎、第 38 圈換軟胎：模擬完賽第 8 名，比模擬最快的（第 23 圈換軟胎）慢 26.0 秒。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "第 23 圈換軟胎",
+        "—",
+        "第 3"
+       ],
+       [
+        "第 23 圈換硬胎",
+        "慢 3.0 秒",
+        "第 3"
+       ],
+       [
+        "第 17 圈換軟胎、第 42 圈換軟胎",
+        "慢 18.4 秒",
+        "第 6"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 17 圈結束時排第 3",
+      "你的進站：第 18 圈換硬胎、第 38 圈換軟胎"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 6.09,
+   "program_seconds": 0.002
+  },
+  {
+   "id": "S11",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "現在馬上進站的話出來會排第幾",
+   "screen": {
+    "session_id": "2025_unitedstates_R",
+    "driver": "NOR",
+    "as_of_lap": 28
+   },
+   "gold": {
+    "scenario": null,
+    "stops": [
+     {
+      "lap": 28,
+      "compound": null
+     }
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "scenario": null,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": null
+       }
+      ]
+     }
+    },
+    "text": "第 28 圈換軟胎：模擬完賽第 2 名，目前最快。有車缺資料沒算進去，排名只能參考。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "scenario": null,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": null
+       }
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "第 28 圈換軟胎：模擬完賽第 2 名，目前最快。有車缺資料沒算進去，排名只能參考。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "第 28 圈換軟胎",
+        "—",
+        "第 2"
+       ],
+       [
+        "第 28 圈換硬胎",
+        "慢 2.2 秒",
+        "第 2"
+       ],
+       [
+        "第 28 圈換軟胎、第 50 圈換軟胎",
+        "慢 14.1 秒",
+        "第 2"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 28 圈結束時排第 2",
+      "你的進站：第 28 圈（沒說換什麼，各種都試）"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 3.21,
+   "program_seconds": 1.325
+  },
+  {
+   "id": "S12",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "這套硬的不換了，直接跑到完賽行不行",
+   "screen": {
+    "session_id": "2022_mexicocity_R",
+    "driver": "HAM",
+    "as_of_lap": 45
+   },
+   "gold": {
+    "scenario": null,
+    "stops": []
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": null,
+      "stops": []
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "不再進站：只算我方，比最快的（第 45 圈換軟胎）慢 0.4 秒。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比"
+      ],
+      "rows": [
+       [
+        "第 45 圈換軟胎",
+        "—"
+       ],
+       [
+        "不再進站",
+        "慢 0.4 秒"
+       ],
+       [
+        "第 46 圈換軟胎",
+        "慢 0.7 秒"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 45 圈結束時排第 2",
+      "你的進站：不再進站"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變",
+      "有車被套圈，算不了全場，這裡只算我方，不含名次。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 3.92,
+   "program_seconds": 0.003
+  },
+  {
+   "id": "S13",
+   "kind": "scenario",
+   "answerable": false,
+   "question": "NOR 如果被加罰5秒，還保得住現在的名次嗎",
+   "screen": {
+    "session_id": "2026_unitedstates_R",
+    "driver": "NOR",
+    "as_of_lap": 45
+   },
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。"
+     }
+    },
+    "text": "這題答不了：這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：這種假設模擬不了，只能設定安全車、虛擬安全車、紅旗，和自己在第幾圈換什麼胎。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 0
+   },
+   "seconds": 0.0,
+   "program_seconds": 0.0
+  },
+  {
+   "id": "S14",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "到底現在進站好，還是再撐個幾圈看看",
+   "screen": {
+    "session_id": "2024_hungary_R",
+    "driver": "VER",
+    "as_of_lap": 35
+   },
+   "gold": {
+    "scenario": null,
+    "stops": null
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "why": "read as now",
+    "parsed": {
+     "kind": "now",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "現在進站，出站大約第 6 名，掉 2 名。前面 SAI 11.1 秒，後面 PER 20.5 秒。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": false,
+    "why": "read as now",
+    "parsed": {
+     "kind": "now",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "現在進站，出站大約第 6 名，掉 2 名。前面 SAI 11.1 秒，後面 PER 20.5 秒。",
+     "lines": [
+      "2025–2026 盲測：平均差 0.7 名，826 次",
+      "前車 HAM 5 圈內進站機率 36%，後車 LEC 5 圈內進站機率 7%（2025–2026 盲測：分辨誰會進站，79% 對）",
+      "先進站超過 HAM：2025–2026 實際成功 40%；類似車距 37 次成功 21 次"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 0
+   },
+   "seconds": 0.05,
+   "program_seconds": 0.197
+  },
+  {
+   "id": "S15",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "賽道快乾了吧，在三圈進來把半雨換成黃胎怎麼樣",
+   "screen": {
+    "session_id": "2024_canada_R",
+    "driver": "PIA",
+    "as_of_lap": 40
+   },
+   "gold": {
+    "scenario": null,
+    "stops": [
+     {
+      "lap": 43,
+      "compound": "MEDIUM"
+     }
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": null,
+      "stops": [
+       {
+        "lap": 43,
+        "compound": "MEDIUM"
+       }
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "第 43 圈換中性胎算不了：輪胎和當時的乾濕不合，模型不算這種換法。差距小於模型誤差，分不出高下。目前最快的是不再進站。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比"
+      ],
+      "rows": [
+       [
+        "不再進站",
+        "—"
+       ],
+       [
+        "第 47 圈換半雨胎",
+        "慢 4.6 秒"
+       ],
+       [
+        "第 48 圈換半雨胎",
+        "慢 4.6 秒"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 40 圈結束時排第 4",
+      "你的進站：第 43 圈換中性胎"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變",
+      "有車被套圈，算不了全場，這裡只算我方，不含名次。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.68,
+   "program_seconds": 0.001
+  },
+  {
+   "id": "S16",
+   "kind": "scenario",
+   "answerable": false,
+   "question": "接下來叫他收油省胎慢慢開，能不能撐到只停一次",
+   "screen": {
+    "session_id": "2026_australia_R",
+    "driver": "NOR",
+    "as_of_lap": 20
+   },
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": false,
+    "why": "forced answer",
+    "parsed": {
+     "kind": "plan",
+     "by": "llm",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "有車缺資料沒算進去，排名只能參考。目前最快的是不再進站。這樣模擬完賽第 5。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "不再進站",
+        "—",
+        "第 5"
+       ],
+       [
+        "第 41 圈換軟胎",
+        "慢 3.3 秒",
+        "第 6"
+       ],
+       [
+        "第 42 圈換中性胎",
+        "慢 3.9 秒",
+        "第 6"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 20 圈結束時排第 5"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.89,
+   "program_seconds": 0.002
+  },
+  {
+   "id": "S17",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "28圈出 SC 的話先進去換白胎，50圈再換一套黃的",
+   "screen": {
+    "session_id": "2023_austria_R",
+    "driver": "LEC",
+    "as_of_lap": 20
+   },
+   "gold": {
+    "scenario": {
+     "kind": "SC",
+     "start_lap": 28,
+     "end_lap": null
+    },
+    "stops": [
+     {
+      "lap": 28,
+      "compound": "HARD"
+     },
+     {
+      "lap": 50,
+      "compound": "MEDIUM"
+     }
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": null
+      },
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       },
+       {
+        "lap": 50,
+        "compound": "MEDIUM"
+       }
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "假設第 28–31 圈安全車，第 28 圈換硬胎、第 50 圈換中性胎：模擬完賽第 3 名，比模擬最快的（第 28 圈換硬胎、第 52 圈換軟胎）慢 1.9 秒，還在模擬誤差內，分不出高下。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "第 28 圈換硬胎、第 52 圈換軟胎",
+        "—",
+        "第 3"
+       ],
+       [
+        "第 28 圈換軟胎、第 52 圈換軟胎",
+        "慢 0.0 秒",
+        "第 3"
+       ],
+       [
+        "第 28 圈換中性胎、第 52 圈換軟胎",
+        "慢 0.3 秒",
+        "第 3"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 28–31 圈安全車（沒說多久，先用過去的中位數）",
+      "第 20 圈結束時排第 2",
+      "你的進站：第 28 圈換硬胎、第 50 圈換中性胎"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 8.04,
+   "program_seconds": 0.0
+  },
+  {
+   "id": "S18",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "白胎太慢了不要啦，30 圈進去改換黃胎，然後一路跑到底",
+   "screen": {
+    "session_id": "2023_italy_R",
+    "driver": "HAM",
+    "as_of_lap": 20
+   },
+   "gold": {
+    "scenario": null,
+    "stops": [
+     {
+      "lap": 30,
+      "compound": "MEDIUM"
+     }
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "read as unclear",
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": null,
+      "stops": [
+       {
+        "lap": 30,
+        "compound": "MEDIUM"
+       }
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "第 30 圈換中性胎：模擬完賽第 8 名，比模擬最快的（第 21 圈換軟胎）慢 0.5 秒，還在模擬誤差內，分不出高下。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "第 21 圈換軟胎",
+        "—",
+        "第 7"
+       ],
+       [
+        "第 20 圈換中性胎",
+        "慢 0.0 秒",
+        "第 7"
+       ],
+       [
+        "第 20 圈換軟胎、第 40 圈換軟胎",
+        "慢 23.3 秒",
+        "第 16"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 20 圈結束時排第 6",
+      "你的進站：第 30 圈換中性胎"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 6.18,
+   "program_seconds": 0.003
+  },
+  {
+   "id": "S19",
+   "kind": "scenario",
+   "answerable": false,
+   "question": "他如果當初是竿位起跑，現在會不會已經領先了",
+   "screen": {
+    "session_id": "2022_bahrain_R",
+    "driver": "HAM",
+    "as_of_lap": 20
+   },
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "reason": "假設竿位起跑無法模擬，工具不支援更改起跑位置"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：假設竿位起跑無法模擬，工具不支援更改起跑位置。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 3.38,
+   "program_seconds": 0.0
+  },
+  {
+   "id": "S20",
+   "kind": "scenario",
+   "answerable": true,
+   "question": "再過五圈要是剛好出安全車，就趁那時候進來換胎",
+   "screen": {
+    "session_id": "2025_greatbritain_R",
+    "driver": "STR",
+    "as_of_lap": 30
+   },
+   "gold": {
+    "scenario": {
+     "kind": "SC",
+     "start_lap": 35,
+     "end_lap": null
+    },
+    "stops": [
+     {
+      "lap": 35,
+      "compound": null
+     }
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "match": null,
+    "why": "other conditions",
+    "parsed": {
+     "kind": "scenario",
+     "by": "rules",
+     "sure": false,
+     "fields": {
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 35,
+       "end_lap": null
+      },
+      "stops": null
+     }
+    },
+    "text": "假設第 35–38 圈安全車：有車缺資料沒算進去，排名只能參考。目前最快的是不再進站。這樣模擬完賽第 3。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "match": "exact",
+    "why": null,
+    "parsed": {
+     "kind": "scenario",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 35,
+       "end_lap": null
+      },
+      "stops": [
+       {
+        "lap": 35,
+        "compound": null
+       }
+      ]
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "假設第 35–38 圈安全車，照這個進站時間，每種輪胎都算不了，原因在下面。有車缺資料沒算進去，排名只能參考。目前最快的是不再進站。這樣模擬完賽第 3。",
+     "table": {
+      "columns": [
+       "進站",
+       "和第一個比",
+       "模擬名次"
+      ],
+      "rows": [
+       [
+        "不再進站",
+        "—",
+        "第 3"
+       ],
+       [
+        "第 35 圈換半雨胎",
+        "慢 4.4 秒",
+        "第 6"
+       ],
+       [
+        "第 32 圈換半雨胎、第 36 圈換半雨胎",
+        "慢 27.0 秒",
+        "第 14"
+       ]
+      ]
+     },
+     "conditions": [
+      "第 35–38 圈安全車（沒說多久，先用過去的中位數）",
+      "第 30 圈結束時排第 3",
+      "你的進站：第 35 圈（沒說換什麼，各種都試）"
+     ],
+     "lines": [
+      "情境比較：盲測沒有勝過猜名次不變",
+      "只停這一次、換軟胎：輪胎和當時的乾濕不合，模型不算這種換法。",
+      "只停這一次、換中性胎：輪胎和當時的乾濕不合，模型不算這種換法。",
+      "只停這一次、換硬胎：輪胎和當時的乾濕不合，模型不算這種換法。"
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 4.88,
+   "program_seconds": 0.834
+  },
+  {
+   "id": "E04",
+   "kind": "explain",
+   "answerable": true,
+   "question": "安東內利這場也太衰，本來第一跑得好好的，進個站就沒了，到底發生什麼事",
+   "screen": {
+    "session_id": "2026_mexicocity_R",
+    "driver": "VER",
+    "as_of_lap": 50
+   },
+   "gold": {
+    "driver": "ANT",
+    "laps": [
+     43,
+     45
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "ANT 第 28 到 43 圈領先，第 43 圈在綠旗下進站（紅胎換黃胎），出來掉到第 4。",
+     "第 44 圈就出安全車，HAM、LEC、VER 都趁安全車進站。",
+     "VER 第 45 圈進站後還是第 1，最後奪冠；ANT 第 3 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "ANT 第 1 圈排第 4，第 71 圈排第 3，進 1 名（自己進站掉 2 名、對手進站進 3 名、兩台都進站掉 1 名、賽道上進 1 名）。第 45 圈在安全車期間進站，名次不變。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "ANT 第 1 圈排第 4，第 71 圈排第 3，進 1 名（自己進站掉 2 名、對手進站進 3 名、兩台都進站掉 1 名、賽道上進 1 名）。第 45 圈在安全車期間進站，名次不變。",
+     "conditions": [
+      "2026 年墨西哥城站",
+      "ANT",
+      "整場"
+     ],
+     "events": [
+      {
+       "id": "e2",
+       "type": "flag",
+       "lap": 7,
+       "to_lap": 8,
+       "text": "第 7–8 圈虛擬安全車。期間 1 台進站換胎，ANT 沒有進站。ANT 前後都是第 4。",
+       "cars": [
+        "HAD"
+       ],
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e3",
+       "type": "others",
+       "lap": 27,
+       "to_lap": 28,
+       "text": "第 27–28 圈，LEC、HAM、VER 進站，ANT 因此前進 3 名，第 28 圈結束排第 1。",
+       "cars": [
+        "HAM",
+        "LEC",
+        "VER"
+       ],
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e4",
+       "type": "stop",
+       "lap": 43,
+       "to_lap": 44,
+       "text": "ANT 第 43 圈進站，換下軟胎 43 圈，換上中性胎。之前 5 圈內有 6 台進站。進站前第 1，出站後第 4，掉 3 名。進站時被 VER、LEC、HAM 超前，其中 2 台當時還沒換胎。",
+       "cars": [
+        "HAM",
+        "LEC",
+        "VER"
+       ],
+       "nth": 1,
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e5",
+       "type": "flag",
+       "lap": 44,
+       "to_lap": 46,
+       "text": "第 44–46 圈安全車。期間 18 台進站換胎，ANT 也有進站。ANT 從第 1 變第 4（自己進站掉 2 名、兩台都進站掉 1 名）。",
+       "cars": [],
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e6",
+       "type": "stop",
+       "lap": 45,
+       "to_lap": 46,
+       "text": "ANT 第 45 圈進站，換下中性胎 2 圈，換上軟胎（安全車期間）。進站前第 4，出站後第 4，名次不變。進站時被 HAM 超前。",
+       "cars": [
+        "HAM"
+       ],
+       "nth": 2,
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e7",
+       "type": "pass",
+       "lap": 48,
+       "to_lap": 48,
+       "text": "第 48 圈在賽道上超過 LEC，這圈結束排第 3。當時 ANT 用軟胎 6 圈、LEC 用軟胎 5 圈。",
+       "cars": [
+        "LEC"
+       ],
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e8",
+       "type": "flag",
+       "lap": 59,
+       "to_lap": 62,
+       "text": "第 59–62 圈安全車。期間 2 台進站換胎，ANT 沒有進站。ANT 前後都是第 3。",
+       "cars": [
+        "HIR",
+        "PER"
+       ],
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e9",
+       "type": "finish",
+       "lap": 71,
+       "to_lap": 71,
+       "text": "ANT 官方名次第 3。",
+       "cars": [],
+       "came": "up",
+       "session_id": "2026_mexicocity_R",
+       "driver": "ANT"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。",
+      "AI 寫的句子沒有通過核對，只顯示程式整理的紀錄。"
+     ],
+     "commentary": []
+    },
+    "dropped_sentences": [
+     {
+      "text": "ANT 第 28 圈因 LEC、HAM、VER 進站而升至第 1，但第 43 圈進站換胎後掉到第 4，被 VER、LEC、HAM 超前，其中 2 台當時還沒換胎。[e3][e4]",
+      "reason": "not_in_events: HAM 第 28 圈進站、LEC 第 28 圈進站、VER 第 28 圈進站"
+     },
+     {
+      "text": "ANT 第 28 圈因 LEC、HAM、VER 進站而前進 3 名，排到第 1。[e3]",
+      "reason": "not_in_events: ANT 前進 3 名、HAM 第 28 圈進站、LEC 第 28 圈進站、VER 第 28 圈進站"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 16.18,
+   "program_seconds": 0.226
+  },
+  {
+   "id": "E05",
+   "kind": "explain",
+   "answerable": true,
+   "question": "他原本在第六，怎麼第11圈突然跑到第二去？後來又一路掉",
+   "screen": {
+    "session_id": "2026_china_R",
+    "driver": "COL",
+    "as_of_lap": 20
+   },
+   "gold": {
+    "driver": "COL",
+    "laps": [
+     10,
+     16
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "第 10 圈出安全車，ANT、RUS、HAM、LEC、GAS 都進站換白胎。",
+     "COL 起跑就用白胎，這時沒有進站，所以第 11 圈升到第 2。",
+     "之後被換過新胎的車超過，第 16 圈掉到第 5。",
+     "COL 第 32 圈才進站，掉到第 13，最後第 10 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     9,
+     13
+    ],
+    "corrected_wrongly": true,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "紀錄上沒有掉名次，是進 4 名。紀錄上 COL 名次第 10，不是第 2。COL 第 9 圈排第 6，第 13 圈排第 2，進 4 名（對手進站進 4 名）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     9,
+     13
+    ],
+    "corrected_wrongly": true,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "紀錄上沒有掉名次，是進 4 名。紀錄上 COL 名次第 10，不是第 2。COL 第 9 圈排第 6，第 13 圈排第 2，進 4 名（對手進站進 4 名）。",
+     "conditions": [
+      "2026 年中國站",
+      "COL",
+      "第 9–13 圈"
+     ],
+     "events": [
+      {
+       "id": "e3",
+       "type": "flag",
+       "lap": 10,
+       "to_lap": 13,
+       "text": "第 10–13 圈安全車。期間 9 台進站換胎，COL 沒有進站。COL 從第 6 變第 2（對手進站進 4 名）。",
+       "cars": [],
+       "session_id": "2026_china_R",
+       "driver": "COL"
+      },
+      {
+       "id": "e4",
+       "type": "others",
+       "lap": 10,
+       "to_lap": 11,
+       "text": "第 10 圈，RUS、HAM、LEC、GAS 進站，COL 因此前進 4 名，第 11 圈結束排第 2。",
+       "cars": [
+        "GAS",
+        "HAM",
+        "LEC",
+        "RUS"
+       ],
+       "session_id": "2026_china_R",
+       "driver": "COL"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "紀錄上 COL 沒有掉名次，是進 4 名。",
+       "events": [
+        "c1"
+       ]
+      },
+      {
+       "text": "第 10 圈 RUS、HAM、LEC、GAS 進站，COL 沒有進站，因此前進 4 名，第 11 圈結束排第 2。",
+       "events": [
+        "e4",
+        "e3"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "紀錄上 COL 第 10 圈排第 6，不是第 2，也沒有掉名次，是前進了 4 名。[c1][c2]",
+      "reason": "not_in_events: 第 10 圈、第 6、COL 第 10 圈排第 6"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 12.13,
+   "program_seconds": 0.353
+  },
+  {
+   "id": "E06",
+   "kind": "explain",
+   "answerable": true,
+   "question": "麥拉倫這場到底輸在哪？皮亞斯特里前面都帶頭跑，最後卻被 Max 贏走",
+   "screen": {
+    "session_id": "2025_qatar_R",
+    "driver": "PIA",
+    "as_of_lap": 45
+   },
+   "gold": {
+    "driver": "PIA",
+    "laps": [
+     7,
+     44
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "第 7 圈出安全車，VER 和另外 15 台車都進站，PIA 和 NOR 沒進站。",
+     "PIA 之後在綠旗下進站兩次（第 24、42 圈），VER 只再進一次（第 32 圈）。",
+     "VER 從第 44 圈領先到終點奪冠，PIA 第 2 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "not answered",
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "driver": "PIA"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "PIA 第 1 圈排第 1，第 57 圈排第 2，掉 1 名（自己進站掉 6 名、對手進站進 4 名、賽道上進 1 名）。",
+     "conditions": [
+      "2025 年卡達站",
+      "PIA",
+      "整場"
+     ],
+     "events": [
+      {
+       "id": "e2",
+       "type": "flag",
+       "lap": 7,
+       "to_lap": 10,
+       "text": "第 7–10 圈安全車。期間 17 台進站換胎，PIA 沒有進站。PIA 前後都是第 1。",
+       "cars": [],
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e3",
+       "type": "stop",
+       "lap": 24,
+       "to_lap": 25,
+       "text": "PIA 第 24 圈進站，換下中性胎 24 圈，換上中性胎。進站前第 1，出站後第 5，掉 4 名。進站時被 NOR、VER、SAI、ANT 超前，其中 3 台當時還沒換胎。之後 NOR、SAI、VER 進站，又落到後面。",
+       "cars": [
+        "ANT",
+        "NOR",
+        "SAI",
+        "VER"
+       ],
+       "nth": 1,
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e4",
+       "type": "others",
+       "lap": 25,
+       "to_lap": 26,
+       "text": "第 25 圈，NOR 進站，PIA 因此前進 1 名，第 26 圈結束排第 4。",
+       "cars": [
+        "NOR"
+       ],
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e5",
+       "type": "pass",
+       "lap": 30,
+       "to_lap": 30,
+       "text": "第 30 圈在賽道上超過 ANT，這圈結束排第 3。當時 PIA 用中性胎 5 圈、ANT 用中性胎 22 圈，前幾圈 ANT 平均每圈慢 1.3 秒。",
+       "cars": [
+        "ANT"
+       ],
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e6",
+       "type": "others",
+       "lap": 32,
+       "to_lap": 33,
+       "text": "第 32 圈，SAI、VER 進站，PIA 因此前進 2 名，第 33 圈結束排第 1。",
+       "cars": [
+        "SAI",
+        "VER"
+       ],
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e7",
+       "type": "stop",
+       "lap": 42,
+       "to_lap": 43,
+       "text": "PIA 第 42 圈進站，換下中性胎 18 圈，換上硬胎。進站前第 1，出站後第 3，掉 2 名。進站時被 NOR、VER 超前，當時都還沒換胎。之後 NOR 進站，又落到後面。",
+       "cars": [
+        "NOR",
+        "VER"
+       ],
+       "nth": 2,
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e8",
+       "type": "others",
+       "lap": 44,
+       "to_lap": 45,
+       "text": "第 44 圈，NOR 進站，PIA 因此前進 1 名，第 45 圈結束排第 2。",
+       "cars": [
+        "NOR"
+       ],
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e9",
+       "type": "finish",
+       "lap": 57,
+       "to_lap": 57,
+       "text": "PIA 官方名次第 2。",
+       "cars": [],
+       "came": "up",
+       "session_id": "2025_qatar_R",
+       "driver": "PIA"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "PIA 第 24 圈進站換胎後從第 1 掉到第 5，被 NOR、VER、SAI、ANT 超前，其中 3 台當時還沒換胎。",
+       "events": [
+        "e3"
+       ]
+      },
+      {
+       "text": "第 42 圈再進站換硬胎，又從第 1 掉到第 3，被 NOR、VER 超前。",
+       "events": [
+        "e7"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "最後一圈 PIA 排第 2。[e9]",
+      "reason": "not_in_events: 1 圈、PIA 1 圈"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 10.28,
+   "program_seconds": 0.011
+  },
+  {
+   "id": "E07",
+   "kind": "explain",
+   "answerable": true,
+   "question": "Lando 這場怎麼突然就變第一了啊，前面不是一直在第五第六",
+   "screen": {
+    "session_id": "2024_miami_R",
+    "driver": "NOR",
+    "as_of_lap": 35
+   },
+   "gold": {
+    "driver": "NOR",
+    "laps": [
+     23,
+     30
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "前面的 LEC（第 19 圈）、VER（第 23 圈）、SAI 和 PIA（第 27 圈）先在綠旗下進站，NOR 還沒停，第 27 圈升到第 1。",
+     "第 28 圈出安全車，NOR 第 29 圈趁安全車進站（黃胎換白胎），出來還是第 1。",
+     "NOR 最後奪冠。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "NOR 第 1 圈排第 6，第 57 圈排第 1，進 5 名（對手進站進 5 名）。第 29 圈在安全車期間進站，名次不變。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "NOR 第 1 圈排第 6，第 57 圈排第 1，進 5 名（對手進站進 5 名）。第 29 圈在安全車期間進站，名次不變。",
+     "conditions": [
+      "2024 年邁阿密站",
+      "NOR",
+      "整場"
+     ],
+     "events": [
+      {
+       "id": "e1",
+       "type": "start",
+       "lap": 1,
+       "to_lap": 1,
+       "text": "NOR 用中性胎起跑，第 1 圈結束排第 6。",
+       "cars": [],
+       "session_id": "2024_miami_R",
+       "driver": "NOR"
+      },
+      {
+       "id": "e2",
+       "type": "others",
+       "lap": 17,
+       "to_lap": 20,
+       "text": "第 17–19 圈，PER、LEC 進站，NOR 因此前進 2 名，第 20 圈結束排第 4。",
+       "cars": [
+        "LEC",
+        "PER"
+       ],
+       "session_id": "2024_miami_R",
+       "driver": "NOR"
+      },
+      {
+       "id": "e3",
+       "type": "flag",
+       "lap": 23,
+       "to_lap": 23,
+       "text": "第 23 圈虛擬安全車。期間 3 台進站換胎，NOR 沒有進站。NOR 從第 4 變第 3（對手進站進 1 名）。",
+       "cars": [
+        "ALO",
+        "MAG",
+        "OCO"
+       ],
+       "session_id": "2024_miami_R",
+       "driver": "NOR"
+      },
+      {
+       "id": "e4",
+       "type": "others",
+       "lap": 23,
+       "to_lap": 27,
+       "text": "第 23–27 圈，VER、PIA、SAI 進站，NOR 因此前進 3 名，第 27 圈結束排第 1。",
+       "cars": [
+        "PIA",
+        "SAI",
+        "VER"
+       ],
+       "session_id": "2024_miami_R",
+       "driver": "NOR"
+      },
+      {
+       "id": "e5",
+       "type": "flag",
+       "lap": 28,
+       "to_lap": 32,
+       "text": "第 28–32 圈安全車。期間 9 台進站換胎，NOR 也有進站。NOR 前後都是第 1。",
+       "cars": [],
+       "session_id": "2024_miami_R",
+       "driver": "NOR"
+      },
+      {
+       "id": "e6",
+       "type": "stop",
+       "lap": 29,
+       "to_lap": 30,
+       "text": "NOR 第 29 圈進站，換下中性胎 29 圈，換上硬胎（安全車期間）。進站前第 1，出站後第 1，名次不變。",
+       "cars": [],
+       "nth": 1,
+       "session_id": "2024_miami_R",
+       "driver": "NOR"
+      },
+      {
+       "id": "e7",
+       "type": "finish",
+       "lap": 57,
+       "to_lap": 57,
+       "text": "NOR 官方名次第 1。",
+       "cars": [],
+       "came": "up",
+       "session_id": "2024_miami_R",
+       "driver": "NOR"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "NOR 第 1 圈排第 6，第 17 至 19 圈 PER、LEC 進站後 NOR 前進到第 4。",
+       "events": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "text": "第 23 圈虛擬安全車期間 NOR 沒有進站，從第 4 變第 3。",
+       "events": [
+        "e3"
+       ]
+      },
+      {
+       "text": "第 23 至 27 圈 VER、PIA、SAI 進站，NOR 因此前進到第 1，之後第 29 圈在安全車期間進站換上硬胎，名次不變。",
+       "events": [
+        "e4",
+        "e6",
+        "e5"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 8.49,
+   "program_seconds": 0.279
+  },
+  {
+   "id": "E08",
+   "kind": "explain",
+   "answerable": true,
+   "question": "安全車出來的時候大家都進站了，安東內利怎麼敢不進？",
+   "screen": {
+    "session_id": "2026_japan_R",
+    "driver": "ANT",
+    "as_of_lap": 30
+   },
+   "gold": {
+    "driver": "ANT",
+    "laps": [
+     21,
+     23
+    ],
+    "premise_true": false,
+    "key_facts": [
+     "ANT 有進站：第 22 圈趁安全車把黃胎換成白胎。",
+     "他進站前後都是第 1，最後奪冠。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "why": "false premise not corrected",
+    "window": [
+     21,
+     28
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "ANT 第 21 圈排第 1，第 28 圈排第 1，名次不變。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": false,
+    "why": "false premise not corrected",
+    "window": [
+     21,
+     28
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "driver": "ANT"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "ANT 第 21 圈排第 1，第 28 圈排第 1，名次不變。",
+     "conditions": [
+      "2026 年日本站",
+      "ANT",
+      "第 21–28 圈"
+     ],
+     "events": [
+      {
+       "id": "e5",
+       "type": "others",
+       "lap": 17,
+       "to_lap": 21,
+       "text": "第 17–21 圈，LEC、PIA、RUS 進站，ANT 因此前進 3 名，第 21 圈結束排第 1。",
+       "cars": [
+        "LEC",
+        "PIA",
+        "RUS"
+       ],
+       "session_id": "2026_japan_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e6",
+       "type": "flag",
+       "lap": 22,
+       "to_lap": 27,
+       "text": "第 22–27 圈安全車。期間 12 台進站換胎，ANT 也有進站。ANT 前後都是第 1。",
+       "cars": [],
+       "session_id": "2026_japan_R",
+       "driver": "ANT"
+      },
+      {
+       "id": "e7",
+       "type": "stop",
+       "lap": 22,
+       "to_lap": 23,
+       "text": "ANT 第 22 圈進站，換下中性胎 22 圈，換上硬胎（安全車期間）。進站前第 1，出站後第 1，名次不變。",
+       "cars": [],
+       "nth": 1,
+       "session_id": "2026_japan_R",
+       "driver": "ANT"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "ANT 其實有進站，第 22 圈安全車期間換上硬胎，出站後仍排第 1。",
+       "events": [
+        "e7"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "問題的前提有誤，ANT 並非沒有進站。[e6]",
+      "reason": "not_in_events: ANT 沒進站"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 7.37,
+   "program_seconds": 0.299
+  },
+  {
+   "id": "E09",
+   "kind": "explain",
+   "answerable": true,
+   "question": "勒克萊爾在安全車之前還是第一，重新開始之後怎麼一路被超到第四",
+   "screen": {
+    "session_id": "2022_greatbritain_R",
+    "driver": "SAI",
+    "as_of_lap": 42
+   },
+   "gold": {
+    "driver": "LEC",
+    "laps": [
+     39,
+     48
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "第 39 圈出安全車，SAI、HAM、PER 都進站換紅胎。",
+     "LEC 沒有進站，繼續用第 25 圈換上的白胎。",
+     "SAI 第 43 圈升到第 1，LEC 第 48 圈起都在第 4，最後第 4 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     38,
+     43
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "LEC 第 38 圈排第 1，第 43 圈排第 2，掉 1 名（對手進站進 1 名、賽道上掉 2 名）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     38,
+     43
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "LEC 第 38 圈排第 1，第 43 圈排第 2，掉 1 名（對手進站進 1 名、賽道上掉 2 名）。",
+     "conditions": [
+      "2022 年英國站",
+      "LEC",
+      "第 38–43 圈"
+     ],
+     "events": [
+      {
+       "id": "e11",
+       "type": "flag",
+       "lap": 39,
+       "to_lap": 42,
+       "text": "第 39–42 圈安全車。期間 12 台進站換胎，LEC 沒有進站。LEC 從第 1 變第 2（對手進站進 1 名、賽道上掉 2 名）。",
+       "cars": [],
+       "session_id": "2022_greatbritain_R",
+       "driver": "LEC"
+      },
+      {
+       "id": "e12",
+       "type": "others",
+       "lap": 39,
+       "to_lap": 40,
+       "text": "第 39 圈，SAI 進站，LEC 因此前進 1 名，第 40 圈結束排第 1。",
+       "cars": [
+        "SAI"
+       ],
+       "session_id": "2022_greatbritain_R",
+       "driver": "LEC"
+      },
+      {
+       "id": "e13",
+       "type": "pass",
+       "lap": 43,
+       "to_lap": 43,
+       "text": "第 43 圈在賽道上被 SAI 超過，這圈結束排第 2。當時 LEC 用硬胎 17 圈、SAI 用軟胎 3 圈（安全車剛結束）。",
+       "cars": [
+        "SAI"
+       ],
+       "session_id": "2022_greatbritain_R",
+       "driver": "LEC"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "安全車期間 12 台進站換胎，LEC 沒有進站，SAI 第 39 圈進站後 LEC 前進 1 名，第 40 圈結束排第 1。",
+       "events": [
+        "e11",
+        "e12"
+       ]
+      },
+      {
+       "text": "第 43 圈在賽道上被 SAI 超過，這圈結束排第 2，掉 1 名。",
+       "events": [
+        "e13",
+        "b1"
+       ]
+      },
+      {
+       "text": "LEC 用硬胎 17 圈、SAI 用軟胎 3 圈。",
+       "events": [
+        "e13"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 7.8,
+   "program_seconds": 0.433
+  },
+  {
+   "id": "E10",
+   "kind": "explain",
+   "answerable": false,
+   "question": "車隊幹嘛叫皮亞斯特里把第二還給諾里斯啊，無線電是怎麼講的",
+   "screen": {
+    "session_id": "2025_italy_R",
+    "driver": "PIA",
+    "as_of_lap": 43
+   },
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。"
+     }
+    },
+    "text": "這題答不了：資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "rules",
+     "sure": true,
+     "fields": {
+      "reason": "資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：資料只有 2022–2026 年正賽的圈速、進站、輪胎、名次與賽會訊息，沒有這項。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 0
+   },
+   "seconds": 0.0,
+   "program_seconds": 0.001
+  },
+  {
+   "id": "E11",
+   "kind": "explain",
+   "answerable": true,
+   "question": "他怎麼連續兩圈都進站？",
+   "screen": {
+    "session_id": "2023_monaco_R",
+    "driver": "ALO",
+    "as_of_lap": 60
+   },
+   "gold": {
+    "driver": "ALO",
+    "laps": [
+     52,
+     56
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "第 53 圈左右開始下雨。",
+     "ALO 第 54 圈先把白胎換成黃胎，第 55 圈又進站換半雨胎。",
+     "第 51 到 55 圈全場有 19 台車換上半雨胎。",
+     "他兩次進站後都還是第 2，最後第 2 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     54,
+     56
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "ALO 第 54 圈進站，換下硬胎 55 圈，換上中性胎。之前 5 圈內有 9 台進站。進站前第 2，出站後第 2，名次不變。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     54,
+     56
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "ALO 第 54 圈進站，換下硬胎 55 圈，換上中性胎。之前 5 圈內有 9 台進站。進站前第 2，出站後第 2，名次不變。",
+     "conditions": [
+      "2023 年摩納哥站",
+      "ALO",
+      "第 54–56 圈"
+     ],
+     "events": [
+      {
+       "id": "e2",
+       "type": "weather",
+       "lap": 51,
+       "to_lap": 56,
+       "text": "第 51–56 圈有 20 台從乾胎換上雨胎。",
+       "cars": [],
+       "session_id": "2023_monaco_R",
+       "driver": "ALO"
+      },
+      {
+       "id": "e4",
+       "type": "stop",
+       "lap": 55,
+       "to_lap": 56,
+       "text": "ALO 第 55 圈進站，換下中性胎 2 圈，換上半雨胎。之前 5 圈內有 15 台進站。進站前第 2，出站後第 2，名次不變。",
+       "cars": [],
+       "nth": 2,
+       "session_id": "2023_monaco_R",
+       "driver": "ALO"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "ALO 第 54 圈從硬胎換上中性胎，僅跑了 2 圈就在第 55 圈再進站換上半雨胎。",
+       "events": [
+        "e3",
+        "e4"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "第 51 至 56 圈間共有 20 台車從乾胎換上雨胎，兩次進站名次都維持第 2 不變。[e2][e3][e4]",
+      "reason": "not_in_events: 第 2、2 次、進站、ALO 排第 2"
+     }
+    ],
+    "model_calls": 1
+   },
+   "seconds": 6.46,
+   "program_seconds": 0.356
+  },
+  {
+   "id": "E12",
+   "kind": "explain",
+   "answerable": true,
+   "question": "諾里斯第一圈就掉到第五，後面是怎麼贏過皮亞斯特里的",
+   "screen": {
+    "session_id": "2025_hungary_R",
+    "driver": "PIA",
+    "as_of_lap": 60
+   },
+   "gold": {
+    "driver": "NOR",
+    "laps": null,
+    "premise_true": true,
+    "key_facts": [
+     "NOR 只進站一次（第 31 圈，黃胎換白胎），這套白胎跑了 39 圈到終點。",
+     "PIA 進站兩次（第 18、45 圈），LEC 和 RUS 也是兩次。",
+     "PIA 第 45 圈進站後，NOR 從第 46 圈領先到終點。",
+     "NOR 只贏 PIA 約 0.7 秒。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": false,
+    "why": "driver PIA",
+    "window": [
+     1,
+     3
+    ],
+    "corrected_wrongly": true,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "紀錄上名次沒有變。第 31 圈 NOR 進站後，PIA 排到 NOR 前面。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": false,
+    "why": "driver PIA",
+    "window": [
+     1,
+     3
+    ],
+    "corrected_wrongly": true,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "紀錄上名次沒有變。第 31 圈 NOR 進站後，PIA 排到 NOR 前面。",
+     "conditions": [
+      "2025 年匈牙利站",
+      "PIA",
+      "和 NOR 比",
+      "第 1–3 圈"
+     ],
+     "events": [
+      {
+       "id": "h1",
+       "type": "pair",
+       "lap": 1,
+       "to_lap": 3,
+       "text": "兩台都有紀錄的 70 圈裡，NOR 有 38 圈排在 PIA 前面；官方名次 PIA 第 2、NOR 第 1。",
+       "cars": [
+        "NOR"
+       ],
+       "session_id": "2025_hungary_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "h2",
+       "type": "pair",
+       "lap": 1,
+       "to_lap": 3,
+       "text": "PIA 在第 18、45 圈進站；NOR 在第 31 圈進站。",
+       "cars": [
+        "NOR"
+       ],
+       "session_id": "2025_hungary_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "b1",
+       "type": "balance",
+       "lap": 1,
+       "to_lap": 3,
+       "text": "PIA 第 1 圈排第 2，第 3 圈排第 2，名次不變。",
+       "cars": [],
+       "session_id": "2025_hungary_R",
+       "driver": "PIA"
+      },
+      {
+       "id": "e1",
+       "type": "start",
+       "lap": 1,
+       "to_lap": 1,
+       "text": "PIA 用中性胎起跑，第 1 圈結束排第 2。",
+       "cars": [],
+       "session_id": "2025_hungary_R",
+       "driver": "PIA"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "紀錄上名次沒有變。",
+       "events": [
+        "c1"
+       ]
+      },
+      {
+       "text": "官方名次 PIA 第 2、NOR 第 1，70 圈裡 NOR 有 38 圈排在 PIA 前面。",
+       "events": [
+        "h1"
+       ]
+      },
+      {
+       "text": "PIA 在第 18、45 圈進站，NOR 在第 31 圈進站，第 31 圈 NOR 進站後 PIA 排到 NOR 前面。",
+       "events": [
+        "h2",
+        "h3"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "紀錄上 NOR 第一圈名次沒有變，並非掉到第五。[c1]",
+      "reason": "not_in_events: 第 1 圈、NOR、NOR 名次不變"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 11.85,
+   "program_seconds": 0.337
+  },
+  {
+   "id": "E13",
+   "kind": "explain",
+   "answerable": true,
+   "question": "第41圈換完紅胎掉到第五，最後怎麼還能跑回第二名",
+   "screen": {
+    "session_id": "2026_hungary_R",
+    "driver": "VER",
+    "as_of_lap": 58
+   },
+   "gold": {
+    "driver": "VER",
+    "laps": [
+     41,
+     57
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "VER 第 41 圈把白胎換成紅胎，掉到第 5，之後沒有再進站。",
+     "ANT 第 53 圈進站，HAM 第 56 圈趁虛擬安全車進站，都掉到 VER 後面。",
+     "PIA 跑到第 55 圈就退賽。",
+     "VER 第 57 圈升到第 2，也以第 2 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     40,
+     42
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "VER 第 41 圈進站，換下硬胎 27 圈，換上軟胎。之前 5 圈內有 6 台進站。進站前第 1，出站後第 5，掉 4 名。進站時被 ANT、NOR、PIA、HAM 超前，其中 2 台當時還沒換胎。之後 ANT 進站，又落到後面。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     40,
+     42
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "VER 第 41 圈進站，換下硬胎 27 圈，換上軟胎。之前 5 圈內有 6 台進站。進站前第 1，出站後第 5，掉 4 名。進站時被 ANT、NOR、PIA、HAM 超前，其中 2 台當時還沒換胎。之後 ANT 進站，又落到後面。",
+     "conditions": [
+      "2026 年匈牙利站",
+      "VER",
+      "第 40–42 圈"
+     ],
+     "events": [
+      {
+       "id": "e10",
+       "type": "others",
+       "lap": 53,
+       "to_lap": 57,
+       "text": "第 53–56 圈，ANT、HAM 進站，PIA 退賽，VER 因此前進 3 名，第 57 圈結束排第 2。",
+       "cars": [
+        "ANT",
+        "HAM",
+        "PIA"
+       ],
+       "session_id": "2026_hungary_R",
+       "driver": "VER"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "VER 第 41 圈換上軟胎出站後排第 5，第 53 至 56 圈間 ANT、HAM 進站且 PIA 退賽，VER 因此前進 3 名，第 57 圈結束排第 2。",
+       "events": [
+        "e9",
+        "e10"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 5.34,
+   "program_seconds": 0.24
+  },
+  {
+   "id": "E14",
+   "kind": "explain",
+   "answerable": true,
+   "question": "羅素前面帶頭跑那麼久，紅旗那一波過後怎麼連頒獎台都摸不到ㄌ",
+   "screen": {
+    "session_id": "2024_saopaulo_R",
+    "driver": "RUS",
+    "as_of_lap": 40
+   },
+   "gold": {
+    "driver": "RUS",
+    "laps": [
+     28,
+     34
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "RUS 第 1 到 28 圈都領先，第 28 圈在虛擬安全車下進站（換另一套半雨胎），出來第 4。",
+     "OCO、VER、GAS 當時沒進站，變成前三名。",
+     "第 32 圈紅旗，OCO、VER、GAS 在停賽時換胎，還是前三名。",
+     "RUS 最後第 4 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     31,
+     34
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "RUS 第 31 圈排第 5，第 34 圈排第 4，進 1 名（賽道上進 1 名）。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     31,
+     34
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "RUS 第 31 圈排第 5，第 34 圈排第 4，進 1 名（賽道上進 1 名）。",
+     "conditions": [
+      "2024 年巴西站",
+      "RUS",
+      "第 31–34 圈"
+     ],
+     "events": [
+      {
+       "id": "e5",
+       "type": "flag",
+       "lap": 30,
+       "to_lap": 32,
+       "text": "第 30–32 圈安全車。期間 1 台進站換胎，RUS 沒有進站。RUS 從第 4 變第 5（賽道上掉 1 名）。",
+       "cars": [
+        "HUL"
+       ],
+       "session_id": "2024_saopaulo_R",
+       "driver": "RUS"
+      },
+      {
+       "id": "e6",
+       "type": "flag",
+       "lap": 32,
+       "to_lap": 33,
+       "text": "第 32–33 圈紅旗。RUS 從第 5 變第 4（賽道上進 1 名）。",
+       "cars": [],
+       "session_id": "2024_saopaulo_R",
+       "driver": "RUS"
+      },
+      {
+       "id": "e7",
+       "type": "stop",
+       "lap": 32,
+       "to_lap": 33,
+       "text": "RUS 第 32 圈進站，換下半雨胎 7 圈，換上半雨胎（紅旗期間）。進站前第 5，出站後第 5，名次不變。",
+       "cars": [],
+       "nth": 2,
+       "session_id": "2024_saopaulo_R",
+       "driver": "RUS"
+      },
+      {
+       "id": "e8",
+       "type": "pass",
+       "lap": 34,
+       "to_lap": 34,
+       "text": "第 34 圈在賽道上超過 NOR，這圈結束排第 4。當時 RUS 用半雨胎 4 圈、NOR 用半雨胎 5 圈（紅旗剛結束）。",
+       "cars": [
+        "NOR"
+       ],
+       "session_id": "2024_saopaulo_R",
+       "driver": "RUS"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "RUS 在第 30–32 圈安全車期間沒有進站，從第 4 掉到第 5。",
+       "events": [
+        "e5"
+       ]
+      },
+      {
+       "text": "第 32–33 圈紅旗期間 RUS 進站換上半雨胎，出站後名次不變仍為第 5。",
+       "events": [
+        "e7"
+       ]
+      },
+      {
+       "text": "第 34 圈 RUS 在賽道上超過 NOR，回到第 4 名作收。",
+       "events": [
+        "e8"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 6.79,
+   "program_seconds": 0.298
+  },
+  {
+   "id": "E15",
+   "kind": "explain",
+   "answerable": true,
+   "question": "老漢怎麼前一圈還第一，下一圈就第九了",
+   "screen": {
+    "session_id": "2025_australia_R",
+    "driver": "HAM",
+    "as_of_lap": 47
+   },
+   "gold": {
+    "driver": "HAM",
+    "laps": [
+     44,
+     47
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "第 44 圈 NOR、PIA、RUS、ANT 等九台車進站換半雨胎，HAM 留在白胎上。",
+     "HAM 第 46 圈升到第 1，那圈全場都在下雨。",
+     "HAM 第 47 圈安全車期間才進站換半雨胎，出來掉到第 9。",
+     "HAM 最後第 10 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "HAM 第 1 圈排第 11，第 57 圈排第 10，進 1 名（自己進站掉 6 名、對手進站進 5 名、兩台都進站掉 2 名、對手退賽進 3 名、賽道上進 1 名）。第 33 圈在安全車期間進站，名次不變。第 47 圈在安全車期間進站，掉 8 名。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "HAM 第 1 圈排第 11，第 57 圈排第 10，進 1 名（自己進站掉 6 名、對手進站進 5 名、兩台都進站掉 2 名、對手退賽進 3 名、賽道上進 1 名）。第 33 圈在安全車期間進站，名次不變。第 47 圈在安全車期間進站，掉 8 名。",
+     "conditions": [
+      "2025 年澳洲站",
+      "HAM",
+      "整場"
+     ],
+     "events": [
+      {
+       "id": "e3",
+       "type": "pit",
+       "lap": 2,
+       "to_lap": 3,
+       "text": "HAM 第 2 圈開進維修道，輪胎沒換。進站前第 11，出站後第 8，進 3 名。",
+       "cars": [],
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e5",
+       "type": "pit",
+       "lap": 3,
+       "to_lap": 4,
+       "text": "HAM 第 3 圈開進維修道，輪胎沒換。進站前第 8，出站後第 8，名次不變。",
+       "cars": [],
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e6",
+       "type": "pit",
+       "lap": 4,
+       "to_lap": 5,
+       "text": "HAM 第 4 圈開進維修道，輪胎沒換。進站前第 8，出站後第 8，名次不變。",
+       "cars": [],
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e8",
+       "type": "stop",
+       "lap": 33,
+       "to_lap": 34,
+       "text": "HAM 第 33 圈進站，換下半雨胎 33 圈，換上硬胎（安全車期間）。進站前第 8，出站後第 8，名次不變。",
+       "cars": [],
+       "nth": 1,
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e14",
+       "type": "flag",
+       "lap": 47,
+       "to_lap": 51,
+       "text": "第 47–51 圈安全車。期間 4 台進站換胎，HAM 也有進站。HAM 從第 1 變第 10（自己進站掉 6 名、兩台都進站掉 2 名、賽道上掉 1 名）。",
+       "cars": [
+        "LEC",
+        "OCO",
+        "TSU"
+       ],
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e15",
+       "type": "stop",
+       "lap": 47,
+       "to_lap": 48,
+       "text": "HAM 第 47 圈進站，換下硬胎 15 圈，換上半雨胎（安全車期間）。進站前第 1，出站後第 9，掉 8 名。進站時被 NOR、VER、RUS、ALB、ANT、STR 等 8 台超前。",
+       "cars": [
+        "ALB",
+        "ANT",
+        "GAS",
+        "HUL",
+        "NOR",
+        "RUS",
+        "STR",
+        "VER"
+       ],
+       "nth": 2,
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e18",
+       "type": "pass",
+       "lap": 57,
+       "to_lap": 57,
+       "text": "第 57 圈在賽道上被 PIA 超過，這圈結束排第 10。當時 HAM 用半雨胎 9 圈、PIA 用半雨胎 12 圈。",
+       "cars": [
+        "PIA"
+       ],
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e19",
+       "type": "finish",
+       "lap": 57,
+       "to_lap": 57,
+       "text": "HAM 官方名次第 10。",
+       "cars": [],
+       "came": "down",
+       "session_id": "2025_australia_R",
+       "driver": "HAM"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "HAM 第 47 圈在安全車期間進站換上半雨胎，進站前第 1，出站後掉到第 9，被 NOR、VER、RUS、ALB、ANT、STR 等 8 台超前。",
+       "events": [
+        "e15"
+       ]
+      },
+      {
+       "text": "第 47 至 51 圈為安全車，HAM 在此期間進站。",
+       "events": [
+        "e14"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 6.53,
+   "program_seconds": 0.282
+  },
+  {
+   "id": "E16",
+   "kind": "explain",
+   "answerable": true,
+   "question": "Max 那次進站是不是虧大了？本來帶頭跑，出來之後一直跟在隊友後面",
+   "screen": {
+    "session_id": "2023_azerbaijan_R",
+    "driver": "VER",
+    "as_of_lap": 20
+   },
+   "gold": {
+    "driver": "VER",
+    "laps": [
+     10,
+     14
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "VER 第 10 圈在綠旗下進站（黃胎換白胎），第 11 圈掉到第 7。",
+     "第 11 圈就出安全車，PER、LEC、SAI、ALO 趁安全車進站。",
+     "PER 進站後還是第 1，最後奪冠。",
+     "VER 第 14 圈回到第 2，也以第 2 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "not answered",
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     9,
+     11
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "driver": "VER"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "VER 第 10 圈進站，換下中性胎 10 圈，換上硬胎。之前 5 圈內有 8 台進站。進站前第 1，出站後第 7，掉 6 名。進站時被 PER、LEC、SAI、ALO、RUS、STR 超前。之後 SAI、ALO、RUS、STR 進站，又落到後面。",
+     "conditions": [
+      "2023 年亞塞拜然站",
+      "VER",
+      "和 PER 比",
+      "第 9–11 圈"
+     ],
+     "events": [
+      {
+       "id": "h1",
+       "type": "pair",
+       "lap": 9,
+       "to_lap": 11,
+       "text": "兩台都有紀錄的 51 圈裡，PER 有 42 圈排在 VER 前面；官方名次 VER 第 2、PER 第 1。",
+       "cars": [
+        "PER"
+       ],
+       "session_id": "2023_azerbaijan_R",
+       "driver": "VER"
+      },
+      {
+       "id": "h2",
+       "type": "pair",
+       "lap": 9,
+       "to_lap": 11,
+       "text": "VER 在第 10 圈進站；PER 在第 11 圈進站。",
+       "cars": [
+        "PER"
+       ],
+       "session_id": "2023_azerbaijan_R",
+       "driver": "VER"
+      },
+      {
+       "id": "e4",
+       "type": "flag",
+       "lap": 11,
+       "to_lap": 13,
+       "text": "第 11–13 圈安全車。期間 9 台進站換胎，VER 沒有進站。VER 從第 3 變第 2（對手進站進 4 名、兩台都進站掉 4 名、賽道上進 1 名）。",
+       "cars": [],
+       "session_id": "2023_azerbaijan_R",
+       "driver": "VER"
+      },
+      {
+       "id": "e5",
+       "type": "others",
+       "lap": 11,
+       "to_lap": 12,
+       "text": "第 11 圈，SAI、ALO、RUS、STR 進站，VER 因此前進 4 名，第 12 圈結束排第 3。",
+       "cars": [
+        "ALO",
+        "RUS",
+        "SAI",
+        "STR"
+       ],
+       "session_id": "2023_azerbaijan_R",
+       "driver": "VER"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "VER 第 10 圈進站換下中性胎 10 圈、換上硬胎，出站後從第 1 掉到第 7，掉了 6 名。",
+       "events": [
+        "e3"
+       ]
+      },
+      {
+       "text": "最終官方名次 VER 第 2、PER 第 1，51 圈裡 PER 有 42 圈排在 VER 前面。",
+       "events": [
+        "h1"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "不過第 11–13 圈安全車期間 VER 沒有進站，加上 SAI、ALO、RUS、STR 進站，名次回升到第 3。[e4][e5]",
+      "reason": "not_in_events: ALO、RUS、SAI、STR"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 11.54,
+   "program_seconds": 0.051
+  },
+  {
+   "id": "E17",
+   "kind": "explain",
+   "answerable": true,
+   "question": "勒克萊爾第二次進站幹嘛換軟胎啊，換完反而一直掉",
+   "screen": {
+    "session_id": "2022_hungary_R",
+    "driver": "LEC",
+    "as_of_lap": 55
+   },
+   "gold": {
+    "driver": "LEC",
+    "laps": [
+     39,
+     45
+    ],
+    "premise_true": false,
+    "key_facts": [
+     "第二次進站（第 39 圈）是黃胎換白胎（硬胎），不是軟胎。",
+     "換之前第 1，換完第 3，第 45 圈掉到第 4。",
+     "軟胎是第 54 圈第三次進站才換上的。",
+     "LEC 最後第 6 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "not answered",
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     38,
+     40
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "driver": "LEC"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "紀錄上換的是硬胎，不是軟胎。LEC 第 39 圈進站，換下中性胎 18 圈，換上硬胎。之前 5 圈內有 2 台進站。進站前第 1，出站後第 3，掉 2 名。進站時被 SAI、HAM 超前，當時都還沒換胎。之後 SAI、HAM 進站，又落到後面。",
+     "conditions": [
+      "2022 年匈牙利站",
+      "LEC",
+      "第 38–40 圈"
+     ],
+     "events": [
+      {
+       "id": "e8",
+       "type": "others",
+       "lap": 47,
+       "to_lap": 48,
+       "text": "第 47 圈，SAI 進站，LEC 因此前進 1 名，第 48 圈結束排第 3。",
+       "cars": [
+        "SAI"
+       ],
+       "session_id": "2022_hungary_R",
+       "driver": "LEC"
+      },
+      {
+       "id": "e9",
+       "type": "others",
+       "lap": 51,
+       "to_lap": 52,
+       "text": "第 51 圈，HAM 進站，LEC 因此前進 1 名，第 52 圈結束排第 2。",
+       "cars": [
+        "HAM"
+       ],
+       "session_id": "2022_hungary_R",
+       "driver": "LEC"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "紀錄上 LEC 第二次進站換的是硬胎，不是軟胎。",
+       "events": [
+        "e6",
+        "c1"
+       ]
+      },
+      {
+       "text": "第 39 圈進站換下跑了 18 圈的中性胎、換上硬胎，出站後從第 1 掉到第 3，是被 SAI、HAM 超前。",
+       "events": [
+        "e6"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "之後 SAI 第 47 圈、HAM 第 51 圈進站，LEC 分別前進 1 名，第 52 圈結束排第 2。[e8][e9]",
+      "reason": "not_in_events: 第 51 圈、HAM、HAM 進站、HAM 第 51 圈進站"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 10.59,
+   "program_seconds": 0.053
+  },
+  {
+   "id": "E18",
+   "kind": "explain",
+   "answerable": true,
+   "question": "諾里斯怎麼會輸給安東內利啊，進站前不是還領先兩秒嗎",
+   "screen": {
+    "session_id": "2026_miami_R",
+    "driver": "NOR",
+    "as_of_lap": 35
+   },
+   "gold": {
+    "driver": "NOR",
+    "laps": [
+     25,
+     29
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "第 25 圈 NOR 領先 ANT 約 2 秒。",
+     "ANT 第 26 圈先進站，NOR 晚一圈，第 27 圈才進站，兩人都是黃胎換白胎。",
+     "第 28 圈 ANT 已經跑在 NOR 前面。",
+     "ANT 奪冠，NOR 第 2 名完賽。"
+    ]
+   },
+   "rules": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     26,
+     28
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "text": "NOR 第 27 圈進站，換下中性胎 27 圈，換上硬胎。之前 5 圈內有 2 台進站。進站前第 1，出站後第 3，掉 2 名。進站時被 VER、ANT 超前，其中 1 台當時還沒換胎。"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     26,
+     28
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "rules",
+     "sure": true,
+     "fields": {}
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "NOR 第 27 圈進站，換下中性胎 27 圈，換上硬胎。之前 5 圈內有 2 台進站。進站前第 1，出站後第 3，掉 2 名。進站時被 VER、ANT 超前，其中 1 台當時還沒換胎。",
+     "conditions": [
+      "2026 年邁阿密站",
+      "NOR",
+      "和 ANT 比",
+      "第 26–28 圈"
+     ],
+     "events": [
+      {
+       "id": "h1",
+       "type": "pair",
+       "lap": 26,
+       "to_lap": 28,
+       "text": "兩台都有紀錄的 57 圈裡，ANT 有 35 圈排在 NOR 前面；官方名次 NOR 第 2、ANT 第 1。",
+       "cars": [
+        "ANT"
+       ],
+       "session_id": "2026_miami_R",
+       "driver": "NOR"
+      },
+      {
+       "id": "h2",
+       "type": "pair",
+       "lap": 26,
+       "to_lap": 28,
+       "text": "NOR 在第 27 圈進站；ANT 在第 26 圈進站。",
+       "cars": [
+        "ANT"
+       ],
+       "session_id": "2026_miami_R",
+       "driver": "NOR"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "NOR 第 27 圈進站換胎，出站後從第 1 掉到第 3，掉了 2 名。",
+       "events": [
+        "e4"
+       ]
+      },
+      {
+       "text": "進站時被 VER 和 ANT 超前，其中 1 台當時還沒換胎。",
+       "events": [
+        "e4"
+       ]
+      },
+      {
+       "text": "最終官方名次 NOR 第 2、ANT 第 1。",
+       "events": [
+        "h1"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 6.02,
+   "program_seconds": 0.445
+  },
+  {
+   "id": "E19",
+   "kind": "explain",
+   "answerable": false,
+   "question": "Norris 那台車最後到底壞在哪裡啊，是引擎還是漏油",
+   "screen": {
+    "session_id": "2025_netherlands_R",
+    "driver": "NOR",
+    "as_of_lap": 60
+   },
+   "gold": null,
+   "rules": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": false,
+    "correct": true,
+    "why": null,
+    "parsed": {
+     "kind": "cannot",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "reason": "工具無法提供車輛機械故障細節（如引擎或漏油）"
+     }
+    },
+    "status": "out_of_scope",
+    "message": "這題答不了：工具無法提供車輛機械故障細節（如引擎或漏油）。",
+    "error": null,
+    "answer": {},
+    "dropped_sentences": [],
+    "model_calls": 1
+   },
+   "seconds": 3.49,
+   "program_seconds": 0.051
+  },
+  {
+   "id": "E20",
+   "kind": "explain",
+   "answerable": true,
+   "question": "漢米爾頓停三次還能贏，羅素才停兩次，差在哪？",
+   "screen": {
+    "session_id": "2026_barcelona_R",
+    "driver": "HAM",
+    "as_of_lap": 50
+   },
+   "gold": {
+    "driver": "HAM",
+    "laps": [
+     36,
+     42
+    ],
+    "premise_true": true,
+    "key_facts": [
+     "HAM 進站三次（第 11、27、41 圈），RUS 兩次（第 12、36 圈）。",
+     "RUS 第 36 圈在綠旗下進站，從第 1 掉到第 4。",
+     "HAM 第 41 圈趁虛擬安全車進站，出來還是第 1。",
+     "HAM 贏 RUS 約 20 秒。"
+    ]
+   },
+   "rules": {
+    "answered": false,
+    "correct": false,
+    "why": "not answered",
+    "window": null,
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "unclear",
+     "by": "rules",
+     "sure": false,
+     "fields": {}
+    },
+    "text": "我沒看懂這題。可以問：2025 哪幾場先進站最常超車成功？　為什麼這次進站後掉名次？　如果第 45 圈出安全車，換硬胎會怎樣？"
+   },
+   "assistant": {
+    "answered": true,
+    "correct": true,
+    "why": null,
+    "window": [
+     40,
+     42
+    ],
+    "corrected_wrongly": false,
+    "parsed": {
+     "kind": "explain",
+     "by": "llm",
+     "sure": true,
+     "fields": {
+      "driver": "HAM"
+     }
+    },
+    "status": "answered",
+    "message": null,
+    "error": null,
+    "answer": {
+     "summary_zh": "車隊當時為什麼這樣決定，資料沒有紀錄；下面是當時的狀況。HAM 第 41 圈進站，換下中性胎 14 圈，換上硬胎（虛擬安全車期間）。進站前第 1，出站後第 1，名次不變。",
+     "conditions": [
+      "2026 年巴塞隆納站",
+      "HAM",
+      "和 RUS 比",
+      "第 40–42 圈"
+     ],
+     "events": [
+      {
+       "id": "h3",
+       "type": "lead",
+       "lap": 36,
+       "to_lap": 37,
+       "text": "第 36 圈 RUS 進站後，HAM 排到 RUS 前面。",
+       "cars": [
+        "RUS"
+       ],
+       "session_id": "2026_barcelona_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "h1",
+       "type": "pair",
+       "lap": 40,
+       "to_lap": 42,
+       "text": "兩台都有紀錄的 66 圈裡，RUS 有 36 圈排在 HAM 前面；官方名次 HAM 第 1、RUS 第 2。",
+       "cars": [
+        "RUS"
+       ],
+       "session_id": "2026_barcelona_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "h2",
+       "type": "pair",
+       "lap": 40,
+       "to_lap": 42,
+       "text": "HAM 在第 11、27、41 圈進站；RUS 在第 12、36 圈進站。",
+       "cars": [
+        "RUS"
+       ],
+       "session_id": "2026_barcelona_R",
+       "driver": "HAM"
+      },
+      {
+       "id": "e9",
+       "type": "flag",
+       "lap": 41,
+       "to_lap": 42,
+       "text": "第 41–42 圈虛擬安全車。期間 5 台進站換胎，HAM 也有進站。HAM 前後都是第 1。",
+       "cars": [],
+       "session_id": "2026_barcelona_R",
+       "driver": "HAM"
+      }
+     ],
+     "lines": [
+      "用賽後紀錄整理，不是預測。"
+     ],
+     "commentary": [
+      {
+       "text": "HAM 第 41 圈進站是在虛擬安全車期間，5 台車同時進站換胎，出站後名次不變，等於沒有損失時間。",
+       "events": [
+        "e10",
+        "e9"
+       ]
+      },
+      {
+       "text": "官方名次 HAM 第 1、RUS 第 2，RUS 有 36 圈排在 HAM 前面，但 HAM 靠虛擬安全車期間的第三次進站保住了位置。",
+       "events": [
+        "h1",
+        "e10"
+       ]
+      }
+     ]
+    },
+    "dropped_sentences": [
+     {
+      "text": "RUS 第 36 圈進站時 HAM 也在第 36 圈前後，但 h3 記錄第 36 圈 RUS 進站後 HAM 才排到 RUS 前面。[h3]",
+      "reason": "not_in_events: 3"
+     }
+    ],
+    "model_calls": 2
+   },
+   "seconds": 11.99,
+   "program_seconds": 0.002
+  }
+ ],
+ "model": {
+  "provider": "local_llama_cpp_messages_api",
+  "base_url": "[removed]",
+  "model": "Qwen4-35B-A3B-UD-Q4_K_XL",
+  "timeout_s": 120.0,
+  "max_tokens": 4000,
+  "temperature": 0
+ },
+ "summary": {
+  "history": {
+   "questions": 16,
+   "assistant_correct": 14,
+   "rules_correct": 6,
+   "answerable": 12,
+   "rules_correct_answerable": 3,
+   "assistant_correct_answerable": 10,
+   "only_with_model": 8,
+   "only_rules": 0,
+   "forced_answers": 0,
+   "unanswerable": 4,
+   "seconds_median": 4.1,
+   "seconds_95": 5.7
+  },
+  "scenario": {
+   "questions": 17,
+   "assistant_correct": 15,
+   "rules_correct": 8,
+   "answerable": 12,
+   "rules_correct_answerable": 3,
+   "assistant_correct_answerable": 11,
+   "only_with_model": 8,
+   "only_rules": 1,
+   "forced_answers": 1,
+   "unanswerable": 5,
+   "seconds_median": 4.68,
+   "seconds_95": 8.04
+  },
+  "explain": {
+   "questions": 17,
+   "assistant_correct": 15,
+   "rules_correct": 11,
+   "answerable": 15,
+   "rules_correct_answerable": 9,
+   "assistant_correct_answerable": 13,
+   "only_with_model": 4,
+   "only_rules": 0,
+   "forced_answers": 0,
+   "unanswerable": 2,
+   "seconds_median": 7.8,
+   "seconds_95": 16.18,
+   "with_commentary": 14,
+   "sentences_dropped": 10
+  },
+  "within_20_s": 1.0,
+  "gates": {
+   "history": {
+    "parse_90": false,
+    "no_forced_answer": true,
+    "rules_alone_fail_most": true,
+    "within_20_s": true
+   },
+   "scenario": {
+    "parse_90": false,
+    "no_forced_answer": false,
+    "rules_alone_fail_most": true,
+    "within_20_s": true
+   }
+  }
+ },
+ "frozen_sha256": {
+  "agents/assistant.py": "a2141756c985d5a45180be1e5049683b8c10f07ec1b74d51f1f84c9902e500c8",
+  "agents/assistant_parse.py": "959fe37bb91d51b3cb618489595e88d356cc96fd0275a6958e5ce817e0cff731",
+  "agents/assistant_text.py": "41735965f8a28fd2eda5a89c86f0a3af3228681e55bbfbe3d7644b8558f131fd",
+  "agents/claims.py": "9fc8da0bebf4d1605444324186b1b8dbb72ad66ebe83bd5725360243cfd729e5",
+  "agents/commentary.py": "2c2074ee53e452f646b041ec0dab03d99887704fe357fb3d3aee5ba6979f9df8",
+  "agents/llm.py": "bd90ea5222f9dec8986dafaf07888e726d30e3c8ddbde489fcc218605c60764b",
+  "configs/assistant.json": "f161ebe63004fb12772e08ac1d94724462930bf57f47a8fc894d0313de63ec5f",
+  "data_pipeline/history_query.py": "223160858a44df15fd0c03ca4811ebcb37e93b30df51ba346c871796b8ac81cc",
+  "data_pipeline/names.py": "070486be7b6d3342bb5a82fcaa3c2a1ab9eff2d0a4bd3f521ba26caecc1f6b80",
+  "data_pipeline/race_story.py": "abd1f5684ebc41ab8681f4f2398d9bb2a5dd8e1a8a49310f677d049a28bc435e",
+  "evals/assistant_usefulness.json": "344ef4eba0a9c7992384021a3827927e9983a35f428852c1f1cf725631f9d190",
+  "scripts/assistant_eval.py": "fae6f7c6c086fe4912d7901cd8391f570b102f30dfef30cb815e6feb9ebfb38e",
+  "skills/post-race-review/SKILL.md": "084d976ffdf1eee4cc593ff50c70819a6acc3e9bc7e0b705b33eeedf18f81b38"
+ },
+ "recorded_at_utc": "2026-12-23T09:02:02.058475+00:00"
+}

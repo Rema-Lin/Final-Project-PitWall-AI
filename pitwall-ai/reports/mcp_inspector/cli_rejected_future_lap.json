@@ -1,0 +1,25 @@
+{
+  "args": [
+    "--method",
+    "tools/call",
+    "--tool-name",
+    "get_race_state",
+    "--tool-arg",
+    "session_id=2025_bahrain_R",
+    "driver=VER",
+    "as_of_lap=100"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 3.09,
+  "json": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"ok\": false,\n  \"tool\": \"get_race_state\",\n  \"trace_id\": \"7d66cb2c9c5442e7a7939f282a4901f0\",\n  \"data_cutoff_lap\": 100,\n  \"model_version\": \"cpu-prototype-06e8a176ddc4\",\n  \"rules_version\": \"not_applicable\",\n  \"scenario_id\": \"green-fixed\",\n  \"units\": {\n    \"time\": \"s\",\n    \"lap\": \"completed_laps\",\n    \"temperature\": \"degC\",\n    \"delta_s\": \"s\",\n    \"remaining_time_s\": \"s\"\n  },\n  \"assumptions\": [],\n  \"error\": {\n    \"code\": \"invalid_state_or_strategy\",\n    \"message\": \"invalid_cutoff: choose a completed lap before race finish\"\n  },\n  \"data\": null,\n  \"elapsed_ms\": 9.77\n}"
+      }
+    ],
+    "isError": false
+  },
+  "stdout_head": null,
+  "stderr_tail": ""
+}

@@ -1,0 +1,429 @@
+{
+  "passed": true,
+  "problems": [],
+  "checked_at_utc": "2026-12-27T06:21:13.625209+00:00",
+  "browser": "headless Chromium (Edge/Chrome) via CDP, 1440x900, desktop only",
+  "server": "temporary uvicorn on 3399, no LLM_API_KEY",
+  "screenshots": [
+    {
+      "file": "01_assistant_no_key.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "02_short_answers_and_result.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "09_own_plan.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "03_field_monte_carlo.png",
+      "selector": "#field-mc",
+      "box": {
+        "x": 1075,
+        "y": 392.53125,
+        "width": 351,
+        "height": 493.46875
+      }
+    },
+    {
+      "file": "04_single_car_monte_carlo.png",
+      "selector": "#single-mc",
+      "box": {
+        "x": 1075,
+        "y": 392.53125,
+        "width": 351,
+        "height": 493.46875
+      }
+    },
+    {
+      "file": "07_test_records.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "05_whole_race_label.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "08_login.png",
+      "selector": null,
+      "box": null
+    },
+    {
+      "file": "06_chat_replayed_real_answer.png",
+      "selector": null,
+      "box": null
+    }
+  ],
+  "checks": {
+    "page_layout_on_load": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "overflowing": []
+    },
+    "chat_without_key": {
+      "service": "AI 尚未設定，現在不能問；其他分頁照常可用",
+      "send_disabled": true,
+      "choices": 0,
+      "tools": [
+        "model",
+        "skill",
+        "mcp"
+      ]
+    },
+    "page_layout_assistant": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "overflowing": []
+    },
+    "pick_message_hidden": true,
+    "real_stops": {
+      "before": {
+        "laps": 2,
+        "tyres": 0,
+        "passed": 0
+      },
+      "after": {
+        "laps": 2,
+        "tyres": 2,
+        "passed": 0
+      }
+    },
+    "short_answers": {
+      "rejoin": "約第 14 名",
+      "score": "用系統沒學過的 2025 比賽測試 471 次：平均差 0.8 名。簡單算法（進站固定算 23 秒）平均差 1.5 名，這題它猜第 18 名。\n最後 3 場全新比賽，能算的 59 次進站平均差 0.7 名，簡單算法差 0.8 名，場數太少，還不能說一定比較準。途中出現 Safety Car 就不準（平均差 4.4 名）。",
+      "truth": "當年結果✓ 猜第 14 名，實際第 14 名，猜對。",
+      "compared": "整場怎麼換胎比較好？\n當年比較快\n\t系統\t當年\n換胎\t第 11 圈換軟胎、第 35 圈換硬胎\t第 10 圈換中性胎、第 32 圈換中性胎\n事前猜\t第 3 名\t算不了\n照當年重跑\t第 15 名\t第 2 名\n和當年比\t慢 34.2 秒\t—\n真正結果\t—\t第 3 名\n細節"
+    },
+    "own_plan": {
+      "seconds": 0.3,
+      "before": {
+        "recorded": true,
+        "cars": 20,
+        "simulated": [
+          [
+            "你的模擬",
+            true
+          ]
+        ],
+        "shown": [
+          "當年紀錄",
+          "你的模擬"
+        ],
+        "panel": "我方車\t名次\t輪胎\t和當年比\n當年紀錄\t第 3 名\t軟胎 12 圈\t—\n你的模擬\t第 3 名\t軟胎 13 圈\t一樣\n\n事前猜的，還沒扣掉模擬誤差\n\n第 9 圈的預測\t猜\t當年\n現在進站\t第 14 名\t還沒\nRUS 5 圈內進站\t59%\t還沒\nLEC 5 圈內進站\t24%\t還沒\n先進站超過 RUS\t平均 40%\t還沒"
+      },
+      "answer": "約第 3 名",
+      "finish": [
+        "34.6",
+        "34.2"
+      ],
+      "after": {
+        "recorded": true,
+        "cars": 20,
+        "simulated": [
+          [
+            "你的模擬",
+            true
+          ],
+          [
+            "系統模擬",
+            true
+          ]
+        ],
+        "shown": [
+          "當年紀錄",
+          "你的模擬",
+          "系統模擬"
+        ],
+        "panel": "我方車\t名次\t輪胎\t和當年比\n當年紀錄\t第 3 名\t軟胎 13 圈\t—\n你的模擬\t第 3 名\t軟胎 13 圈\t快 1.4 秒差不多\n系統模擬\t第 3 名\t軟胎 13 圈\t快 1.4 秒差不多\n\n模擬誤差 0.0 秒，已扣掉\n\n第 9 圈的預測\t猜\t當年\n現在進站\t第 14 名\t還沒\nRUS 5 圈內進站\t59%\t還沒\nLEC 5 圈內進站\t24%\t還沒\n先進站超過 RUS\t平均 40%\t還沒"
+      },
+      "table": [
+        [
+          "",
+          "你的",
+          "系統",
+          "當年"
+        ],
+        [
+          "換胎",
+          "第 12 圈換硬胎、第 35 圈換中性胎",
+          "第 11 圈換軟胎、第 35 圈換硬胎",
+          "第 10 圈換中性胎、第 32 圈換中性胎"
+        ],
+        [
+          "事前猜",
+          "第 3 名",
+          "第 3 名",
+          "算不了"
+        ],
+        [
+          "照當年重跑",
+          "第 14 名",
+          "第 15 名",
+          "第 2 名"
+        ],
+        [
+          "和當年比",
+          "慢 34.6 秒",
+          "慢 34.2 秒",
+          "—"
+        ],
+        [
+          "真正結果",
+          "—",
+          "—",
+          "第 3 名"
+        ]
+      ],
+      "fits": true
+    },
+    "play_pause_follow": {
+      "paused": true,
+      "follow": true
+    },
+    "field_monte_carlo": {
+      "seconds_in_browser": 32.0,
+      "error": null,
+      "verdict": "還不能確定：排第一的換法，有 39% 的機會比第二個快",
+      "events": "Safety Car 和退賽會隨機發生，出現 Safety Car 的機會：49%",
+      "rows": 6,
+      "headers": [
+        "排名",
+        "換胎方式",
+        "差多少",
+        "最快的機會"
+      ],
+      "table_fits": true
+    },
+    "single_car_monte_carlo": {
+      "seconds_in_browser": 1.8,
+      "error": null,
+      "verdict": "還不能確定：排第一的換法，有 52% 的機會比第二個快",
+      "rows": 5,
+      "table_fits": true
+    },
+    "page_layout_after_results": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "overflowing": []
+    },
+    "test_records": {
+      "running": [
+        "計算中… 1 秒",
+        "計算中… 0 秒"
+      ],
+      "kinds": [
+        "只看我方",
+        "全場比賽",
+        "對答案",
+        "對答案"
+      ],
+      "text": [
+        "只看我方\n2025 年 · 巴林站・NOR・第 9 圈\nTester・2026/12/27 14:20・用了 1.6 秒\n還不能確定：排第一的換法，有 52% 的機會比第二個快",
+        "全場比賽\n2025 年 · 巴林站・NOR・第 9 圈\nTester・2026/12/27 14:20・用了 32.0 秒\n還不能確定：排第一的換法，有 39% 的機會比第二個快",
+        "對答案\n2025 年 · 巴林站・NOR・第 9 圈\nTester・2026/12/27 14:20・用了 0.7 秒\n✓ 猜第 14 名，實際第 14 名，猜對。",
+        "對答案\n2025 年 · 巴林站・NOR・第 9 圈\nTester・2026/12/27 14:20・用了 2.5 秒\n✓ 猜第 14 名，實際第 14 名，猜對。"
+      ],
+      "signed": true,
+      "timed": true,
+      "fits": true
+    },
+    "restored_records": {
+      "對答案": {
+        "same": true,
+        "visible": true,
+        "message": "✓ 已還原：Tester・2026/12/27 14:20"
+      },
+      "全場比賽": {
+        "same": true,
+        "visible": true,
+        "message": "✓ 已還原：Tester・2026/12/27 14:20"
+      },
+      "只看我方": {
+        "same": true,
+        "visible": true,
+        "message": "✓ 已還原：Tester・2026/12/27 14:20"
+      },
+      "AI 助理": {
+        "same": true,
+        "visible": true,
+        "message": "✓ 已還原：Tester・2026/12/27 14:21"
+      }
+    },
+    "one_at_a_time": {
+      "#reveal": {
+        "message": "⚠ Tester 正在測試，請稍後再試",
+        "can_retry": true
+      },
+      "#field-mc-run": {
+        "message": "⚠ Tester 正在測試，請稍後再試",
+        "can_retry": true
+      },
+      "#mc-run": {
+        "message": "⚠ Tester 正在測試，請稍後再試",
+        "can_retry": true
+      },
+      "records_added": 0
+    },
+    "side_panels": {
+      ".side plan": {
+        "before": 380,
+        "dragged": 500,
+        "restored": 380,
+        "expected": 500,
+        "layout": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "scrollHeight": 900,
+          "innerHeight": 900,
+          "overflowing": []
+        }
+      },
+      ".side driver": {
+        "before": 380,
+        "dragged": 500,
+        "restored": 380,
+        "expected": 500,
+        "layout": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "scrollHeight": 900,
+          "innerHeight": 900,
+          "overflowing": []
+        }
+      },
+      ".side trust": {
+        "before": 380,
+        "dragged": 500,
+        "restored": 380,
+        "expected": 500,
+        "layout": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "scrollHeight": 900,
+          "innerHeight": 900,
+          "overflowing": []
+        }
+      },
+      ".side ask": {
+        "before": 380,
+        "dragged": 500,
+        "restored": 380,
+        "expected": 500,
+        "layout": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "scrollHeight": 900,
+          "innerHeight": 900,
+          "overflowing": []
+        }
+      },
+      ".tower-panel plan": {
+        "before": 200,
+        "dragged": 260,
+        "restored": 200,
+        "expected": 260,
+        "layout": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440,
+          "scrollHeight": 900,
+          "innerHeight": 900,
+          "overflowing": []
+        }
+      }
+    },
+    "stale_response": {
+      "method": "genuine Monte Carlo calculation, delivery held in browser until after race change",
+      "source": {
+        "request": {
+          "session_id": "2025_bahrain_R",
+          "driver": "NOR",
+          "as_of_lap": 9
+        },
+        "response_ok": true,
+        "response_session_id": "2025_bahrain_R"
+      },
+      "target_session_id": "2025_italy_R",
+      "before_delivery": {
+        "race": "2025_italy_R",
+        "result": "選項已改，請重新計算",
+        "table": false
+      },
+      "after_delivery": {
+        "race": "2025_italy_R",
+        "result": "選項已改，請重新計算",
+        "table": false
+      },
+      "cleared_before_delivery": true,
+      "unchanged_after_delivery": true
+    },
+    "whole_race_label": [
+      {
+        "session_id": "2025_bahrain_R",
+        "label": "模擬僅供參考：測試時，沒有比直接猜「名次不變」準",
+        "detail": "測試平均差 2.31 名，直接猜「名次不變」差 2.32 名（81 個時間點）。只看到這一圈為止的資料，不會預測之後的天氣。",
+        "race_tag": "",
+        "mode": "validated_dry"
+      },
+      {
+        "session_id": "2025_australia_R",
+        "label": "模擬僅供參考：測試時，沒有比直接猜「名次不變」準",
+        "detail": "測試平均差 2.31 名，直接猜「名次不變」差 2.32 名（81 個時間點）。這場是實驗性的計算，沒有測試過準不準，並假設之後天氣不變。雨胎是用最近幾圈的速度往後推，變慢多少是我們的假設。只看到這一圈為止的資料，不會預測之後的天氣。",
+        "race_tag": "",
+        "mode": "experimental"
+      },
+      {
+        "session_id": "2026_saopaulo_R",
+        "label": "模擬僅供參考：測試時，沒有比直接猜「名次不變」準",
+        "detail": "測試平均差 2.31 名，直接猜「名次不變」差 2.32 名（81 個時間點）。這場是實驗性的計算，沒有測試過準不準，並假設之後天氣不變。雨胎是用最近幾圈的速度往後推，變慢多少是我們的假設。系統沒學過 2026 年的車。沒有這條賽道的資料時，輪胎和進站時間參考其他賽道。只看到這一圈為止的資料，不會預測之後的天氣。",
+        "race_tag": "",
+        "mode": "experimental"
+      }
+    ],
+    "page_layout_after_experimental": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "overflowing": []
+    },
+    "console_errors_live_page": [],
+    "chat_replay": {
+      "trace_file": "reports/traces/agent-67b5731aa7994e6f812ec63f5777f7dc.json",
+      "model": "qwen4-35b-a3b-ud-q5_k_xl",
+      "architecture": "C4",
+      "question": "2025 奧地利正賽 GAS 已跑完第 18 圈，查截至這一圈的輪胎 stint 歷程和已發生的進站",
+      "status": "已回答",
+      "answer": "GAS 截至第 18 圈共經歷 2 個 stint：Stint 1 使用 SOFT 胎，覆蓋第 1 至 12 圈（共 12 圈），於第 12 圈進站；Stint 2 換上 HARD 胎，從第 13 圈起至第 18 圈（共 6 圈），目前仍在站中。",
+      "evidence_buttons": 2,
+      "evidence_panel_visible": true,
+      "empty_hint_left": false,
+      "steps": 11,
+      "meta": [
+        "四個 AI＋手冊 ・ 4.4 秒 ・ 問了 AI 4 次"
+      ],
+      "layout": {
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "scrollHeight": 900,
+        "innerHeight": 900,
+        "overflowing": []
+      }
+    },
+    "console_errors_replay_page": []
+  },
+  "elapsed_s": 85.4,
+  "limitation": "Chat replays a recorded real model run for layout only; no model call. The stale-result check delays delivery of a genuine Monte Carlo response only, so it tests UI invalidation rather than server speed."
+}

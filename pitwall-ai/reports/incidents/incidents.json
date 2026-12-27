@@ -1,0 +1,464 @@
+{
+  "artifact": "artifacts/incident_bank.json",
+  "sha256": "61cb05edd43110cb46a853c4d884cfe3d670a791ada71ae4b82797ef8a18c535",
+  "chosen_variant": "race_third_x_circuit",
+  "selection_on_development_seasons": {
+    "constant": {
+      "leave_one_season_out_deviance": 86.293,
+      "by_held_out_season": {
+        "2022": 29.413,
+        "2023": 25.352,
+        "2024": 31.528
+      }
+    },
+    "race_third": {
+      "leave_one_season_out_deviance": 86.808,
+      "by_held_out_season": {
+        "2022": 29.566,
+        "2023": 25.36,
+        "2024": 31.882
+      }
+    },
+    "race_third_x_circuit": {
+      "leave_one_season_out_deviance": 81.416,
+      "by_held_out_season": {
+        "2022": 26.963,
+        "2023": 23.945,
+        "2024": 30.509
+      }
+    }
+  },
+  "fitted_on_2022_2024": {
+    "variant": "race_third_x_circuit",
+    "base_hazard_by_third": [
+      0.022039,
+      0.010682,
+      0.015332
+    ],
+    "at_risk_laps_by_third": [
+      1089,
+      1217,
+      1174
+    ],
+    "event_starts_by_third": [
+      24,
+      13,
+      18
+    ],
+    "circuit_factor": {
+      "abudhabi": 0.771,
+      "australia": 1.8034,
+      "austria": 0.9776,
+      "azerbaijan": 1.2587,
+      "bahrain": 0.9242,
+      "belgium": 0.8529,
+      "canada": 1.5633,
+      "china": 1.0443,
+      "emiliaromagna": 0.7489,
+      "france": 1.2258,
+      "greatbritain": 0.9836,
+      "hungary": 0.72,
+      "italy": 0.9523,
+      "japan": 0.9193,
+      "lasvegas": 0.9353,
+      "mexicocity": 0.8548,
+      "miami": 1.0708,
+      "monaco": 0.7863,
+      "netherlands": 1.029,
+      "qatar": 0.9199,
+      "saopaulo": 0.8595,
+      "saudiarabia": 1.2756,
+      "singapore": 1.123,
+      "spain": 0.6024,
+      "unitedstates": 0.9353
+    },
+    "circuit_overdispersion_inverse_k": 0.2125,
+    "share_sc": 0.5636,
+    "events": 55,
+    "retirement_hazard_per_car_lap": 0.001918,
+    "retirement_scheme": "latest_season",
+    "pooled_retirement_hazard_per_car_lap": 0.002434,
+    "retirements": 167,
+    "dry_car_laps": 68601,
+    "sessions": 68
+  },
+  "all_variants_fitted": {
+    "constant": {
+      "variant": "constant",
+      "base_hazard_by_third": [
+        0.015805,
+        0.015805,
+        0.015805
+      ],
+      "at_risk_laps_by_third": [
+        1089,
+        1217,
+        1174
+      ],
+      "event_starts_by_third": [
+        24,
+        13,
+        18
+      ],
+      "circuit_factor": {},
+      "circuit_overdispersion_inverse_k": 0.0,
+      "share_sc": 0.5636,
+      "events": 55,
+      "retirement_hazard_per_car_lap": 0.001918,
+      "retirement_scheme": "latest_season",
+      "pooled_retirement_hazard_per_car_lap": 0.002434,
+      "retirements": 167,
+      "dry_car_laps": 68601,
+      "sessions": 68
+    },
+    "race_third": {
+      "variant": "race_third",
+      "base_hazard_by_third": [
+        0.022039,
+        0.010682,
+        0.015332
+      ],
+      "at_risk_laps_by_third": [
+        1089,
+        1217,
+        1174
+      ],
+      "event_starts_by_third": [
+        24,
+        13,
+        18
+      ],
+      "circuit_factor": {},
+      "circuit_overdispersion_inverse_k": 0.0,
+      "share_sc": 0.5636,
+      "events": 55,
+      "retirement_hazard_per_car_lap": 0.001918,
+      "retirement_scheme": "latest_season",
+      "pooled_retirement_hazard_per_car_lap": 0.002434,
+      "retirements": 167,
+      "dry_car_laps": 68601,
+      "sessions": 68
+    },
+    "race_third_x_circuit": {
+      "variant": "race_third_x_circuit",
+      "base_hazard_by_third": [
+        0.022039,
+        0.010682,
+        0.015332
+      ],
+      "at_risk_laps_by_third": [
+        1089,
+        1217,
+        1174
+      ],
+      "event_starts_by_third": [
+        24,
+        13,
+        18
+      ],
+      "circuit_factor": {
+        "abudhabi": 0.771,
+        "australia": 1.8034,
+        "austria": 0.9776,
+        "azerbaijan": 1.2587,
+        "bahrain": 0.9242,
+        "belgium": 0.8529,
+        "canada": 1.5633,
+        "china": 1.0443,
+        "emiliaromagna": 0.7489,
+        "france": 1.2258,
+        "greatbritain": 0.9836,
+        "hungary": 0.72,
+        "italy": 0.9523,
+        "japan": 0.9193,
+        "lasvegas": 0.9353,
+        "mexicocity": 0.8548,
+        "miami": 1.0708,
+        "monaco": 0.7863,
+        "netherlands": 1.029,
+        "qatar": 0.9199,
+        "saopaulo": 0.8595,
+        "saudiarabia": 1.2756,
+        "singapore": 1.123,
+        "spain": 0.6024,
+        "unitedstates": 0.9353
+      },
+      "circuit_overdispersion_inverse_k": 0.2125,
+      "share_sc": 0.5636,
+      "events": 55,
+      "retirement_hazard_per_car_lap": 0.001918,
+      "retirement_scheme": "latest_season",
+      "pooled_retirement_hazard_per_car_lap": 0.002434,
+      "retirements": 167,
+      "dry_car_laps": 68601,
+      "sessions": 68
+    }
+  },
+  "held_out_2025": {
+    "constant": {
+      "sessions": 24,
+      "observed_event_starts": 20,
+      "expected_event_starts": 19.57,
+      "poisson_deviance": 30.355,
+      "brier_any_event_second_half": 0.2015,
+      "observed_retirements": 43,
+      "expected_retirements": 47.28
+    },
+    "race_third": {
+      "sessions": 24,
+      "observed_event_starts": 20,
+      "expected_event_starts": 19.55,
+      "poisson_deviance": 30.023,
+      "brier_any_event_second_half": 0.1964,
+      "observed_retirements": 43,
+      "expected_retirements": 47.28
+    },
+    "race_third_x_circuit": {
+      "sessions": 24,
+      "observed_event_starts": 20,
+      "expected_event_starts": 18.73,
+      "poisson_deviance": 31.157,
+      "brier_any_event_second_half": 0.2039,
+      "observed_retirements": 43,
+      "expected_retirements": 47.28
+    }
+  },
+  "retirement_selection_on_development_seasons": {
+    "method": "forward-chained Poisson deviance of per-race retirement counts (fit on seasons before T, score T)",
+    "candidates": {
+      "pooled": "equal weights",
+      "half_life_2": "half-life 2 seasons",
+      "half_life_1": "half-life 1 seasons",
+      "half_life_0.5": "half-life 0.5 seasons",
+      "latest_season": "newest season only"
+    },
+    "folds": {
+      "2023": {
+        "train_seasons": [
+          2022
+        ],
+        "races": 22,
+        "observed_retirements": 59,
+        "informative": false,
+        "schemes": {
+          "pooled": {
+            "hazard_per_car_lap": 0.002897,
+            "poisson_deviance": 33.831,
+            "expected_retirements": 67.27
+          },
+          "half_life_2": {
+            "hazard_per_car_lap": 0.002897,
+            "poisson_deviance": 33.831,
+            "expected_retirements": 67.27
+          },
+          "half_life_1": {
+            "hazard_per_car_lap": 0.002897,
+            "poisson_deviance": 33.831,
+            "expected_retirements": 67.27
+          },
+          "half_life_0.5": {
+            "hazard_per_car_lap": 0.002897,
+            "poisson_deviance": 33.831,
+            "expected_retirements": 67.27
+          },
+          "latest_season": {
+            "hazard_per_car_lap": 0.002897,
+            "poisson_deviance": 33.831,
+            "expected_retirements": 67.27
+          }
+        }
+      },
+      "2024": {
+        "train_seasons": [
+          2022,
+          2023
+        ],
+        "races": 24,
+        "observed_retirements": 46,
+        "informative": true,
+        "schemes": {
+          "pooled": {
+            "hazard_per_car_lap": 0.002712,
+            "poisson_deviance": 40.694,
+            "expected_retirements": 65.05
+          },
+          "half_life_2": {
+            "hazard_per_car_lap": 0.002682,
+            "poisson_deviance": 40.274,
+            "expected_retirements": 64.32
+          },
+          "half_life_1": {
+            "hazard_per_car_lap": 0.002654,
+            "poisson_deviance": 39.895,
+            "expected_retirements": 63.65
+          },
+          "half_life_0.5": {
+            "hazard_per_car_lap": 0.002608,
+            "poisson_deviance": 39.301,
+            "expected_retirements": 62.55
+          },
+          "latest_season": {
+            "hazard_per_car_lap": 0.002541,
+            "poisson_deviance": 38.485,
+            "expected_retirements": 60.95
+          }
+        }
+      }
+    },
+    "total_deviance": {
+      "pooled": 74.525,
+      "half_life_2": 74.105,
+      "half_life_1": 73.726,
+      "half_life_0.5": 73.132,
+      "latest_season": 72.316
+    },
+    "chosen": "latest_season",
+    "informative_folds": [
+      "2024"
+    ],
+    "informative_races": 24,
+    "paired_race_bootstrap_vs_pooled": {
+      "resamples": 2000,
+      "seed": 20261116,
+      "schemes": {
+        "half_life_2": {
+          "share_resamples_better_than_pooled": 0.9845,
+          "deviance_difference_p5_p95": [
+            -0.712,
+            -0.105
+          ]
+        },
+        "half_life_1": {
+          "share_resamples_better_than_pooled": 0.983,
+          "deviance_difference_p5_p95": [
+            -1.366,
+            -0.189
+          ]
+        },
+        "half_life_0.5": {
+          "share_resamples_better_than_pooled": 0.979,
+          "deviance_difference_p5_p95": [
+            -2.406,
+            -0.299
+          ]
+        },
+        "latest_season": {
+          "share_resamples_better_than_pooled": 0.976,
+          "deviance_difference_p5_p95": [
+            -3.885,
+            -0.398
+          ]
+        }
+      }
+    },
+    "by_season": {
+      "2022": {
+        "races": 22,
+        "retirements": 62,
+        "dry_car_laps": 21399
+      },
+      "2023": {
+        "races": 22,
+        "retirements": 59,
+        "dry_car_laps": 23217
+      },
+      "2024": {
+        "races": 24,
+        "retirements": 46,
+        "dry_car_laps": 23985
+      }
+    },
+    "caveat": "Only folds with two or more training seasons separate the schemes; the choice rests on that many races and is weak evidence."
+  },
+  "retirement_held_out_2025": {
+    "pooled": {
+      "hazard_per_car_lap": 0.002434,
+      "expected_retirements": 60.0,
+      "observed_retirements": 43,
+      "poisson_deviance": 32.373
+    },
+    "half_life_2": {
+      "hazard_per_car_lap": 0.002323,
+      "expected_retirements": 57.26,
+      "observed_retirements": 43,
+      "poisson_deviance": 30.913
+    },
+    "half_life_1": {
+      "hazard_per_car_lap": 0.002223,
+      "expected_retirements": 54.78,
+      "observed_retirements": 43,
+      "poisson_deviance": 29.76
+    },
+    "half_life_0.5": {
+      "hazard_per_car_lap": 0.002076,
+      "expected_retirements": 51.18,
+      "observed_retirements": 43,
+      "poisson_deviance": 28.403
+    },
+    "latest_season": {
+      "hazard_per_car_lap": 0.001918,
+      "expected_retirements": 47.27,
+      "observed_retirements": 43,
+      "poisson_deviance": 27.419
+    }
+  },
+  "durations_laps_not_reaching_finish": {
+    "SC": [
+      1,
+      1,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      11
+    ],
+    "VSC": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "elapsed_s": 6.06
+}

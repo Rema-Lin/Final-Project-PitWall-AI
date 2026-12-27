@@ -1,0 +1,536 @@
+{
+  "method": "One clean race lap of archive X/Y telemetry (decimetres) fitted to each outline by a similarity transform over every start offset and both directions; reverse = the file runs against the race direction; start = start line in the file's own vertex order, one grid slot ahead of the car on pole (a fraction lies between two vertices). Tracks with a whole number are older runs: the vertex nearest to where the lap's telemetry begins. lap_telemetry_begins = where the reference lap starts, as a fraction of a lap after the line.",
+  "tracks": [
+    {
+      "track": "abudhabi",
+      "file": "abudhabi.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 5.3,
+      "mirror_allowed_rms_m": 11.4,
+      "scale_outline_m_per_telemetry_m": 1.005,
+      "outline_vertices": 132,
+      "telemetry": {
+        "session_id": "2024_abudhabi_R",
+        "driver": "NOR",
+        "lap": 4,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Abu%20Dhabi%20Grand%20Prix/Race/NOR/4_tel.json",
+        "telemetry_length_m": 5229
+      }
+    },
+    {
+      "track": "australia",
+      "file": "australia.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 7.0,
+      "mirror_allowed_rms_m": 14.4,
+      "scale_outline_m_per_telemetry_m": 1.0,
+      "outline_vertices": 145,
+      "telemetry": {
+        "session_id": "2025_australia_R",
+        "driver": "NOR",
+        "lap": 42,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Australian%20Grand%20Prix/Race/NOR/42_tel.json",
+        "telemetry_length_m": 5238
+      }
+    },
+    {
+      "track": "austria",
+      "file": "austria.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 3.6,
+      "mirror_allowed_rms_m": 18.6,
+      "scale_outline_m_per_telemetry_m": 0.998,
+      "outline_vertices": 80,
+      "telemetry": {
+        "session_id": "2024_austria_R",
+        "driver": "VER",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Austrian%20Grand%20Prix/Race/VER/3_tel.json",
+        "telemetry_length_m": 4294
+      }
+    },
+    {
+      "track": "azerbaijan",
+      "file": "azerbaijan.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 84,
+      "start_fraction_of_vertices": 0.988,
+      "rms_m": 6.9,
+      "mirror_allowed_rms_m": 12.1,
+      "scale_outline_m_per_telemetry_m": 1.001,
+      "outline_vertices": 85,
+      "telemetry": {
+        "session_id": "2024_azerbaijan_R",
+        "driver": "LEC",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Azerbaijan%20Grand%20Prix/Race/LEC/3_tel.json",
+        "telemetry_length_m": 5968
+      }
+    },
+    {
+      "track": "bahrain",
+      "file": "bahrain.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 92,
+      "start_fraction_of_vertices": 0.989,
+      "rms_m": 8.7,
+      "mirror_allowed_rms_m": 24.5,
+      "scale_outline_m_per_telemetry_m": 1.002,
+      "outline_vertices": 93,
+      "telemetry": {
+        "session_id": "2025_bahrain_R",
+        "driver": "PIA",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Bahrain%20Grand%20Prix/Race/PIA/3_tel.json"
+      }
+    },
+    {
+      "track": "barcelona",
+      "file": "spain.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 9.6,
+      "mirror_allowed_rms_m": 16.7,
+      "scale_outline_m_per_telemetry_m": 1.007,
+      "outline_vertices": 149,
+      "telemetry": {
+        "session_id": "2022_spain_R",
+        "driver": "LEC",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2022/main/Spanish%20Grand%20Prix/Race/LEC/3_tel.json",
+        "telemetry_length_m": 4599
+      }
+    },
+    {
+      "track": "belgium",
+      "file": "belgium.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 151,
+      "start_fraction_of_vertices": 0.993,
+      "rms_m": 6.2,
+      "mirror_allowed_rms_m": 6.2,
+      "scale_outline_m_per_telemetry_m": 1.001,
+      "outline_vertices": 152,
+      "telemetry": {
+        "session_id": "2025_belgium_R",
+        "driver": "HAM",
+        "lap": 13,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Belgian%20Grand%20Prix/Race/HAM/13_tel.json"
+      }
+    },
+    {
+      "track": "canada",
+      "file": "canada.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 2,
+      "start_fraction_of_vertices": 0.02,
+      "rms_m": 4.9,
+      "mirror_allowed_rms_m": 4.9,
+      "scale_outline_m_per_telemetry_m": 1.003,
+      "outline_vertices": 101,
+      "telemetry": {
+        "session_id": "2024_canada_R",
+        "driver": "GAS",
+        "lap": 42,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Canadian%20Grand%20Prix/Race/GAS/42_tel.json",
+        "telemetry_length_m": 4319
+      }
+    },
+    {
+      "track": "china",
+      "file": "china.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 139,
+      "start_fraction_of_vertices": 0.993,
+      "rms_m": 10.0,
+      "mirror_allowed_rms_m": 17.0,
+      "scale_outline_m_per_telemetry_m": 1.0,
+      "outline_vertices": 140,
+      "telemetry": {
+        "session_id": "2025_china_R",
+        "driver": "BOR",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Chinese%20Grand%20Prix/Race/BOR/3_tel.json",
+        "telemetry_length_m": 5369
+      }
+    },
+    {
+      "track": "emiliaromagna",
+      "file": "emiliaromagna.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 82,
+      "start_fraction_of_vertices": 0.988,
+      "rms_m": 7.2,
+      "mirror_allowed_rms_m": 7.4,
+      "scale_outline_m_per_telemetry_m": 0.999,
+      "outline_vertices": 83,
+      "telemetry": {
+        "session_id": "2025_emiliaromagna_R",
+        "driver": "VER",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Emilia%20Romagna%20Grand%20Prix/Race/VER/3_tel.json",
+        "telemetry_length_m": 4872
+      }
+    },
+    {
+      "track": "france",
+      "file": "france.geojson",
+      "status": "ok",
+      "reverse": true,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 7.3,
+      "mirror_allowed_rms_m": 13.3,
+      "scale_outline_m_per_telemetry_m": 1.003,
+      "outline_vertices": 202,
+      "telemetry": {
+        "session_id": "2022_france_R",
+        "driver": "LEC",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2022/main/French%20Grand%20Prix/Race/LEC/3_tel.json",
+        "telemetry_length_m": 5730
+      }
+    },
+    {
+      "track": "greatbritain",
+      "file": "greatbritain.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 70,
+      "start_fraction_of_vertices": 0.522,
+      "rms_m": 6.6,
+      "mirror_allowed_rms_m": 6.6,
+      "scale_outline_m_per_telemetry_m": 0.998,
+      "outline_vertices": 134,
+      "telemetry": {
+        "session_id": "2024_greatbritain_R",
+        "driver": "RUS",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/British%20Grand%20Prix/Race/RUS/3_tel.json",
+        "telemetry_length_m": 5824
+      }
+    },
+    {
+      "track": "hungary",
+      "file": "hungary.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 139.48,
+      "start_fraction_of_vertices": 0.996,
+      "rms_m": 6.4,
+      "mirror_allowed_rms_m": 6.4,
+      "scale_outline_m_per_telemetry_m": 1.001,
+      "lap_telemetry_begins": 0.993,
+      "outline_vertices": 140,
+      "telemetry": {
+        "session_id": "2025_hungary_R",
+        "driver": "LEC",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Hungarian%20Grand%20Prix/Race/LEC/3_tel.json",
+        "telemetry_length_m": 4336
+      }
+    },
+    {
+      "track": "italy",
+      "file": "italy.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 122,
+      "start_fraction_of_vertices": 0.984,
+      "rms_m": 4.6,
+      "mirror_allowed_rms_m": 4.6,
+      "scale_outline_m_per_telemetry_m": 1.0,
+      "outline_vertices": 124,
+      "telemetry": {
+        "session_id": "2025_italy_R",
+        "driver": "NOR",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Italian%20Grand%20Prix/Race/NOR/3_tel.json"
+      }
+    },
+    {
+      "track": "japan",
+      "file": "japan.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 170,
+      "start_fraction_of_vertices": 0.994,
+      "rms_m": 3.7,
+      "mirror_allowed_rms_m": 15.6,
+      "scale_outline_m_per_telemetry_m": 1.0,
+      "outline_vertices": 171,
+      "telemetry": {
+        "session_id": "2025_japan_R",
+        "driver": "VER",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Japanese%20Grand%20Prix/Race/VER/3_tel.json",
+        "telemetry_length_m": 5774
+      }
+    },
+    {
+      "track": "kualalumpur",
+      "file": "kualalumpur.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 102.515,
+      "start_fraction_of_vertices": 0.995,
+      "rms_m": 9.6,
+      "mirror_allowed_rms_m": 9.6,
+      "scale_outline_m_per_telemetry_m": 1.002,
+      "lap_telemetry_begins": 0.8584,
+      "outline_vertices": 103,
+      "telemetry": {
+        "session_id": "2026_kualalumpur_R",
+        "driver": "NOR",
+        "lap": 4,
+        "url": "https://raw.githubusercontent.com/TracingInsights/2026/main/Bahrain%20Grand%20Prix/Race/NOR/4_tel.json",
+        "telemetry_length_m": 5431
+      }
+    },
+    {
+      "track": "lasvegas",
+      "file": "lasvegas.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 98,
+      "start_fraction_of_vertices": 0.99,
+      "rms_m": 8.4,
+      "mirror_allowed_rms_m": 8.4,
+      "scale_outline_m_per_telemetry_m": 1.002,
+      "outline_vertices": 99,
+      "telemetry": {
+        "session_id": "2024_lasvegas_R",
+        "driver": "RUS",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Las%20Vegas%20Grand%20Prix/Race/RUS/3_tel.json",
+        "telemetry_length_m": 6162
+      }
+    },
+    {
+      "track": "madrid",
+      "file": "madrid.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 114,
+      "start_fraction_of_vertices": 0.991,
+      "rms_m": 4.5,
+      "mirror_allowed_rms_m": 4.5,
+      "scale_outline_m_per_telemetry_m": 1.002,
+      "outline_vertices": 115,
+      "telemetry": {
+        "session_id": "2026_madrid_R",
+        "driver": "NOR",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights/2026/main/Spanish%20Grand%20Prix/Race/NOR/3_tel.json",
+        "telemetry_length_m": 5335
+      }
+    },
+    {
+      "track": "mexicocity",
+      "file": "mexicocity.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 6.5,
+      "mirror_allowed_rms_m": 6.5,
+      "scale_outline_m_per_telemetry_m": 1.003,
+      "outline_vertices": 100,
+      "telemetry": {
+        "session_id": "2024_mexicocity_R",
+        "driver": "VER",
+        "lap": 7,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Mexico%20City%20Grand%20Prix/Race/VER/7_tel.json",
+        "telemetry_length_m": 4236
+      }
+    },
+    {
+      "track": "miami",
+      "file": "miami.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 101,
+      "start_fraction_of_vertices": 0.99,
+      "rms_m": 7.7,
+      "mirror_allowed_rms_m": 20.9,
+      "scale_outline_m_per_telemetry_m": 1.003,
+      "outline_vertices": 102,
+      "telemetry": {
+        "session_id": "2025_miami_R",
+        "driver": "HAM",
+        "lap": 24,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Miami%20Grand%20Prix/Race/HAM/24_tel.json",
+        "telemetry_length_m": 5346
+      }
+    },
+    {
+      "track": "monaco",
+      "file": "monaco.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 119,
+      "start_fraction_of_vertices": 0.748,
+      "rms_m": 6.2,
+      "mirror_allowed_rms_m": 6.2,
+      "scale_outline_m_per_telemetry_m": 1.002,
+      "outline_vertices": 159,
+      "telemetry": {
+        "session_id": "2025_monaco_R",
+        "driver": "NOR",
+        "lap": 5,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Monaco%20Grand%20Prix/Race/NOR/5_tel.json",
+        "telemetry_length_m": 3273
+      }
+    },
+    {
+      "track": "netherlands",
+      "file": "netherlands.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0.469,
+      "start_fraction_of_vertices": 0.004,
+      "rms_m": 7.8,
+      "mirror_allowed_rms_m": 7.8,
+      "scale_outline_m_per_telemetry_m": 0.997,
+      "lap_telemetry_begins": 0.9897,
+      "outline_vertices": 118,
+      "telemetry": {
+        "session_id": "2025_netherlands_R",
+        "driver": "PIA",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Dutch%20Grand%20Prix/Race/PIA/3_tel.json",
+        "telemetry_length_m": 4218
+      }
+    },
+    {
+      "track": "qatar",
+      "file": "qatar.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 6.6,
+      "mirror_allowed_rms_m": 20.5,
+      "scale_outline_m_per_telemetry_m": 1.002,
+      "outline_vertices": 106,
+      "telemetry": {
+        "session_id": "2024_qatar_R",
+        "driver": "VER",
+        "lap": 6,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Qatar%20Grand%20Prix/Race/VER/6_tel.json",
+        "telemetry_length_m": 5397
+      }
+    },
+    {
+      "track": "saopaulo",
+      "file": "saopaulo.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 169,
+      "start_fraction_of_vertices": 0.994,
+      "rms_m": 7.1,
+      "mirror_allowed_rms_m": 7.1,
+      "scale_outline_m_per_telemetry_m": 1.002,
+      "outline_vertices": 170,
+      "telemetry": {
+        "session_id": "2025_saopaulo_R",
+        "driver": "NOR",
+        "lap": 9,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/S%C3%A3o%20Paulo%20Grand%20Prix/Race/NOR/9_tel.json"
+      }
+    },
+    {
+      "track": "saudiarabia",
+      "file": "saudiarabia.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 5.5,
+      "mirror_allowed_rms_m": 18.3,
+      "scale_outline_m_per_telemetry_m": 1.004,
+      "outline_vertices": 151,
+      "telemetry": {
+        "session_id": "2025_saudiarabia_R",
+        "driver": "VER",
+        "lap": 4,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Saudi%20Arabian%20Grand%20Prix/Race/VER/4_tel.json",
+        "telemetry_length_m": 6109
+      }
+    },
+    {
+      "track": "singapore",
+      "file": "singapore.geojson",
+      "status": "ok",
+      "reverse": true,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 8.4,
+      "mirror_allowed_rms_m": 15.6,
+      "scale_outline_m_per_telemetry_m": 1.0,
+      "outline_vertices": 115,
+      "telemetry": {
+        "session_id": "2024_singapore_R",
+        "driver": "NOR",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/Singapore%20Grand%20Prix/Race/NOR/3_tel.json",
+        "telemetry_length_m": 4863
+      }
+    },
+    {
+      "track": "spain",
+      "file": "spain.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 0,
+      "start_fraction_of_vertices": 0.0,
+      "rms_m": 4.2,
+      "mirror_allowed_rms_m": 12.5,
+      "scale_outline_m_per_telemetry_m": 1.004,
+      "outline_vertices": 149,
+      "telemetry": {
+        "session_id": "2025_spain_R",
+        "driver": "PIA",
+        "lap": 3,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2025/main/Spanish%20Grand%20Prix/Race/PIA/3_tel.json",
+        "telemetry_length_m": 4614
+      }
+    },
+    {
+      "track": "unitedstates",
+      "file": "unitedstates.geojson",
+      "status": "ok",
+      "reverse": false,
+      "start": 169,
+      "start_fraction_of_vertices": 0.994,
+      "rms_m": 5.9,
+      "mirror_allowed_rms_m": 25.6,
+      "scale_outline_m_per_telemetry_m": 0.998,
+      "outline_vertices": 170,
+      "telemetry": {
+        "session_id": "2024_unitedstates_R",
+        "driver": "LEC",
+        "lap": 6,
+        "url": "https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/United%20States%20Grand%20Prix/Race/LEC/6_tel.json",
+        "telemetry_length_m": 5430
+      }
+    }
+  ]
+}

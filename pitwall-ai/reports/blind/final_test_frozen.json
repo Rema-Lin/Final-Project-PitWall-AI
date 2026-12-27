@@ -1,0 +1,41 @@
+{
+ "frozen_at_utc": "2026-12-27T05:46:46.770781+00:00",
+ "races_answered_again": 45,
+ "different_from_before": {
+  "2026_qatar_R": [
+   "rival_pit",
+   "race_order"
+  ]
+ },
+ "changed_since_first_freeze": [
+  "configs/rules_dry.json",
+  "data_pipeline/classification.py",
+  "data_pipeline/fetch.py",
+  "data_pipeline/strategy_scope.py"
+ ],
+ "files": {
+  "configs/blind_protocol.json": "d78bfbcfb507d48ebb5bb15f2d848dfd269e7a3d9c21711ec1647b03847514a5",
+  "configs/rules_dry.json": "c99aa6fb427e8f405bda2921ffb0cbaf2b79138e9d1ada1f3f7ba4bc47059179",
+  "configs/field_sim.json": "70682b76ebbfd8cac4601f635934d7eb960e5319a90f9297c31cc28c7f005880",
+  "artifacts/short_term.joblib": "7df165016b33816cb86a037f904916b830fbc01d603a586bf65a50fdefcef4b9",
+  "artifacts/short_term_metadata.json": "0797a7e811c781b7689f179a44300013964368d3f71a04a48801f9db0c99275d",
+  "artifacts/pace_models.joblib": "06e8a176ddc4bb9ff7d45c9d0d4c0a946075ac9c70d2cd86521e93e532f4af2d",
+  "artifacts/model_metadata.json": "45fe865da2d1b3b18673b11da52a212c8afc7aebbf3eca1f87e4d08f9256988d",
+  "ml/short_term.py": "16721f24bd3163aca2d38166599836a9cd75daa0754d997a40ebae75436fdd32",
+  "ml/models.py": "b4c5e3e94048f11213b345a5f2c6f515f55800dc549408379ffff9bcbd20f595",
+  "ml/weather.py": "0fb8cf0acae4c7b4cdf3e5b7277b6f9a9c88c526d13dd46ed1fe7293582f0ca5",
+  "simulator/short_term.py": "568dc502cc6c547e0af28c2751dc9d8a50708e6daf7adaf53da68d5656344c34",
+  "simulator/field.py": "b16d662313ca5411fa3e4ed779676190138f05e060f790402905c07b1153354e",
+  "simulator/engine.py": "6797afbc70a8028213d2b30eba46071a13930f2be321dac724a6578b6f2251c4",
+  "scripts/blind_backtest.py": "8705d8f9d40d18ffe43621617fde668a4fc504ef5c89a66bc61fcdc967adf69b",
+  "data_pipeline/completeness.py": "c9c9526d9dbcc83580e426abe745e8d2dca262c5209a4996c484ba9b693694a1",
+  "data_pipeline/decision.py": "048f2329d957544d662cdba62b8dcf6c1f418736b6515bc3a569c0219c68b17f",
+  "data_pipeline/classification.py": "a43ce5f616fe14882029a107f650d88e8512a249b253045dad5d94f8df1b74c4",
+  "data_pipeline/fetch.py": "8d75e35cf961101a1a93a7c14a914633fa55509b5c4eb14ab213ae5c40fa81cc",
+  "data_pipeline/store.py": "ecfae7c375665a8630bc8f46c37fd625f99364b2ea38f08b03846f77980766a2",
+  "data_pipeline/strategy_scope.py": "fc15cd83b5fdbf76e20bc8a681c454b3daf5abedacec30e1138391b2654297a2",
+  "data_pipeline/tracks.py": "a6c0f4a3be760cd835452231f6dd4e13a15d109bb9fb11a408e96e31414fd2fe",
+  "configs/final_test_protocol.json": "f12b8f3f74d6704fe1c347031304877882a9037e9590634938645e165d358593",
+  "scripts/final_test.py": "fb67e71d204451709c0cb3fc302ec512b0f7f1e096e7ed832575838271d719c9"
+ }
+}

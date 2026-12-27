@@ -1,0 +1,21 @@
+{
+  "args": [
+    "--method",
+    "resources/read",
+    "--uri",
+    "pitwall://skills"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 3.01,
+  "json": {
+    "contents": [
+      {
+        "uri": "pitwall://skills",
+        "mimeType": "text/plain",
+        "text": "[{\"name\": \"pit-window-analysis\", \"description\": \"查詢決策圈狀態，列舉合法進站策略並核對證據。\"}, {\"name\": \"safety-car-response\", \"description\": \"比較使用者明確指定的 SC/VSC 固定情境。\"}, {\"name\": \"counterfactual-replay\", \"description\": \"固定決策截點後模擬替代策略；不讀取未來天氣。\"}, {\"name\": \"post-race-review\", \"description\": \"以歷史決策截點檢視方案；完整賽後真值僅供事後評分。\"}, {\"name\": \"race-time-optimization\", \"description\": \"依目前賽況（含前後車交通）搜尋讓我方預期完賽時間最短的進站圈與輪胎。\"}]"
+      }
+    ]
+  },
+  "stdout_head": null,
+  "stderr_tail": ""
+}

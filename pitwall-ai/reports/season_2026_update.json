@@ -1,0 +1,55 @@
+{
+ "updated_at_utc": "2026-12-23T06:13:54.829032+00:00",
+ "source": "data/holdout_2026",
+ "rule": "一項不合格就整場不收，不推估、不補值；規則見 data_pipeline/completeness.py",
+ "added": [
+  {
+   "session_id": "2026_qatar_R",
+   "included": true,
+   "problems": [],
+   "notes": [
+    "ALO: timing 35 laps, official 34"
+   ],
+   "race_laps": 57,
+   "cars": 22,
+   "worst_finisher_missing_share": 0.0,
+   "event_rule": {
+    "max_tyre_age": 27,
+    "source": "https://www.formula1.com/en/latest/article/explained-why-theres-a-27-lap-limit-on-tyres-for-the-qatar-grand-prix.4oeu38BqJh1h7llxUeILBe"
+   }
+  }
+ ],
+ "left_out": [
+  {
+   "session_id": "2026_lasvegas_R",
+   "included": false,
+   "problems": [
+    "incomplete_finisher: LAW lacks lap time or tyre data on 68% of its laps"
+   ],
+   "notes": [
+    "ALO: timing 50 laps, official 49",
+    "ALB did not start (DNS)"
+   ],
+   "race_laps": 50,
+   "cars": 22,
+   "worst_finisher_missing_share": 0.68
+  },
+  {
+   "session_id": "2026_abudhabi_R",
+   "included": false,
+   "problems": [
+    "incomplete_finisher: LAW lacks lap time or tyre data on 62% of its laps"
+   ],
+   "notes": [
+    "LIN did not start (DNF)"
+   ],
+   "race_laps": 58,
+   "cars": 22,
+   "worst_finisher_missing_share": 0.6207
+  }
+ ],
+ "races_before": 112,
+ "races_now": 113,
+ "existing_races_changed": [],
+ "used_for_training": false
+}

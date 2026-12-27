@@ -1,0 +1,986 @@
+{
+  "args": [
+    "--method",
+    "tools/list",
+    "--strict"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 3.53,
+  "json": {
+    "tools": [
+      {
+        "name": "list_races",
+        "description": "列出本機賽事、車手及是否支援試算；不需參數。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "title": "EmptyArgs"
+        }
+      },
+      {
+        "name": "get_race_state",
+        "description": "查指定賽事與車手在已完成決策圈的輪胎、胎齡與近期圈速；只讀截至該圈資料。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "additionalProperties": false,
+          "title": "StateArgs"
+        }
+      },
+      {
+        "name": "get_stint_history",
+        "description": "查截至決策圈的輪胎 stint 歷程、已觀察進站圈；不含未來進站。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "additionalProperties": false,
+          "title": "StateArgs"
+        }
+      },
+      {
+        "name": "predict_lap_times",
+        "description": "從決策圈狀態預測未來 horizon 圈的單圈時間；可指定 SOFT/MEDIUM/HARD/INTERMEDIATE/WET 與模型。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "horizon": {
+              "default": 10,
+              "maximum": 60,
+              "minimum": 1,
+              "title": "Horizon",
+              "type": "integer"
+            },
+            "compound": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "SOFT",
+                    "MEDIUM",
+                    "HARD",
+                    "INTERMEDIATE",
+                    "WET"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Compound"
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "additionalProperties": false,
+          "title": "PredictionArgs"
+        }
+      },
+      {
+        "name": "simulate_strategy",
+        "description": "試算使用者指定 stops 的單車策略，不計全場交通；換胎發生在指定圈結束後，最多兩次。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "stops": {
+              "items": {
+                "$ref": "#/$defs/Stop"
+              },
+              "maxItems": 2,
+              "title": "Stops",
+              "type": "array"
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Scenario"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap",
+            "stops"
+          ],
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "SC",
+                    "VSC",
+                    "RED"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "start_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Start Lap",
+                  "type": "integer"
+                },
+                "end_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "End Lap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "start_lap",
+                "end_lap"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            },
+            "Stop": {
+              "additionalProperties": false,
+              "properties": {
+                "lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Lap",
+                  "type": "integer"
+                },
+                "compound": {
+                  "enum": [
+                    "SOFT",
+                    "MEDIUM",
+                    "HARD",
+                    "INTERMEDIATE",
+                    "WET"
+                  ],
+                  "title": "Compound",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "lap",
+                "compound"
+              ],
+              "title": "Stop",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "title": "SimulationArgs"
+        }
+      },
+      {
+        "name": "compare_strategies",
+        "description": "比較合法換胎策略的單車剩餘時間；用於一般策略比較或明確只看單車的比較。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Scenario"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "search_window": {
+              "default": 15,
+              "maximum": 15,
+              "minimum": 1,
+              "title": "Search Window",
+              "type": "integer"
+            },
+            "max_stops": {
+              "default": 2,
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Max Stops",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "SC",
+                    "VSC",
+                    "RED"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "start_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Start Lap",
+                  "type": "integer"
+                },
+                "end_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "End Lap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "start_lap",
+                "end_lap"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "title": "ComparisonArgs"
+        }
+      },
+      {
+        "name": "run_monte_carlo",
+        "description": "單車策略的 Monte Carlo：用圈速模型的歷史誤差與進站損失變動重複抽樣，比較前幾名候選方案的剩餘時間 P5–P95 與「方案 A 比 B 快」的模擬機率；不含安全車、事故、天氣與交通，不是贏得比賽的機率。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Scenario"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "search_window": {
+              "default": 15,
+              "maximum": 15,
+              "minimum": 1,
+              "title": "Search Window",
+              "type": "integer"
+            },
+            "max_stops": {
+              "default": 2,
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Max Stops",
+              "type": "integer"
+            },
+            "samples": {
+              "default": 1000,
+              "maximum": 5000,
+              "minimum": 200,
+              "title": "Samples",
+              "type": "integer"
+            },
+            "seed": {
+              "default": 20261112,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "title": "Seed",
+              "type": "integer"
+            },
+            "candidates": {
+              "default": 5,
+              "maximum": 8,
+              "minimum": 2,
+              "title": "Candidates",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "SC",
+                    "VSC",
+                    "RED"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "start_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Start Lap",
+                  "type": "integer"
+                },
+                "end_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "End Lap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "start_lap",
+                "end_lap"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "title": "MonteCarloArgs"
+        }
+      },
+      {
+        "name": "render_scenario",
+        "description": "取得截至決策圈的歷史重播資料；有指定 stops 時再附該替代方案的單車示意重播。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "stops": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/$defs/Stop"
+                  },
+                  "maxItems": 2,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Stops"
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Scenario"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "SC",
+                    "VSC",
+                    "RED"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "start_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Start Lap",
+                  "type": "integer"
+                },
+                "end_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "End Lap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "start_lap",
+                "end_lap"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            },
+            "Stop": {
+              "additionalProperties": false,
+              "properties": {
+                "lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Lap",
+                  "type": "integer"
+                },
+                "compound": {
+                  "enum": [
+                    "SOFT",
+                    "MEDIUM",
+                    "HARD",
+                    "INTERMEDIATE",
+                    "WET"
+                  ],
+                  "title": "Compound",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "lap",
+                "compound"
+              ],
+              "title": "Stop",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "title": "RenderArgs"
+        }
+      },
+      {
+        "name": "optimize_race_time",
+        "description": "搜尋我方預期完賽時間最短的進站圈與輪胎，包含全場跟車/超車交通損失；model_best 是即時決策，actual 是有未來對手資料的賽後檢討。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "rival_policy": {
+              "default": "model_best",
+              "enum": [
+                "model_best",
+                "actual"
+              ],
+              "title": "Rival Policy",
+              "type": "string"
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Scenario"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "SC",
+                    "VSC",
+                    "RED"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "start_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Start Lap",
+                  "type": "integer"
+                },
+                "end_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "End Lap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "start_lap",
+                "end_lap"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "title": "FieldArgs"
+        }
+      },
+      {
+        "name": "simulate_field",
+        "description": "將使用者指定 stops 放進全場多車模擬，計算含交通的完賽時間與重播；不替使用者重新搜尋方案。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "stops": {
+              "items": {
+                "$ref": "#/$defs/Stop"
+              },
+              "maxItems": 2,
+              "title": "Stops",
+              "type": "array"
+            },
+            "rival_policy": {
+              "default": "model_best",
+              "enum": [
+                "model_best",
+                "actual"
+              ],
+              "title": "Rival Policy",
+              "type": "string"
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Scenario"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap",
+            "stops"
+          ],
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "SC",
+                    "VSC",
+                    "RED"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "start_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Start Lap",
+                  "type": "integer"
+                },
+                "end_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "End Lap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "start_lap",
+                "end_lap"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            },
+            "Stop": {
+              "additionalProperties": false,
+              "properties": {
+                "lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Lap",
+                  "type": "integer"
+                },
+                "compound": {
+                  "enum": [
+                    "SOFT",
+                    "MEDIUM",
+                    "HARD",
+                    "INTERMEDIATE",
+                    "WET"
+                  ],
+                  "title": "Compound",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "lap",
+                "compound"
+              ],
+              "title": "Stop",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "title": "FieldSimulationArgs"
+        }
+      },
+      {
+        "name": "run_field_monte_carlo",
+        "description": "全場（含交通）Monte Carlo：先做含交通的完賽時間搜尋，再對前幾名方案重複整場模擬；每次抽樣每台車的圈速誤差、進站時間，以及依 2022–2024 年紀錄估計的隨機安全車／VSC 與對手退賽（random_events=false 可關閉），遇到安全車時各車依自己的模型時間決定是否提早進站。回報完賽時間 P5–P95、卡車損失與「方案 A 比 B 快」的模擬機率。只做即時決策；不是勝率、名次或積分機率。約 10–20 秒。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "maxLength": 100,
+              "minLength": 3,
+              "title": "Session Id",
+              "type": "string"
+            },
+            "driver": {
+              "pattern": "^[A-Z]{3}$",
+              "title": "Driver",
+              "type": "string"
+            },
+            "as_of_lap": {
+              "maximum": 100,
+              "minimum": 1,
+              "title": "As Of Lap",
+              "type": "integer"
+            },
+            "scenario": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Scenario"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "model": {
+              "default": "xgboost",
+              "enum": [
+                "linear",
+                "xgboost"
+              ],
+              "title": "Model",
+              "type": "string"
+            },
+            "samples": {
+              "default": 1000,
+              "maximum": 2000,
+              "minimum": 200,
+              "title": "Samples",
+              "type": "integer"
+            },
+            "seed": {
+              "default": 20261112,
+              "maximum": 2147483647,
+              "minimum": 0,
+              "title": "Seed",
+              "type": "integer"
+            },
+            "candidates": {
+              "default": 5,
+              "maximum": 6,
+              "minimum": 2,
+              "title": "Candidates",
+              "type": "integer"
+            },
+            "random_events": {
+              "default": true,
+              "title": "Random Events",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "session_id",
+            "driver",
+            "as_of_lap"
+          ],
+          "$defs": {
+            "Scenario": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "SC",
+                    "VSC",
+                    "RED"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "start_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "Start Lap",
+                  "type": "integer"
+                },
+                "end_lap": {
+                  "maximum": 100,
+                  "minimum": 1,
+                  "title": "End Lap",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "kind",
+                "start_lap",
+                "end_lap"
+              ],
+              "title": "Scenario",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "title": "FieldMonteCarloArgs"
+        }
+      }
+    ]
+  },
+  "stdout_head": null,
+  "stderr_tail": ""
+}
