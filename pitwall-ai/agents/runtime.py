@@ -18,13 +18,14 @@ import uuid
 
 from pydantic import ValidationError
 
-from agents.context import (TRACK_ALIASES, DRIVER_ALIASES, ScreenContext, grounding_problem, track_of, lap_mentions,
+from agents.context import (TRACK_ALIASES, DRIVER_ALIASES, TYRE_NAMED, ScreenContext, grounding_problem, track_of, lap_mentions,
                             named_context, question_names_full_context)
-from agents.evidence import evidence_refs, model_view, normalize, template_answer, validate_answer
-from agents.authoring import AUTHOR_RULES, author_evidence, bind_citations
+from agents.evidence import SIMULATIONS, evidence_refs, model_view, normalize, template_answer, validate_answer
+from agents.authoring import AUTHOR_RULES, PLAIN_RULES, author_evidence, bind_citations
 from agents.llm import LLMError, assistant_message, parse_json_object, tool_results_message
+from agents.plain_words import plain_words
 from agents.schemas import TOOL_SCHEMAS, tool_specs
-from agents.skills import SkillLibrary
+from agents.skills import ROLE_SECTIONS, SkillLibrary
 
 ROOT = Path(__file__).resolve().parents[1]
 CUT_OFF = "AI 的回答太長，被截斷過，內容可能不完整。"
@@ -37,7 +38,7 @@ ARCHITECTURES = {
 }
 DATA_TOOLS = ("list_races", "get_race_state", "get_stint_history")
 STRATEGY_TOOLS = ("predict_lap_times", "simulate_strategy", "compare_strategies", "run_monte_carlo", "run_field_monte_carlo",
-                  "render_scenario", "optimize_race_time", "simulate_field")
+                  "render_scenario", "optimize_race_time", "simulate_field", "short_term_outlook")
 ROLE_TOOLS = {
     "Single Agent": DATA_TOOLS + STRATEGY_TOOLS,
     "Supervisor": (),          # 理解、選 Skill、分派、整合；不碰數值工具
@@ -47,6 +48,7 @@ ROLE_TOOLS = {
 }
 REVIEW_CODES = ("unit_error", "value_mismatch", "context_mismatch", "source_mismatch", "semantic_status",
                 "scenario_mix", "future_leakage", "unsupported_claim", "missing_analysis")
+REVIEW_FORMAT = "上一則不是完整、正確的 JSON，沒有被採用。請重新只輸出一個 JSON 物件，每個 reason 只寫一句話；沒有問題就輸出 {\"accept\":true,\"issues\":[]}。"
 RECALCULATE_CODES = {"context_mismatch", "missing_analysis"}
 
 META_TOOLS = {
@@ -78,13 +80,14 @@ META_TOOLS = {
 
 ANSWER_RULES = """回答規則：
 - 只根據本次工具證據（facts／units／semantics）用繁體中文回答，車手用三碼英文代號；不新增數字、不自行計算、不把模擬說成真實結果。
-- summary_zh 一到四句。citations 至少一項，每項是「ref.欄位」：ref 是該筆工具結果的 ref（E1、E2…），欄位是它 facts 的頂層欄位名，例如 ["E2.stops","E2.remaining_time_s"]。程式會依引用填入原始 value、unit、trace_id，不要重抄數值或輸出 facts。
+- summary_zh 最多三句。citations 至少一項，每項是「ref.欄位」：ref 是該筆工具結果的 ref（E1、E2…），欄位是它 facts 的頂層欄位名，例如 ["E2.stops","E2.remaining_time_s"]。程式會依引用填入原始 value、unit、trace_id，不要重抄數值或輸出 facts。
 - summary_zh 的每個數字都必須出自你引用的欄位，並照原值寫（含負號）：寫進站圈必引用 stops；提到其他方案的圈數或時間必引用 alternatives；寫胎齡必引用 tyre_age。只寫必要的數字，不自行相加減。
 - 遵守 semantics 的時點與單位：胎齡是圈不是年；recent_pace_s 是每圈秒數；stops 的 lap 是跑完該圈才進站；gap_ahead_s 是模擬完賽時的差距，不是出站車距。
 - historical_improvement_verified=false 表示尚未驗證，不是驗證失敗；不得保證贏過當年或寫出勝率。
 - mode=hindsight_review 必須明講是事後資訊的賽後檢討。ranking_status 不是 clear 時要說排序不確定。field_complete=false 要說是條件式比較。
 - 工具回錯誤時照實說明錯誤與限制，不改參數硬算。
 - run_monte_carlo 的機率是「方案 A 比 B 快」的模擬比例，不是勝率或名次機率；寫成百分比時要能對回原本的小數。"""
+ANSWER_RULES += "\n" + PLAIN_RULES
 ANSWER_RULES += "\n- run_field_monte_carlo 同樣只比較我方方案，包含全場交通與可選隨機事件；不得把 decision_time 寫成賽後檢討。實驗場次要揭露假設與未驗證限制。"
 
 NEEDLESS_CLARIFICATION = ("問題已經寫明年份與賽道、車手、已完成圈數，不需要確認是否與畫面不同。"
@@ -100,10 +103,12 @@ TOOL_RULES = """工具規則：
 - session_id 格式為「年份_賽道鍵_R」，例如 2025_bahrain_R。賽道鍵與中文別名：{tracks}。
 - as_of_lap 是使用者已經跑完的圈數，所有分析呼叫都要帶同一個 session_id、driver、as_of_lap。
 - 一般「比較換胎辦法」或明確只看單車用 compare_strategies；要考慮全場交通、被卡住、其他車時用 optimize_race_time。
+- 問「現在進站會排第幾」「會不會卡在車後」「對手會不會進站」「先進站能不能超過前車」時用 short_term_outlook；它是唯一有拿真實結果測試過的預測。
+- 問「現在該不該進站」時，同一次一起呼叫 short_term_outlook 和 compare_strategies：前者說進站後排第幾，後者比較早一圈或晚一圈。
 - 使用者指定進站圈與輪胎時：單車試算用 simulate_strategy，放進全場用 simulate_field；不要更改使用者指定的圈數或輪胎。
 - 使用者明確指定 SC／VSC／紅旗起迄圈才填 scenario；沒指定就不加。
 - rival_policy 預設 model_best；只有使用者明確要賽後檢討才用 actual。
-- 要不確定性、P5–P95、Monte Carlo 或「方案比較的機率」時用 run_monte_carlo；使用者問勝率或贏前車機率時，也用它並說明它只比較我方方案，不是勝率。
+- 要不確定性、P5–P95、Monte Carlo 或「方案比較的機率」時用 run_monte_carlo；使用者問勝率時，也要先用它算，再說明它只比較我方方案，不是勝率；不要沒算就拒絕。
 - 同時要求全場交通、其他車或隨機安全車／事故的不確定性時用 run_field_monte_carlo；它也不提供勝率或名次機率。
 - 背景明確但賽事不支援或方案不合法時，原樣交給工具驗證並回報錯誤；不偷換比賽或圈數。
 - 不要重複呼叫已成功的同一個工具與參數。"""
@@ -134,11 +139,35 @@ def decode_nested_json(name: str, arguments: dict) -> tuple[dict, list[str]]:
     return fixed, fields
 
 
-STRATEGY_TOOLS = ("compare_strategies", "simulate_strategy", "run_monte_carlo", "optimize_race_time", "simulate_field", "run_field_monte_carlo")
+# Questions the short-term answer is made for: where this stop puts us, traffic, rivals about to stop, stopping first.
+SHORT_TERM = re.compile(r"排第幾|第幾名|掉幾名|(?:出站|進站).{0,8}(?:卡|塞)|卡住|(?:前車|後車|對手|前面|後面).{0,12}進站|先進站|undercut|(?:超|贏)過?前車", re.I)
+STOP_NOW = re.compile(r"(?:現在|這一?圈|該不該|要不要|應不應該|是否).{0,8}(?:進站|停)|該進站")
+NOT_NOW = re.compile(r"賽後|事後|檢討|回顧|安全車|(?i:safety[\s-]*car)|VSC|SC|紅旗")  # hindsight, or a flag the short-term answer cannot take
 LOOKUP_ONLY = re.compile(r"胎況|輪胎狀況|[什甚]麼胎|用了幾圈|使用.*幾圈|近期圈速|歷程|stint|進站過幾次", re.I)
 ADVICE = re.compile(r"該|建議|要不要|適合|最好|划算|換(?:成|上)?[什甚]麼胎|進站嗎|換嗎")
 # Cross-race statistics and after-the-race causes: the roles have no tool for these, so the Supervisor must decide instead of the screen shortcut.
 NO_TOOL = re.compile(r"歷年|歷史上|平均停|勝場|贏最多|[哪那](?:幾|一)?場|哪[一幾]?[隊年站]|哪(?:一)?位車手|誰|為[什甚]麼|怎麼會|原因")
+
+LAP_FORECAST = re.compile(r"(?:預測|預估|估計)[^。？?\n]{0,20}(?:圈速|單圈|每圈)|(?:接下來|未來|之後|後面)\s*[\d一二三四五六七八九十幾]+\s*圈[^。？?\n]{0,8}(?:圈速|單圈|每圈|幾秒|多快)"
+                          r"|predict\w*\s.{0,20}\blaps?\b", re.I)
+PLAN_NOW = re.compile(r"(?:如果|假如|要是|若)[^。？?\n]{0,6}(?:現在|這一?圈|馬上|立刻)[^。？?\n]{0,6}換[^。？?\n]{0,4}(?:軟胎|中性胎|中胎|硬胎|雨胎)")
+ONE_CAR = re.compile(r"只看單車|不(?:要|用)?(?:考慮|看|管|算|計|含)[^，。？?\n]{0,4}(?:交通|其他車|全場)")
+
+
+def choose_skill(question: str, mode: str | None = None) -> str:
+    """The Skill for a question, by rule. A plan the user already fixed is computed as given, never searched again."""
+    if mode == "hindsight_review" or re.search(r"賽後|事後|檢討|回顧", question):
+        return "post-race-review"
+    if LAP_FORECAST.search(question):
+        return "lap-time-forecast"
+    if lap_mentions(question)[1] and TYRE_NAMED.search(question) or PLAN_NOW.search(question):
+        return "counterfactual-replay"
+    if re.search(r"全場|交通|其他車|卡住", question) and not ONE_CAR.search(question):
+        return "race-time-optimization"
+    if re.search(r"安全車|(?i:safety[\s-]*car)|VSC|SC|紅旗", question):
+        return "safety-car-response"
+    return "pit-window-analysis"
+
 
 OFF_TOPIC = re.compile(r"下一站|明年|下注|冠軍|前翼|懸吊|天氣適合|積分|不知道|沒說|未決定")
 
@@ -201,6 +230,7 @@ class _Run:
         self.cut_off = False
         self.resolved: dict | None = None
         self.skill_loads: list[dict] = []
+        self.skill_sections: dict[str, str] = {}
         self.fallback = {"used": False, "reason": None}
         self.validation: dict = {"passed": False, "attempts": []}
         self.review: dict | None = None
@@ -243,7 +273,7 @@ class _Run:
             options = {}
             if getattr(self.rt.llm, "supports_token_limit", False):
                 options["max_tokens"] = {"Single Agent": 1200, "Supervisor": 600 if not tools else 350,
-                                         "Risk Reviewer": 300}.get(role, 450)
+                                         "Risk Reviewer": 600}.get(role, 450)
             reply = self.rt.llm.chat(system, messages, tools, timeout_s=min(getattr(self.rt.llm, "timeout_s", 60), remaining), **options)
         except LLMError as exc:
             self.event("model_failed", role, ok=False, error={"code": exc.code, "message": str(exc)})
@@ -328,8 +358,25 @@ class _Run:
             return {"error": "unknown_skill", "available": self.rt.skills.names()}, True
         record = {k: skill[k] for k in ("name", "loaded_characters", "sha256", "tokens")}
         self.skill_loads.append({**record, "kind": "body"})
+        self.skill_sections = skill["sections"]
         self.event("skill_loaded", role, skill=name, ok=True, loaded_characters=skill["loaded_characters"], sha256=skill["sha256"])
         return skill["body"], False
+
+    def open_skill(self, work: dict) -> dict:
+        """Load the Skill of an assignment and return the assignment with the one really loaded.
+        A lookup has nothing to calculate, so it opens none."""
+        name = ""
+        if self.config["skills"] and str(work.get("strategy_task", "")).strip():
+            name = str(work.get("skill", ""))
+            if self.load_skill("Supervisor", name)[1]:
+                name = choose_skill(self.question, self.screen.mode)
+                self.load_skill("Supervisor", name)
+        return {**work, "skill": name}
+
+    def skill_part(self, role: str) -> str:
+        """The part of the loaded Skill written for this role; empty when no Skill is loaded."""
+        text = self.skill_sections.get(ROLE_SECTIONS[role])
+        return f"\n這類問題的{ROLE_SECTIONS[role]}（Skill）：\n{text}" if text else ""
 
     # ---- prompts ---------------------------------------------------------
     def tracks_text(self) -> str:
@@ -378,10 +425,20 @@ class _Run:
         except ValueError as exc:
             return {"_unparsable": str(exc)}
 
+    def add_missing_outlook(self) -> None:
+        """A question about stopping now always gets the one answer that has been tested against real results."""
+        q, s = self.question, self.screen
+        if (not self.resolved or s.scenario or s.mode == "hindsight_review" or NOT_NOW.search(q) or not (SHORT_TERM.search(q) or STOP_NOW.search(q))
+                or any(e["tool"] == "short_term_outlook" for e in self.evidence)):
+            return
+        self.tool("Strategy", "short_term_outlook", dict(self.resolved))
+
     def fill_missing_strategy(self) -> None:
         """A strategy question must not be answered with a stint count: run the comparison the model never asked for."""
         s = self.screen
-        if not self.resolved or any(e["ok"] and e["tool"] in STRATEGY_TOOLS for e in self.evidence):
+        if SHORT_TERM.search(self.question) and any(e["ok"] and e["tool"] == "short_term_outlook" for e in self.evidence):
+            return
+        if not self.resolved or any(e["ok"] and e["tool"] in SIMULATIONS for e in self.evidence):
             return
         if not re.search(r"進站|換胎|換.{0,4}胎|策略|辦法|方案|模擬", self.question) or LOOKUP_ONLY.search(self.question) and not ADVICE.search(self.question):
             return
@@ -408,7 +465,7 @@ class _Run:
             "context_version": self.screen.context_version, "status": status, "architecture": self.arch,
             "architecture_label": self.config["label"], "runner_mode": "llm_agent",
             "question": self.question, "screen_context": {k: getattr(self.screen, k) for k in ("session_id", "driver", "as_of_lap", "mode", "scenario")},
-            "context": self.resolved, "message": message, "notice": CUT_OFF if self.cut_off else None,
+            "context": self.resolved, "message": plain_words(message), "notice": CUT_OFF if self.cut_off else None,
             "answer": ({**answer, "evidence_refs": evidence_refs(answer, self.evidence)} if answer else None),
             "evidence": self.evidence, "skills": {"enabled": self.config["skills"], "loads": self.skill_loads,
                                                    "token_note": "模型服務未回報各段 token 時記為 None，不以字元數冒充。"},
@@ -538,11 +595,10 @@ class _Run:
         return self.result("error", error={"code": "answer_validation_failed", "message": "模型的回答未通過程式驗證，也沒有可用的工具證據可產生模板回答。"})
 
     # ---- C3 / C4: four roles on LangGraph --------------------------------
-    def accept_assignment(self, work: dict, skill_body: dict, method: str) -> GraphState:
+    def accept_assignment(self, work: dict, method: str) -> GraphState:
         """An assignment made by the programme from a complete context."""
         self.resolved = {k: work[k] for k in ("session_id", "driver", "as_of_lap")}
-        if self.config["skills"]:
-            skill_body["text"], _ = self.load_skill("Supervisor", work["skill"])
+        work = self.open_skill(work)
         self.event("assignment", "Supervisor", ok=True, assignment=work, method=method)
         return {"route": "data", "assignment": work, "author_repairs": 0}
 
@@ -576,14 +632,13 @@ class _Run:
         from langgraph.graph import END, START, StateGraph
 
         outcome: dict = {}
-        skill_body = {"text": ""}
 
         def supervisor(state: GraphState) -> GraphState:
             # Only resolve complete, unchanged screen contexts. Ambiguity, named overrides and
             # scope decisions still go to the model; the assignment never supplies an answer key.
             work = self.screen_assignment()
             if work is not None:
-                return self.accept_assignment(work, skill_body, "complete_screen_context")
+                return self.accept_assignment(work, "complete_screen_context")
             system = self.base_prompt(
                 "你是 Supervisor。只做問題解析與分派：核對畫面已選的賽事、車手、圈數是否符合問題；資訊不足用 ask_clarification；"
                 "不屬於歷史賽事策略分析用 out_of_scope；否則用 assign_work 分派給 Data Analyst（查狀態與資料品質）"
@@ -593,7 +648,7 @@ class _Run:
                 "問這兩類問題時用 out_of_scope，用繁體中文說明答不了，並請使用者改問這一場現在的胎況、進站時機或換胎比較。")
             names = ["ask_clarification", "out_of_scope", "assign_work"]
             if self.config["skills"]:
-                system += "\nassign_work 必須在 skill 填入技能目錄中最符合問題的一個名稱。\n" + self.catalog_text()
+                system += "\nassign_work 必須在 skill 填入技能目錄中最符合問題的一個名稱；只查狀態或歷程、strategy_task 是空字串時，skill 也填空字串。\n" + self.catalog_text()
             messages = [{"role": "user", "content": self.question}]
             reply = self.model("Supervisor", system, messages, [META_TOOLS[n] for n in names])
             call = reply.tool_calls[0] if reply.tool_calls else None
@@ -616,7 +671,7 @@ class _Run:
                 if call and call["name"] == "ask_clarification" and stated and ASKS_FOR_CONTEXT.search(str(call["input"].get("question", ""))):
                     work = self.assignment_for(stated)
                     if work is not None:
-                        return self.accept_assignment(work, skill_body, "complete_question_context")
+                        return self.accept_assignment(work, "complete_question_context")
             if call and call["name"] == "ask_clarification" and str(call["input"].get("question", "")).strip():
                 outcome.update(status="clarification", message=call["input"]["question"].strip())
                 return {"route": "end"}
@@ -634,11 +689,7 @@ class _Run:
                 outcome.update(status="clarification", message="我無法從畫面或問題確定要分析的賽事、車手與已完成圈數，請補充：年份、賽道、車手三碼與已跑完的圈數。")
                 return {"route": "end"}
             self.resolved = context
-            if self.config["skills"]:
-                content, is_error = self.load_skill("Supervisor", str(work.get("skill", "")))
-                if is_error:
-                    content, _ = self.load_skill("Supervisor", "pit-window-analysis")
-                skill_body["text"] = content
+            work = self.open_skill(work)
             self.event("assignment", "Supervisor", ok=True, assignment=work)
             return {"route": "data", "assignment": work, "author_repairs": 0}
 
@@ -647,24 +698,23 @@ class _Run:
             system = self.base_prompt("你是 Data Analyst。只用查詢工具確認狀態、歷程與資料品質；不做策略計算。查完就停止，不需要寫結論。")
             task = f"分析對象：{json.dumps(self.resolved, ensure_ascii=False)}\n任務：{work['data_task']}"
             self.role_loop("Data Analyst", system, task, max_turns=2)
-            if not any(e["ok"] for e in self.evidence):
+            if not any(e["ok"] and e["tool"] != "list_races" for e in self.evidence):  # a list of races says nothing about this car
                 self.tool("Data Analyst", "get_race_state", dict(self.resolved))  # the one lookup every analysis needs
             return {}
 
         def strategy(state: GraphState) -> GraphState:
             work = state["assignment"]
-            system = self.base_prompt("你是 Strategy。只用預測、模擬與比較工具完成策略計算；不重複查狀態，不寫最終回答。算完就停止。")
-            if skill_body["text"]:
-                system += "\n選定 Skill 的作業程序：\n" + skill_body["text"]
+            system = self.base_prompt("你是 Strategy。只用短期預測、模擬與比較工具完成策略計算；不重複查狀態，不寫最終回答。算完就停止。") + self.skill_part("Strategy")
             task = (f"使用者問題：{self.question}\n分析對象：{json.dumps(self.resolved, ensure_ascii=False)}\n"
                     f"任務：{work.get('strategy_task') or '依問題完成策略分析'}\nData Analyst 已取得的證據：{self.evidence_for_model()}")
             if state.get("feedback"):
                 task += "\nRisk Reviewer 退回，要求重新計算：" + json.dumps(state["feedback"], ensure_ascii=False)
             self.role_loop("Strategy", system, task, max_turns=3)
+            self.add_missing_outlook()
             return {"feedback": None}
 
         def author(state: GraphState) -> GraphState:
-            system = ("你是 Supervisor，整合各角色工具證據回答問題。\n" + self.screen.describe() + "\n" + AUTHOR_RULES)
+            system = ("你是 Supervisor，整合各角色工具證據回答問題。\n" + self.screen.describe() + "\n" + AUTHOR_RULES + self.skill_part("Author"))
             payload = {"question": self.question, "screen_context": self.screen.describe(), "evidence": author_evidence(self.evidence)}
             if state.get("problems"):
                 payload["program_validation_problems"] = state["problems"]
@@ -744,11 +794,21 @@ class _Run:
                   "\n逐項檢查單位、數值、引用來源、問題與模式、尚未驗證的語意、敏感度情境、事後資訊、勝率或保證。"
                   "decision_time 不得寫成賽後檢討；hindsight_review 不得說當時已知。否定句（無法保證、不是勝率、非賽後檢討）不是錯誤宣稱。"
                   "正確必須接受；有錯就拒絕。只輸出 JSON {\"accept\":true或false,\"issues\":[{\"code\":\"代碼\",\"reason\":\"具體原因\"}]}，"
-                  "accept=true 時 issues 必須為空。代碼：" + ", ".join(REVIEW_CODES))
+                  "accept=true 時 issues 必須為空。代碼：" + ", ".join(REVIEW_CODES) + self.skill_part("Risk Reviewer"))
         payload = {"question": self.question, "screen_context": self.screen.describe(),
                    "evidence": [model_view(e) for e in self.evidence], "candidate": candidate}
-        reply = self.model("Risk Reviewer", system, [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}])
-        verdict = parse_json_object(reply.text)
+        messages = [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
+        reply = self.model("Risk Reviewer", system, messages)
+        try:
+            return self.read_verdict(reply.text)
+        except ValueError as exc:  # cut short or not in the format: asked for once more, never guessed
+            self.event("review_reminded", "Risk Reviewer", ok=False, error={"code": "review_format", "message": str(exc)})
+            messages += [assistant_message(reply), {"role": "user", "content": f"{REVIEW_FORMAT}（{exc}）"}]
+            return self.read_verdict(self.model("Risk Reviewer", system, messages).text)
+
+    @staticmethod
+    def read_verdict(text: str) -> dict:
+        verdict = parse_json_object(text)
         issues = verdict.get("issues")
         if type(verdict.get("accept")) is not bool or not isinstance(issues, list) or verdict["accept"] != (not issues):
             raise ValueError("Reviewer 輸出格式或決定不一致")
@@ -791,9 +851,6 @@ class _Run:
             return None
         lookup = bool(LOOKUP_ONLY.search(q)) and not ADVICE.search(q)  # "該換什麼胎" asks for advice, "用什麼胎" does not
         computation = bool(re.search(r"預測|比較|最快|模擬|試算|Monte|區間|機率|P5|進站還是|換胎辦法", q, re.I))
-        skill = ("post-race-review" if s.mode == "hindsight_review" or re.search(r"賽後|事後|檢討|回顧", q) else
-                 "race-time-optimization" if re.search(r"全場|交通|其他車|卡住", q) else
-                 "safety-car-response" if re.search(r"安全車|(?i:safety[\s-]*car)|VSC|SC|紅旗", q) else "pit-window-analysis")
         return {**context,
                 "data_task": "確認目前狀態與資料品質；問題要求輪胎歷程時查get_stint_history。",
-                "strategy_task": "" if lookup and not computation else q, "skill": skill}
+                "strategy_task": "" if lookup and not computation else q, "skill": choose_skill(q, s.mode)}

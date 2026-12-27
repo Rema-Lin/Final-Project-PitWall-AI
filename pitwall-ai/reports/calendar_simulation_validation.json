@@ -10,7 +10,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.8,
+      "elapsed_s": 3.02,
       "plan": {
         "race_time_from_cutoff_s": 3611.129,
         "pure_model_time_s": 3611.129,
@@ -46,7 +46,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.95,
+      "elapsed_s": 1.0,
       "plan": {
         "race_time_from_cutoff_s": 2844.428,
         "pure_model_time_s": 2840.669,
@@ -77,7 +77,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.4,
+      "elapsed_s": 1.62,
       "plan": {
         "race_time_from_cutoff_s": 3177.549,
         "pure_model_time_s": 3176.874,
@@ -113,7 +113,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.66,
+      "elapsed_s": 1.78,
       "plan": {
         "race_time_from_cutoff_s": 3538.7,
         "pure_model_time_s": 3538.7,
@@ -144,7 +144,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.18,
+      "elapsed_s": 1.36,
       "plan": {
         "race_time_from_cutoff_s": 3442.313,
         "pure_model_time_s": 3442.313,
@@ -180,7 +180,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.61,
+      "elapsed_s": 1.81,
       "plan": {
         "race_time_from_cutoff_s": 4043.833,
         "pure_model_time_s": 4043.833,
@@ -216,7 +216,7 @@
       "compound": "WET",
       "pace_basis": "recent_wet_laps",
       "ok": true,
-      "elapsed_s": 1.62,
+      "elapsed_s": 1.69,
       "plan": {
         "race_time_from_cutoff_s": 4353.751,
         "pure_model_time_s": 4353.751,
@@ -252,7 +252,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.12,
+      "elapsed_s": 1.29,
       "plan": {
         "race_time_from_cutoff_s": 3349.29,
         "pure_model_time_s": 3349.29,
@@ -288,7 +288,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.51,
+      "elapsed_s": 1.69,
       "plan": {
         "race_time_from_cutoff_s": 3859.976,
         "pure_model_time_s": 3859.776,
@@ -324,7 +324,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.89,
+      "elapsed_s": 0.94,
       "plan": {
         "race_time_from_cutoff_s": 3028.053,
         "pure_model_time_s": 3028.053,
@@ -360,7 +360,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.91,
+      "elapsed_s": 1.98,
       "plan": {
         "race_time_from_cutoff_s": 3829.741,
         "pure_model_time_s": 3824.727,
@@ -396,7 +396,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.17,
+      "elapsed_s": 1.85,
       "plan": {
         "race_time_from_cutoff_s": 3256.118,
         "pure_model_time_s": 3256.118,
@@ -427,7 +427,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.95,
+      "elapsed_s": 2.33,
       "plan": {
         "race_time_from_cutoff_s": 4146.917,
         "pure_model_time_s": 4146.917,
@@ -463,7 +463,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.88,
+      "elapsed_s": 1.15,
       "plan": {
         "race_time_from_cutoff_s": 2675.839,
         "pure_model_time_s": 2675.839,
@@ -499,7 +499,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.99,
+      "elapsed_s": 2.27,
       "plan": {
         "race_time_from_cutoff_s": 3923.353,
         "pure_model_time_s": 3923.353,
@@ -535,7 +535,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.82,
+      "elapsed_s": 0.97,
       "plan": {
         "race_time_from_cutoff_s": 2815.204,
         "pure_model_time_s": 2815.204,
@@ -571,7 +571,7 @@
       "compound": "INTERMEDIATE",
       "pace_basis": "recent_wet_laps",
       "ok": true,
-      "elapsed_s": 0.93,
+      "elapsed_s": 1.09,
       "plan": {
         "race_time_from_cutoff_s": 4728.011,
         "pure_model_time_s": 4725.201,
@@ -602,7 +602,7 @@
       "compound": "INTERMEDIATE",
       "pace_basis": "recent_wet_laps",
       "ok": true,
-      "elapsed_s": 0.78,
+      "elapsed_s": 0.98,
       "plan": {
         "race_time_from_cutoff_s": 3569.412,
         "pure_model_time_s": 3569.412,
@@ -633,7 +633,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.51,
+      "elapsed_s": 1.69,
       "plan": {
         "race_time_from_cutoff_s": 3738.556,
         "pure_model_time_s": 3738.383,
@@ -669,7 +669,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.59,
+      "elapsed_s": 2.33,
       "plan": {
         "race_time_from_cutoff_s": 4229.136,
         "pure_model_time_s": 4229.136,
@@ -709,7 +709,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.31,
+      "elapsed_s": 1.85,
       "plan": {
         "race_time_from_cutoff_s": 3941.068,
         "pure_model_time_s": 3921.903,
@@ -745,7 +745,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.22,
+      "elapsed_s": 1.6,
       "plan": {
         "race_time_from_cutoff_s": 3548.717,
         "pure_model_time_s": 3548.717,
@@ -781,7 +781,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.17,
+      "elapsed_s": 1.49,
       "plan": {
         "race_time_from_cutoff_s": 3604.438,
         "pure_model_time_s": 3603.812,
@@ -817,7 +817,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.04,
+      "elapsed_s": 1.46,
       "plan": {
         "race_time_from_cutoff_s": 2795.914,
         "pure_model_time_s": 2795.914,
@@ -853,7 +853,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.39,
+      "elapsed_s": 1.73,
       "plan": {
         "race_time_from_cutoff_s": 3117.226,
         "pure_model_time_s": 3117.226,
@@ -889,7 +889,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.19,
+      "elapsed_s": 1.51,
       "plan": {
         "race_time_from_cutoff_s": 3252.64,
         "pure_model_time_s": 3251.961,
@@ -925,7 +925,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.52,
+      "elapsed_s": 2.33,
       "plan": {
         "race_time_from_cutoff_s": 3381.052,
         "pure_model_time_s": 3381.052,
@@ -961,7 +961,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.55,
+      "elapsed_s": 3.31,
       "plan": {
         "race_time_from_cutoff_s": 4381.251,
         "pure_model_time_s": 4381.251,
@@ -997,7 +997,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.38,
+      "elapsed_s": 1.88,
       "plan": {
         "race_time_from_cutoff_s": 3654.76,
         "pure_model_time_s": 3654.76,
@@ -1037,7 +1037,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.27,
+      "elapsed_s": 3.13,
       "plan": {
         "race_time_from_cutoff_s": 3803.594,
         "pure_model_time_s": 3803.594,
@@ -1073,7 +1073,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.53,
+      "elapsed_s": 2.17,
       "plan": {
         "race_time_from_cutoff_s": 3535.67,
         "pure_model_time_s": 3532.858,
@@ -1113,7 +1113,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.0,
+      "elapsed_s": 1.38,
       "plan": {
         "race_time_from_cutoff_s": 2931.074,
         "pure_model_time_s": 2931.074,
@@ -1149,7 +1149,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.63,
+      "elapsed_s": 2.29,
       "plan": {
         "race_time_from_cutoff_s": 4172.518,
         "pure_model_time_s": 4172.518,
@@ -1189,7 +1189,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.88,
+      "elapsed_s": 1.24,
       "plan": {
         "race_time_from_cutoff_s": 2673.475,
         "pure_model_time_s": 2673.475,
@@ -1225,7 +1225,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.33,
+      "elapsed_s": 3.19,
       "plan": {
         "race_time_from_cutoff_s": 4122.131,
         "pure_model_time_s": 4120.928,
@@ -1261,7 +1261,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.04,
+      "elapsed_s": 1.49,
       "plan": {
         "race_time_from_cutoff_s": 2745.661,
         "pure_model_time_s": 2745.661,
@@ -1297,7 +1297,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.26,
+      "elapsed_s": 1.64,
       "plan": {
         "race_time_from_cutoff_s": 4273.128,
         "pure_model_time_s": 4259.649,
@@ -1333,7 +1333,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.05,
+      "elapsed_s": 1.53,
       "plan": {
         "race_time_from_cutoff_s": 3201.232,
         "pure_model_time_s": 3201.232,
@@ -1369,7 +1369,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.82,
+      "elapsed_s": 1.0,
       "plan": {
         "race_time_from_cutoff_s": 3279.435,
         "pure_model_time_s": 3279.435,
@@ -1409,7 +1409,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.12,
+      "elapsed_s": 1.51,
       "plan": {
         "race_time_from_cutoff_s": 3620.382,
         "pure_model_time_s": 3619.982,
@@ -1445,7 +1445,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.29,
+      "elapsed_s": 2.96,
       "plan": {
         "race_time_from_cutoff_s": 4246.542,
         "pure_model_time_s": 4220.465,
@@ -1481,7 +1481,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.64,
+      "elapsed_s": 2.43,
       "plan": {
         "race_time_from_cutoff_s": 8844.52,
         "pure_model_time_s": 8844.52,
@@ -1521,7 +1521,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.08,
+      "elapsed_s": 1.68,
       "plan": {
         "race_time_from_cutoff_s": 2938.319,
         "pure_model_time_s": 2938.319,
@@ -1552,7 +1552,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.52,
+      "elapsed_s": 1.81,
       "plan": {
         "race_time_from_cutoff_s": 3396.444,
         "pure_model_time_s": 3387.583,
@@ -1583,7 +1583,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.88,
+      "elapsed_s": 1.06,
       "plan": {
         "race_time_from_cutoff_s": 4337.295,
         "pure_model_time_s": 4337.295,
@@ -1623,7 +1623,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.09,
+      "elapsed_s": 1.16,
       "plan": {
         "race_time_from_cutoff_s": 2772.889,
         "pure_model_time_s": 2772.889,
@@ -1659,7 +1659,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.41,
+      "elapsed_s": 1.65,
       "plan": {
         "race_time_from_cutoff_s": 3135.773,
         "pure_model_time_s": 3135.573,
@@ -1695,7 +1695,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.9,
+      "elapsed_s": 0.98,
       "plan": {
         "race_time_from_cutoff_s": 3173.841,
         "pure_model_time_s": 3170.14,
@@ -1731,7 +1731,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.5,
+      "elapsed_s": 1.62,
       "plan": {
         "race_time_from_cutoff_s": 3592.79,
         "pure_model_time_s": 3592.79,
@@ -1767,7 +1767,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.19,
+      "elapsed_s": 1.31,
       "plan": {
         "race_time_from_cutoff_s": 3400.067,
         "pure_model_time_s": 3400.067,
@@ -1803,7 +1803,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.52,
+      "elapsed_s": 1.68,
       "plan": {
         "race_time_from_cutoff_s": 3065.9,
         "pure_model_time_s": 3065.9,
@@ -1834,7 +1834,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.34,
+      "elapsed_s": 2.63,
       "plan": {
         "race_time_from_cutoff_s": 4564.322,
         "pure_model_time_s": 4559.802,
@@ -1870,7 +1870,7 @@
       "compound": "INTERMEDIATE",
       "pace_basis": "recent_wet_laps",
       "ok": true,
-      "elapsed_s": 1.4,
+      "elapsed_s": 1.55,
       "plan": {
         "race_time_from_cutoff_s": 4337.359,
         "pure_model_time_s": 4335.03,
@@ -1906,7 +1906,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.81,
+      "elapsed_s": 2.0,
       "plan": {
         "race_time_from_cutoff_s": 3649.209,
         "pure_model_time_s": 3649.209,
@@ -1942,7 +1942,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.56,
+      "elapsed_s": 1.6,
       "plan": {
         "race_time_from_cutoff_s": 3722.985,
         "pure_model_time_s": 3722.985,
@@ -1982,7 +1982,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.81,
+      "elapsed_s": 0.83,
       "plan": {
         "race_time_from_cutoff_s": 3026.73,
         "pure_model_time_s": 3026.73,
@@ -2018,7 +2018,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.72,
+      "elapsed_s": 2.01,
       "plan": {
         "race_time_from_cutoff_s": 4191.761,
         "pure_model_time_s": 4190.494,
@@ -2058,7 +2058,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.86,
+      "elapsed_s": 0.93,
       "plan": {
         "race_time_from_cutoff_s": 2598.005,
         "pure_model_time_s": 2598.005,
@@ -2094,7 +2094,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.65,
+      "elapsed_s": 1.76,
       "plan": {
         "race_time_from_cutoff_s": 3952.709,
         "pure_model_time_s": 3952.709,
@@ -2130,7 +2130,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.05,
+      "elapsed_s": 1.23,
       "plan": {
         "race_time_from_cutoff_s": 2807.194,
         "pure_model_time_s": 2803.138,
@@ -2166,7 +2166,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.12,
+      "elapsed_s": 1.24,
       "plan": {
         "race_time_from_cutoff_s": 3338.996,
         "pure_model_time_s": 3332.6,
@@ -2197,7 +2197,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.35,
+      "elapsed_s": 1.49,
       "plan": {
         "race_time_from_cutoff_s": 4098.935,
         "pure_model_time_s": 4098.935,
@@ -2233,7 +2233,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.13,
+      "elapsed_s": 1.3,
       "plan": {
         "race_time_from_cutoff_s": 3572.228,
         "pure_model_time_s": 3572.228,
@@ -2269,7 +2269,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.71,
+      "elapsed_s": 1.88,
       "plan": {
         "race_time_from_cutoff_s": 4162.969,
         "pure_model_time_s": 4162.969,
@@ -2305,7 +2305,7 @@
       "compound": "INTERMEDIATE",
       "pace_basis": "recent_wet_laps",
       "ok": true,
-      "elapsed_s": 1.27,
+      "elapsed_s": 1.42,
       "plan": {
         "race_time_from_cutoff_s": 4151.634,
         "pure_model_time_s": 4151.302,
@@ -2341,7 +2341,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.08,
+      "elapsed_s": 1.35,
       "plan": {
         "race_time_from_cutoff_s": 2920.007,
         "pure_model_time_s": 2920.007,
@@ -2377,7 +2377,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.97,
+      "elapsed_s": 1.13,
       "plan": {
         "race_time_from_cutoff_s": 3128.55,
         "pure_model_time_s": 3128.55,
@@ -2413,7 +2413,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.12,
+      "elapsed_s": 1.26,
       "plan": {
         "race_time_from_cutoff_s": 3418.342,
         "pure_model_time_s": 3394.113,
@@ -2449,7 +2449,7 @@
       "compound": "INTERMEDIATE",
       "pace_basis": "recent_wet_laps",
       "ok": true,
-      "elapsed_s": 0.89,
+      "elapsed_s": 1.05,
       "plan": {
         "race_time_from_cutoff_s": 3419.173,
         "pure_model_time_s": 3419.173,
@@ -2485,7 +2485,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.38,
+      "elapsed_s": 1.42,
       "plan": {
         "race_time_from_cutoff_s": 3530.173,
         "pure_model_time_s": 3512.88,
@@ -2521,7 +2521,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.77,
+      "elapsed_s": 0.86,
       "plan": {
         "race_time_from_cutoff_s": 3056.045,
         "pure_model_time_s": 3056.045,
@@ -2557,7 +2557,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.17,
+      "elapsed_s": 1.38,
       "plan": {
         "race_time_from_cutoff_s": 3637.486,
         "pure_model_time_s": 3637.256,
@@ -2593,7 +2593,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.93,
+      "elapsed_s": 1.05,
       "plan": {
         "race_time_from_cutoff_s": 2792.155,
         "pure_model_time_s": 2792.155,
@@ -2629,7 +2629,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.8,
+      "elapsed_s": 1.0,
       "plan": {
         "race_time_from_cutoff_s": 2909.714,
         "pure_model_time_s": 2909.714,
@@ -2665,7 +2665,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.53,
+      "elapsed_s": 1.76,
       "plan": {
         "race_time_from_cutoff_s": 3471.269,
         "pure_model_time_s": 3471.269,
@@ -2701,7 +2701,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.29,
+      "elapsed_s": 2.62,
       "plan": {
         "race_time_from_cutoff_s": 4294.252,
         "pure_model_time_s": 4294.252,
@@ -2741,7 +2741,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.21,
+      "elapsed_s": 1.54,
       "plan": {
         "race_time_from_cutoff_s": 3659.749,
         "pure_model_time_s": 3658.826,
@@ -2777,7 +2777,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.11,
+      "elapsed_s": 2.44,
       "plan": {
         "race_time_from_cutoff_s": 3760.639,
         "pure_model_time_s": 3757.183,
@@ -2808,7 +2808,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.12,
+      "elapsed_s": 1.2,
       "plan": {
         "race_time_from_cutoff_s": 3559.194,
         "pure_model_time_s": 3546.642,
@@ -2848,7 +2848,7 @@
       "compound": "INTERMEDIATE",
       "pace_basis": "recent_wet_laps",
       "ok": true,
-      "elapsed_s": 0.84,
+      "elapsed_s": 1.22,
       "plan": {
         "race_time_from_cutoff_s": 3488.742,
         "pure_model_time_s": 3492.732,
@@ -2879,7 +2879,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.84,
+      "elapsed_s": 1.05,
       "plan": {
         "race_time_from_cutoff_s": 2559.577,
         "pure_model_time_s": 2559.577,
@@ -2915,7 +2915,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.09,
+      "elapsed_s": 2.08,
       "plan": {
         "race_time_from_cutoff_s": 4098.613,
         "pure_model_time_s": 4080.243,
@@ -2951,7 +2951,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.68,
+      "elapsed_s": 1.79,
       "plan": {
         "race_time_from_cutoff_s": 3935.362,
         "pure_model_time_s": 3935.362,
@@ -2991,7 +2991,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.97,
+      "elapsed_s": 1.24,
       "plan": {
         "race_time_from_cutoff_s": 2712.25,
         "pure_model_time_s": 2712.25,
@@ -3027,7 +3027,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.97,
+      "elapsed_s": 1.01,
       "plan": {
         "race_time_from_cutoff_s": 3249.953,
         "pure_model_time_s": 3249.953,
@@ -3063,7 +3063,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.64,
+      "elapsed_s": 1.83,
       "plan": {
         "race_time_from_cutoff_s": 4037.191,
         "pure_model_time_s": 4037.191,
@@ -3094,7 +3094,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.25,
+      "elapsed_s": 1.2,
       "plan": {
         "race_time_from_cutoff_s": 3553.256,
         "pure_model_time_s": 3553.256,
@@ -3130,7 +3130,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.74,
+      "elapsed_s": 1.69,
       "plan": {
         "race_time_from_cutoff_s": 4213.306,
         "pure_model_time_s": 4213.306,
@@ -3166,7 +3166,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.45,
+      "elapsed_s": 1.51,
       "plan": {
         "race_time_from_cutoff_s": 3812.199,
         "pure_model_time_s": 3812.199,
@@ -3202,7 +3202,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.83,
+      "elapsed_s": 0.85,
       "plan": {
         "race_time_from_cutoff_s": 2851.945,
         "pure_model_time_s": 2851.945,
@@ -3238,7 +3238,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.96,
+      "elapsed_s": 0.99,
       "plan": {
         "race_time_from_cutoff_s": 3162.767,
         "pure_model_time_s": 3162.767,
@@ -3274,7 +3274,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.19,
+      "elapsed_s": 1.16,
       "plan": {
         "race_time_from_cutoff_s": 3378.609,
         "pure_model_time_s": 3378.609,
@@ -3310,7 +3310,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.42,
+      "elapsed_s": 1.37,
       "plan": {
         "race_time_from_cutoff_s": 3166.684,
         "pure_model_time_s": 3155.134,
@@ -3382,7 +3382,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.82,
+      "elapsed_s": 0.89,
       "plan": {
         "race_time_from_cutoff_s": 3134.898,
         "pure_model_time_s": 3130.196,
@@ -3418,7 +3418,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.3,
+      "elapsed_s": 1.35,
       "plan": {
         "race_time_from_cutoff_s": 3449.128,
         "pure_model_time_s": 3449.128,
@@ -3449,7 +3449,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.66,
+      "elapsed_s": 1.71,
       "plan": {
         "race_time_from_cutoff_s": 4312.496,
         "pure_model_time_s": 4312.496,
@@ -3489,7 +3489,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.56,
+      "elapsed_s": 2.52,
       "plan": {
         "race_time_from_cutoff_s": 4501.194,
         "pure_model_time_s": 4497.976,
@@ -3525,7 +3525,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.81,
+      "elapsed_s": 1.73,
       "plan": {
         "race_time_from_cutoff_s": 3778.345,
         "pure_model_time_s": 3778.345,
@@ -3597,7 +3597,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.24,
+      "elapsed_s": 1.21,
       "plan": {
         "race_time_from_cutoff_s": 3384.026,
         "pure_model_time_s": 3382.818,
@@ -3633,7 +3633,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.77,
+      "elapsed_s": 0.78,
       "plan": {
         "race_time_from_cutoff_s": 2681.011,
         "pure_model_time_s": 2681.011,
@@ -3664,7 +3664,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.02,
+      "elapsed_s": 1.93,
       "plan": {
         "race_time_from_cutoff_s": 4258.677,
         "pure_model_time_s": 4258.677,
@@ -3700,7 +3700,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 2.13,
+      "elapsed_s": 2.16,
       "plan": {
         "race_time_from_cutoff_s": 4078.828,
         "pure_model_time_s": 4078.73,
@@ -3736,7 +3736,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.22,
+      "elapsed_s": 1.19,
       "plan": {
         "race_time_from_cutoff_s": 2820.281,
         "pure_model_time_s": 2820.281,
@@ -3772,7 +3772,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.57,
+      "elapsed_s": 1.54,
       "plan": {
         "race_time_from_cutoff_s": 3630.236,
         "pure_model_time_s": 3630.236,
@@ -3803,7 +3803,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 0.75,
+      "elapsed_s": 0.77,
       "plan": {
         "race_time_from_cutoff_s": 3323.913,
         "pure_model_time_s": 3323.404,
@@ -3839,7 +3839,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.46,
+      "elapsed_s": 1.36,
       "plan": {
         "race_time_from_cutoff_s": 3519.668,
         "pure_model_time_s": 3519.668,
@@ -3875,7 +3875,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.31,
+      "elapsed_s": 1.3,
       "plan": {
         "race_time_from_cutoff_s": 4067.12,
         "pure_model_time_s": 4067.12,
@@ -3911,7 +3911,7 @@
       "compound": "SOFT",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.35,
+      "elapsed_s": 1.3,
       "plan": {
         "race_time_from_cutoff_s": 3613.58,
         "pure_model_time_s": 3593.302,
@@ -3947,7 +3947,7 @@
       "compound": "MEDIUM",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.94,
+      "elapsed_s": 1.91,
       "plan": {
         "race_time_from_cutoff_s": 4111.816,
         "pure_model_time_s": 4111.816,
@@ -3983,7 +3983,7 @@
       "compound": "SOFT",
       "pace_basis": "neutralised_lap_fallback",
       "ok": true,
-      "elapsed_s": 1.88,
+      "elapsed_s": 1.84,
       "plan": {
         "race_time_from_cutoff_s": 4040.978,
         "pure_model_time_s": 4022.658,
@@ -4019,7 +4019,7 @@
       "compound": "HARD",
       "pace_basis": "recent_clean_laps",
       "ok": true,
-      "elapsed_s": 1.26,
+      "elapsed_s": 1.28,
       "plan": {
         "race_time_from_cutoff_s": 3262.837,
         "pure_model_time_s": 3262.837,

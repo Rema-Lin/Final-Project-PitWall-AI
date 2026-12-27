@@ -185,6 +185,13 @@ def test_rq3_is_about_model_size_and_rq4_about_skills_and_roles():
     assert "沒有一組三項目標都達到" in text and "標準答案寫錯" in text and "96.7%" in text
     roles = (root / "rq4/RQ4.md").read_text(encoding="utf-8")
     assert all(pair in roles for pair in ("C2 − C1", "C4 − C3", "C3 − C1", "C4 − C2")) and "還不能說" in roles
+    # The same 60 questions with and without Skills: the counts in the report are the ones in the saved run.
+    skills = json.loads((root / "rq4/rq4_evaluation.json").read_text(encoding="utf-8"))["skills_on_60"]
+    run = json.loads((root.parent / skills["source"]).read_text(encoding="utf-8"))
+    right = {a: sum(r["model_success"] for r in run["rows"] if r["architecture"] == a) for a in ("C3", "C4")}
+    assert run["completed"] and f"| 模型自己答對 | {right['C3']}／60 | {right['C4']}／60 |" in roles
+    low, high = skills["paired"]["model_success"]["ci95"]
+    assert low <= 0 <= high and "看不出 Skills 有沒有幫助" in roles
 
 
 def test_agent_report_shows_partial_retest_separately_and_rejects_other_question_sets(monkeypatch, tmp_path):

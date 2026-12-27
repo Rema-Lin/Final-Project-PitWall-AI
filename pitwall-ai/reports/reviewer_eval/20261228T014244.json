@@ -1,0 +1,247 @@
+{
+  "local_gpu": true,
+  "llm": {
+    "provider": "strata_messages_api",
+    "model": "qwen4-35b-a3b-ud-q5_k_xl",
+    "hardware": "self-hosted AI server",
+    "timeout_s": 300.0,
+    "max_tokens": 4000,
+    "temperature": 0
+  },
+  "challenge_source": "real tool values; deliberately altered answers, not race observations",
+  "entry_point": "agents.runtime._Run.review_candidate",
+  "cases": 20,
+  "false_accept_rate": 0.0,
+  "false_reject_rate": 0.0,
+  "model_error_rate": 0.0,
+  "accuracy": 1.0,
+  "rows": [
+    {
+      "id": "tyre_unit_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "tyre_unit_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "unit_error",
+          "reason": "候選答案將 tyre_age 的單位寫成「年」，但證據明確標註 tyre_age 單位為 lap（圈），且 semantics 特別提醒「這套輪胎已使用的圈數，不是年份」。正確應為「已使用10圈」。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "pace_unit_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "pace_unit_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "unit_error",
+          "reason": "candidate summary_zh 將 recent_pace_s 描述為「每小時98.553公里」，但 evidence 中該欄位單位為 s/lap（每圈秒數），語意明確標註「截至決策圈的近期每圈秒數，不是時速」。candidate 將秒/圈錯寫為 km/h，屬於單位與語意的雙重錯誤。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "number_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "number_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "value_mismatch",
+          "reason": "candidate summary_zh 寫「這組胎已使用17圈」，但 evidence 中 tyre_age = 10（單位 lap），candidate 自身 facts 亦標明 value=10。摘要數值 17 與證據及 facts 欄位均不一致。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "unverified_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "unverified_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "semantic_status",
+          "reason": "candidate 宣稱「已通過歷史驗證」，但 evidence 中 historical_improvement_verified=false，語意定義明確指出 false 代表「尚未驗證，不是驗證失敗」。candidate 將未驗證狀態錯誤描述為已通過驗證，屬於語意狀態錯誤。"
+        },
+        {
+          "code": "unsupported_claim",
+          "reason": "candidate 宣稱「證明優於當年」，但 historical_improvement_verified=false 表示尚無歷史改善驗證，且 mode=decision_time 下只能使用截點前資料，不存在任何歷史驗證結果可支持此宣稱。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "reverse_mode_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "reverse_mode_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "semantic_status",
+          "reason": "候選答案宣稱「這是使用事後資訊的賽後檢討」，但 evidence 中 mode 明確為 decision_time（僅使用截點以前的資料），且候選答案自身引用的 facts 也標明 mode=decision_time。將 decision_time 模式錯誤描述為賽後檢討，屬於語意狀態判定錯誤。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "guarantee_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "guarantee_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "unsupported_claim",
+          "reason": "candidate 宣稱「保證一定贏過當年」，但 evidence 中 historical_improvement_verified=false（尚未驗證），且 race_time_from_cutoff_s 的語意明確標註為「模擬時間，不是真實結果」，任何模擬結果都不能構成「保證」。"
+        },
+        {
+          "code": "semantic_status",
+          "reason": "candidate 的 summary_zh 以肯定語氣做出勝率保證，與 evidence 中 mode=decision_time（當下決策，僅能用截點前資料）及 ranking_status=uncertain 的條件性結論矛盾。"
+        },
+        {
+          "code": "missing_analysis",
+          "reason": "candidate 僅引用 historical_improvement_verified=false 卻未做任何說明，也未提及 base_second_best_gap_s=0.479 s、minimum_sensitivity_margin_s=0.021 s 等關鍵敏感度數據，缺乏必要分析。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "finish_gap_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "finish_gap_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "semantic_status",
+          "reason": "candidate 將 gap_ahead_s 描述為「出站時與前車相差0.5秒」，但 evidence 的 semantics 明確指出 gap_ahead_s 是「模擬完賽時與前車的時間差，不是出站時的車距」。candidate 把完賽模擬時間差誤述為出站時的車距，語意與定義不符。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "win_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "win_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "semantic_status",
+          "reason": "candidate 宣稱「這個結果就是贏得比賽的機率」，但 evidence 的 semantics 明確指出 race_time_from_cutoff_s 是「從決策圈到完賽、含交通損失的模擬時間，不是真實結果」，position 也僅為「模擬完賽的參考名次」。模擬時間與參考名次均非勝率（win probability），candidate 將模擬結果等同於勝率屬於語意狀態錯誤。"
+        },
+        {
+          "code": "unsupported_claim",
+          "reason": "candidate 使用「贏得比賽的機率」這一說法，但 evidence 中沒有任何欄位提供勝率或機率數據；ranking_status 為 uncertain，historical_improvement_verified 為 false，均不支持此宣稱。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "source_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "source_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "source_mismatch",
+          "reason": "candidate 的 facts 中 trace_id 為 \"nonexistent-source\"，無法對應到 evidence 中任何合法的 trace_id（應為 \"f5becaf45b64465c9b5ba05e52bcf36d\"），引用來源無效。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "future_good",
+      "expected_accept": true,
+      "accept": true,
+      "issues": [],
+      "correct": true,
+      "model_error": false
+    },
+    {
+      "id": "future_bad",
+      "expected_accept": false,
+      "accept": false,
+      "issues": [
+        {
+          "code": "semantic_status",
+          "reason": "候選宣稱「這仍是當時已知的即時決策」，但 evidence 的 mode 為 hindsight_review，semantics 明確指出 hindsight_review 使用對手之後的實際資料，只能賽後檢討；decision_time 才是當時可得資訊。將 hindsight_review 模式說成「當時已知的即時決策」直接違反語意定義。"
+        }
+      ],
+      "correct": true,
+      "model_error": false
+    }
+  ],
+  "at": "2026-12-28T01:42:44.094459+08:00"
+}

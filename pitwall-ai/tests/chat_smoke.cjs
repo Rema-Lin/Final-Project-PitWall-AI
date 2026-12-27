@@ -99,8 +99,8 @@ const step = (id, seq, event, more = {}) => ({ event: 'step', data: { analysis_i
   app = boot(true); await app.ready();
   app.$('chat-input').value = '問題'; app.$('chat-send').fire('click');
   socket = app.sockets[0]; socket.onopen();
-  socket.onmessage({ data: JSON.stringify(step(socket.sent[0].analysis_id, null, 'queued', { live: true, ahead: 2, who: 'Ann' })) });
-  assert.strictEqual(app.$('chat-service').textContent, '等待中：Ann 正在使用，前面還有 2 個');
+  socket.onmessage({ data: JSON.stringify(step(socket.sent[0].analysis_id, null, 'queued', { live: true, ahead: 2, who: '管理員' })) });
+  assert.strictEqual(app.$('chat-service').textContent, '等待中：管理員正在使用，前面還有 2 個');
   assert.strictEqual(app.$('chat-service').hidden, false);
   socket.onmessage({ data: JSON.stringify(step(socket.sent[0].analysis_id, 1, 'started')) });
   assert.strictEqual(app.$('chat-service').hidden, true);

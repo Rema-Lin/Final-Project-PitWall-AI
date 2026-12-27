@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const state = { races: [], rows: [], playback: null, sequence: 0, ready: false, settling: 1,
   towerKey: '', unsupported: null, preferred: null, history: null,
-  outlook: null, outlookSequence: 0, revealing: false, answered: '', clock: null, truth: {} };
+  outlook: null, outlookSequence: 0, revealing: false, answered: '', reviews: new Map(), clock: null, truth: {} };
 const text = (id, value) => { $(id).textContent = value; };
 const fmt = (v, digits = 2) => Number.isFinite(Number(v)) && v != null ? Number(v).toFixed(digits) : "—";
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
@@ -164,8 +164,7 @@ const payload = () => ({session_id: $("race").value, driver: $("driver").value, 
 function stopPlayback() { window.raceScene?.pause(); }
 const raceContext = () => ({race: state.races.find(r => r.session_id === $("race").value), rows: state.rows, selectedDriver: $("driver").value});
 const clock = seconds => { const n = Math.max(0, Math.floor(Number(seconds) || 0)); return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`; };
-const FLAG_TEXT = {RED: '紅旗', SC: 'Safety Car', VSC: 'Virtual Safety Car', VSC_ENDING: 'VSC 快結束', YELLOW: '黃旗', CHEQUERED: '比賽結束'};
-const GAP_TEXT = {Interval: '領先', PIT: '進站', OUT: '退賽'};
+const FLAG_TEXT = {RED: 'Red Flag', SC: 'Safety Car', VSC: 'Virtual Safety Car', VSC_ENDING: 'VSC Ending', YELLOW: 'Yellow Flag', CHEQUERED: 'Finished'};
 const raceClock = seconds => {
   if (!Number.isFinite(seconds)) return '—';
   const n = Math.max(0, Math.floor(seconds)), h = Math.floor(n / 3600), m = Math.floor(n % 3600 / 60), sec = String(n % 60).padStart(2, '0');
@@ -185,22 +184,22 @@ function renderTower(info) {
   // Wet track without recorded rainfall (e.g. 2026 São Paulo start): most running cars on intermediates / full wets.
   const running = standings.filter(r => !r.out && !r.finished && r.compound);
   const wetShare = running.length ? running.filter(r => RAIN_TYRES.has(String(r.compound).toUpperCase())).length / running.length : 0;
-  const wetLabel = raining ? '下雨' : wetShare >= .5 ? '賽道濕' : '';
-  const wetTitle = raining ? `官方天氣紀錄：這一圈有下雨${wx.track_temp_c != null ? `，賽道 ${wx.track_temp_c}°C` : ''}`
-    : `官方天氣紀錄這圈沒有降雨，但 ${Math.round(wetShare * 100)}% 的車用半雨胎／全雨胎，賽道仍濕`;
+  const wetLabel = raining ? 'Rain' : wetShare >= .5 ? 'Wet Track' : '';
+  const wetTitle = raining ? `Official weather: rain on this lap${wx.track_temp_c != null ? `, track ${wx.track_temp_c}°C` : ''}`
+    : `Official weather: no rain on this lap, but ${Math.round(wetShare * 100)}% of cars are on intermediate or wet tyres`;
   const key = `${historical ? 'H' : 'S'}|${info?.leader_lap}|${foot}|${wetLabel}|${rows}`;
   if (key === state.towerKey) return;
   state.towerKey = key;
   const letters = {SOFT: 'S', MEDIUM: 'M', HARD: 'H', INTERMEDIATE: 'I', WET: 'W'};
   $("live-standings").innerHTML =
-    `<li class="tower-lap">第 <b>${escapeHTML(String(info?.leader_lap ?? '—'))}</b> / ${escapeHTML(String(total))} 圈</li>`
+    `<li class="tower-lap">Lap <b>${escapeHTML(String(info?.leader_lap ?? '—'))}</b> / ${escapeHTML(String(total))}</li>`
     + (wetLabel ? `<li class="tower-rain${raining ? '' : ' is-damp'}" title="${escapeHTML(wetTitle)}">${wetLabel}</li>` : '')
     + standings.map((r, i) => {
       const compound = String(r.compound || '').toUpperCase(), gap = r.interval?.text || '';
       const gapClass = i === 0 && !r.out && !r.pit ? 'gap is-label' : /PIT|OUT/.test(gap) ? 'gap is-status' : 'gap';
       return `<li data-driver="${escapeHTML(r.driver)}" class="tower-row ${r.selected ? 'is-target' : r.mate ? 'is-mate' : ''}"><span class="pos">${r.out ? '—' : i + 1}</span>`
         + `<i style="--team-color:${escapeHTML(r.team?.color || '#aab6c2')}"></i><span class="code">${escapeHTML(r.driver)}</span>`
-        + `<span class="${gapClass}">${escapeHTML(GAP_TEXT[gap] || gap)}</span>`
+        + `<span class="${gapClass}">${escapeHTML(gap)}</span>`
         + `<span class="tyre tyre-${escapeHTML(compound.toLowerCase())}" title="${escapeHTML(compound)}">${escapeHTML(letters[compound] || '—')}</span></li>`;
     }).join('')
     + `<li class="tower-foot flag-${flag.toLowerCase()}">${escapeHTML(foot)}</li>`;
@@ -224,6 +223,7 @@ function renderPitMarks(segments, others = []) {
   $("pit-marks").innerHTML = marks(segments) + others.map(c => marks(c.segments, `${c.name}：`, c.color)).join('');
 }
 // 當年在第幾圈換胎一開始就列出；換成哪種胎要按過「對答案」才顯示，還沒按就只到目前這一圈。換比賽或車手要重新按。
+// state.reviews：按過「對答案」的每一圈的結果，換圈再回來直接顯示；和 state.answered 一起，換比賽或車手才清掉。
 const nowChosen = () => `${$("race").value}|${$("driver").value}`;
 const mayShow = lap => state.answered === nowChosen() || lap <= Number($("lap").value);
 // 當年換胎：一段一種輪胎，寬度＝圈數。
@@ -314,8 +314,9 @@ function renderOutlook(data) {
   const r = data.rejoin, score = data.reliability || {};
   if (r.available) {
     text('rejoin-answer', `約第 ${r.position} 名`);
-    text('rejoin-brief', [r.position_now && `現在第 ${r.position_now} 名`, placesText(r.places_lost)].filter(Boolean).join('，'));
-    setDetail('rejoin', [['可能範圍', r.low === r.high ? `第 ${r.low} 名` : `第 ${r.low}–${r.high} 名`], ['前面的車', carGap(r.car_ahead, r.gap_ahead_s)], ['後面的車', carGap(r.car_behind, r.gap_behind_s)],
+    const sure = r.confidence;
+    text('rejoin-brief', [r.position_now && `現在第 ${r.position_now} 名`, placesText(r.places_lost), sure && `把握${sure.level}`].filter(Boolean).join('，'));
+    setDetail('rejoin', [['可能範圍', r.low === r.high ? `第 ${r.low} 名` : `第 ${r.low}–${r.high} 名`], ['把握', sure && `${sure.level}：測試時像這樣的 ${sure.stops} 次，${percent(sure.exact)} 完全猜中，${percent(sure.within_one)} 差 1 名以內`], ['前面的車', carGap(r.car_ahead, r.gap_ahead_s)], ['後面的車', carGap(r.car_behind, r.gap_behind_s)],
       ['路況', r.traffic_probability >= .5 && '容易卡在車後']]);
     setScore('rejoin', score.rejoin, (tested, s) => `${tested} ${s.cases} 次：平均差 ${fmt(s.system, 1)} 名。簡單算法（進站固定算 23 秒）平均差 ${fmt(s.simple_rule, 1)} 名，這題它猜第 ${r.simple_rule_position} 名。`);
     $('rejoin-more').hidden = false;
@@ -343,31 +344,48 @@ function renderOutlook(data) {
 }
 const undercutThreat = u => u.threat && `${u.threat.driver}（${fmt(u.threat.gap_s, 1)} 秒）也可能用這招`;
 async function loadOutlook() {
-  clearOutlook(); const sequence = state.outlookSequence, request = payload();
+  clearOutlook(); const sequence = state.outlookSequence, request = payload(), kept = state.reviews.get(request.as_of_lap);
+  if (kept) { renderOutlook(kept.outlook); const drawing = showReview(kept.review, 'kept'); updateControls(); return drawing; }
   try {
     const result = await api(`/api/outlook?${new URLSearchParams({session_id: request.session_id, driver: request.driver, as_of_lap: request.as_of_lap})}`);
     if (sequence === state.outlookSequence) { renderOutlook(result.data); window.pitwallCompare?.refresh(); }
   } catch (e) { if (sequence === state.outlookSequence) outlookNote(e.friendly ? e.message : '這一圈沒有短期答案，請換一圈。'); }
   updateControls();
 }
+// 模型在這條賽道實際學過幾圈（artifacts/model_metadata.json 的 track_max_observed_age）。
+// 只列資料太少、上限改借其他賽道的；其他的上限就是學過的圈數，不會超過。
+const LEARNED_LAPS = {abudhabi: {SOFT: 24}, australia: {SOFT: 6}, austria: {SOFT: 10}, azerbaijan: {SOFT: 15}, canada: {SOFT: 9}, china: {SOFT: 19}, emiliaromagna: {SOFT: 13}, france: {SOFT: 0}, hungary: {SOFT: 18}, italy: {SOFT: 24}, japan: {SOFT: 18}, lasvegas: {SOFT: 9}, miami: {SOFT: 29}, monaco: {SOFT: 28}, qatar: {SOFT: 19}, saopaulo: {HARD: 11}, saudiarabia: {SOFT: 19}, unitedstates: {SOFT: 8}};
+// 換法裡哪套輪胎跑得比模型學過的久，就提醒。
+function longStints(name, stops) {
+  const learned = LEARNED_LAPS[$('race').value.split('_')[1]], lap = Number($('lap').value), now = state.rows.find(r => r.lap === lap), total = raceContext().race?.total_laps;
+  if (!learned || !stops || !total) return [];
+  const sets = [{compound: now?.compound, from: lap - (now?.tyre_age ?? 0)}, ...stops.map(x => ({compound: x.compound, from: x.lap}))];
+  // 同一種胎有好幾套時，只寫最長的那套。
+  return Object.entries(learned).flatMap(([tyre, known]) => {
+    const laps = Math.max(0, ...sets.map((set, i) => set.compound === tyre ? (stops[i]?.lap ?? total) - set.from : 0));
+    return laps > known ? [`${name}的${TYRE_NAMES[tyre]}要跑 ${laps} 圈，模型在這條賽道${known ? `只學過 ${known} 圈` : '沒學過這種胎'}，僅供參考。`] : [];
+  });
+}
 function renderRealStrategy(s) {
-  const time = v => v == null ? '—' : timeText(v), full = s?.text || '這一圈沒得比。', place = n => n ? `第 ${n} 名` : '—';
+  const plain = v => v?.replace('差不多', '分不出誰快');
+  const time = v => v == null ? '—' : timeText(v), full = plain(s?.text) || '這一圈沒得比。', place = n => n ? `第 ${n} 名` : '—';
   const row = (name, value) => value == null ? '' : `<dt>${name}</dt><dd>${value}</dd>`, own = s?.own, seconds = v => Math.abs(v).toFixed(1);
-  const against = (verdict, gap) => ({same: '一樣', about_equal: '差不多', system_faster: `快 ${seconds(gap)} 秒`, actual_faster: `慢 ${seconds(gap)} 秒`, not_comparable: '不能比'})[verdict] || '—';
+  const against = (verdict, gap) => ({same: '一樣', about_equal: '分不出誰快', system_faster: `快 ${seconds(gap)} 秒`, actual_faster: `慢 ${seconds(gap)} 秒`, not_comparable: '不能比'})[verdict] || '—';
   // 你的（有模擬過才有）、系統、當年並排。
   const plans = !s?.available ? [] : [own && ['你的', own, against(own.verdict, own.difference_s)], [s.basis === 'hindsight' ? '系統（賽後才排）' : '系統', s.system, against(s.verdict, s.difference_s)], ['當年', s.actual, '—']].filter(Boolean);
   const line = (name, value) => `<tr><th>${name}</th>${plans.map(p => `<td>${escapeHTML(value(p))}</td>`).join('')}</tr>`;
   // 外面只放結論；冒號後面的理由和秒數放在細節。
   $('real-strategy').innerHTML = `<h2>整場怎麼換胎比較好？</h2>` + (!s?.available ? `<p>${escapeHTML(full)}</p>`
-    : `<strong>${escapeHTML((own?.conclusion || full).split('：')[0].replace(/。$/, ''))}</strong><table class="mc-table plans"><thead><tr><th></th>${plans.map(p => `<th>${p[0]}</th>`).join('')}</tr></thead><tbody>`
-      + line('換胎', p => p[1].text || '—') + line('事前猜', p => p[1].expected === null ? '算不了' : place(p[1].expected?.position)) + line('照當年重跑', p => place(p[1].position)) + line('和當年比', p => p[2])
-      + line('真正結果', p => p[1] !== s.actual ? '—' : p[1].retired_after_lap != null ? '退賽' : place(p[1].real_position)) + '</tbody></table>'
-      + `<details class="more"><summary>細節</summary><dl>${row('你的', own && escapeHTML(own.conclusion))}${row('系統', escapeHTML(full))}${row('事前猜', '只看這一圈為止的資料，猜完賽第幾名')}${row('重跑', '放進當年真正的對手、Safety Car 和退賽，再模擬一次')}`
-      + `${row('你的模擬', own && time(own.simulated_s))}${row('系統模擬', time(s.system.simulated_s))}${row('當年模擬', time(s.actual.simulated_s))}${row('當年真實', time(s.actual.real_s))}${row('注意', '你的和系統的都只是模擬。用到比賽後才知道的資料，不算進測試成績')}</dl></details>`);
+    : `<strong>${escapeHTML((plain(own?.conclusion) || full).split('：')[0].replace(/。$/, ''))}</strong><table class="mc-table plans"><thead><tr><th></th>${plans.map(p => `<th>${p[0]}</th>`).join('')}</tr></thead><tbody>`
+      + line('換胎', p => p[1].text || '—') + line('事前猜名次', p => p[1].expected === null ? '算不了' : place(p[1].expected?.position)) + line('模擬名次', p => place(p[1].position)) + line('真正名次', p => p[1] !== s.actual ? '—' : s.actual.retired_after_lap != null ? '退賽' : place(s.actual.real_position)) + line('模擬時間', p => time(p[1].simulated_s)) + line('和當年比', p => p[2])
+      + '</tbody></table>' + [...new Set([...longStints('你', own?.stops), ...longStints('系統', s.system.stops)])].map(t => `<p class="caution">${escapeHTML(t)}</p>`).join('')
+      + '<p>「模擬名次」是電腦照這種換法重跑一次的完賽名次，會有誤差；「真正名次」才是當年的比賽結果。</p>'
+      + `<details class="more"><summary>細節</summary><dl>${row('你的', own && escapeHTML(plain(own.conclusion)))}${row('系統', escapeHTML(full))}${row('事前猜名次', '只看這一圈為止的資料，猜完賽第幾名')}${row('模擬名次', '每種換法都放進當年真正的對手、Safety Car 和退賽，各模擬一次')}`
+      + `${row('模擬時間', '從這一圈起，到完賽的時間')}${row('當年真實', time(s.actual.real_s))}${row('輪胎', '系統找換法時，硬胎最多跑 35 圈、中性胎 30 圈、軟胎 20 圈，這是人工設定。假設換上的都是新胎，沒有查車隊還剩哪些胎')}${row('注意', '用到比賽後才知道的資料，不算進測試成績')}</dl></details>`);
   $('real-strategy').hidden = false;
 }
-// 把當年結果放到三個答案下面；對答案和還原測試紀錄共用。
-function showReview(data, restored = false) {
+// 把當年結果放到三個答案下面；對答案、還原測試紀錄（'record'）和回到按過的圈（'kept'）共用。
+function showReview(data, restored = '') {
   const placed = data.rejoin.status === 'scored' ? data.rejoin.correct : null;
   setTruth('rejoin', `${placed == null ? '' : placed ? '✓ ' : '✗ '}${data.rejoin.text}`, placed);
   const rivals = [data.rival_stops.ahead, data.rival_stops.behind].filter(Boolean), judged = rivals.filter(r => r.correct != null), right = judged.filter(r => r.correct).length;
@@ -376,12 +394,12 @@ function showReview(data, restored = false) {
   setTruth('undercut', (data.undercut.attack || data.undercut.threat)?.text);
   renderRealStrategy(data.strategy);
   $('reveal').hidden = true;
-  state.answered = nowChosen(); renderLapStops(); renderStints(); drawChart();
+  state.answered = nowChosen(); state.reviews.set(Number($("lap").value), {outlook: state.outlook, review: data}); renderLapStops(); renderStints(); drawChart();
   if (state.playback?.historical) renderRealPitMarks(historyTimeline($("driver").value));
   window.pitwallCompare?.review(data);
   return window.pitwallPlan?.revealed(data.strategy, restored);
 }
-window.pitwallRecords?.on('review', data => { showView('plan'); clearOutlook(); renderOutlook(data.outlook); const drawing = showReview(data.review, true); updateControls(); return drawing; });
+window.pitwallRecords?.on('review', data => { showView('plan'); clearOutlook(); renderOutlook(data.outlook); const drawing = showReview(data.review, 'record'); updateControls(); return drawing; });
 async function reveal() {
   if (!state.outlook || state.outlook.blocked || state.revealing) return;
   const sequence = state.outlookSequence, request = payload();
@@ -449,7 +467,8 @@ function setWholeRaceLabel(label = '', title = '') { text('whole-race-label-mc',
 async function readDriver(keepLap = false) {
   state.ready = false;
   clearRace();
-  state.rows = []; state.answered = ''; drawChart(); renderLapStops(); clearOutlook(); setWholeRaceLabel();
+  if (state.answered !== nowChosen()) { state.answered = ''; state.reviews.clear(); }
+  state.rows = []; drawChart(); renderLapStops(); clearOutlook(); setWholeRaceLabel();
   const sequence = ++state.sequence;
   try {
     const result = await api(`/api/replay?${new URLSearchParams({session_id: $("race").value, driver: $("driver").value})}`);

@@ -17,6 +17,7 @@ def _logged_in(monkeypatch, tmp_path):
     """Every request counts as logged in; tests/test_accounts.py puts the real check back."""
     monkeypatch.setenv("PITWALL_DB", str(tmp_path / "records.sqlite"))
     monkeypatch.setenv("PITWALL_ACCOUNTS", "Ann,Bob")
+    monkeypatch.setenv("PITWALL_ADMIN", "Ann")
     monkeypatch.setenv("PITWALL_PASSWORD", "secret")
     monkeypatch.setattr(accounts, "user_of", lambda token: "Ann")
     monkeypatch.setattr(turn, "_now", {"user": None, "seen": 0.0, "running": False, "leaving": False})

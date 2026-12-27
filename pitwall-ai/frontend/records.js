@@ -1,6 +1,6 @@
 "use strict";
 // 登入的人、測試紀錄和按鈕上的計時。
-// 紀錄存在伺服器的資料庫，大家共用：誰、幾點、測了什麼。點一筆，畫面會變回當時的樣子（用存下來的結果，不重算）。
+// 紀錄存在伺服器的資料庫：誰、幾點、測了什麼。每個帳號的測試都會記，只有管理員看得到（伺服器也會擋）。點一筆，畫面會變回當時的樣子（用存下來的結果，不重算）。
 (function () {
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, x => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
@@ -76,7 +76,7 @@
   $("records-list").addEventListener("click", event => { const id = event.target.closest("[data-id]")?.dataset.id; if (id) return restore(id); });
   $("records").addEventListener("click", event => { if (event.target === $("records")) $("records").close(); });  // 點旁邊也能關
   $("logout").addEventListener("click", async () => { try { await call("/api/logout", {}); } catch (e) { /* 一樣回登入頁 */ } location.replace("/login"); });
-  call("/api/me").then(me => { $("account").textContent = me.user; }).catch(() => {});
+  call("/api/me").then(me => { $("account").textContent = me.user; $("records-open").hidden = $("settings-open").hidden = !me.can_see_records; }).catch(() => {});
 
-  window.pitwallRecords = { clock, where, add, on: (view, show) => { restorers[view] = show; } };
+  window.pitwallRecords = { call, clock, where, add, on: (view, show) => { restorers[view] = show; } };
 })();

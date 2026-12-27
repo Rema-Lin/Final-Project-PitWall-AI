@@ -29,7 +29,7 @@ CANDIDATES = [
 
 def test_account(folder: str) -> dict:
     """Environment for a temporary server: its own account and its own record file, never the real ones."""
-    return {"PITWALL_ACCOUNTS": "Tester,Second", "PITWALL_PASSWORD": secrets.token_urlsafe(12), "PITWALL_DB": str(Path(folder) / "records.sqlite")}
+    return {"PITWALL_ACCOUNTS": "Tester,Second", "PITWALL_ADMIN": "Tester", "PITWALL_PASSWORD": secrets.token_urlsafe(12), "PITWALL_DB": str(Path(folder) / "records.sqlite")}
 
 
 def free_port() -> int:

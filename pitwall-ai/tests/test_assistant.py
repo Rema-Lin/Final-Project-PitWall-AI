@@ -696,8 +696,8 @@ def test_a_number_of_stops_without_laps_is_answered_from_the_search(tools):
 def test_a_stop_that_cannot_be_the_last_one_is_answered_with_one_more(tools):
     result, _ = ask(tools, "這圈進站的話，完賽最快的辦法是什麼？跟只看單車最快差多少？", model=False, screen=ScreenContext("2023_italy_R", "HAM", 15))
     answer = result["answer"]
-    assert "第 15 圈進站的話，最快是第 15 圈換軟胎、第 37 圈換軟胎" in answer["summary_zh"]
-    assert any("只看單車時間最快的是第 21 圈換軟胎" in x for x in answer["lines"]) and sum(x.startswith("只停這一次、換") for x in answer["lines"]) == 3
+    assert "第 15 圈進站的話，最快是第 15 圈換軟胎、第 35 圈換軟胎" in answer["summary_zh"]
+    assert any("只看單車時間最快的是第 21 圈換中性胎" in x for x in answer["lines"]) and sum(x.startswith("只停這一次、換") for x in answer["lines"]) == 3
 
 
 def test_a_lap_that_was_said_is_not_dropped_by_the_model(tools):

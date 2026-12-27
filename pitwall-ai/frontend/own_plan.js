@@ -3,7 +3,8 @@
 // 用 app.js 的共用函式（$、state、api、payload…）和 compare.js 的模擬車，所以要排在它們後面載入。
 (function () {
   let own = null, review = null, showing = "real", sequence = 0, busy = false, sent = false;
-  const kept = new Map();  // 同一圈裡算過的結果，切換 3D 時不用重算
+  const kept = new Map();  // 同一場、同一位車手算過的結果，切換 3D 或換圈再回來時不用重算
+  let keptFor = "";
 
   const form = () => [1, 2].flatMap(n => $(`own-tyre-${n}`).value ? [{ lap: Number($(`own-lap-${n}`).value), compound: $(`own-tyre-${n}`).value }] : []);
   function fill(stops) {
@@ -13,8 +14,9 @@
   const dimLaps = () => [1, 2].forEach(n => { $(`own-lap-${n}`).disabled = !$(`own-tyre-${n}`).value; });
 
   // hindsight：放進當年真正的對手、Safety Car 和退賽；沒有按過「對答案」就不能用。
+  const requestOf = (stops, hindsight) => ({ ...payload(), stops, hindsight });
   async function simulate(stops, hindsight) {
-    const request = { ...payload(), stops, hindsight }, key = JSON.stringify(request);
+    const request = requestOf(stops, hindsight), key = JSON.stringify(request);
     if (!kept.has(key)) {
       // 伺服器一次只算一個：回來之前，會再送出計算的按鈕都先停用。
       sent = true; updateControls();
@@ -129,7 +131,8 @@
   // ---------------------------------------------------------------- 給 app.js 用
   // 換比賽、車手或圈數：3D 已經由 installPlayback 換回當年紀錄。
   function reset() {
-    ++sequence; own = review = null; showing = "real"; busy = false; kept.clear(); wantAll(); state.blindReplay = false;
+    ++sequence; own = review = null; showing = "real"; busy = false; wantAll(); state.blindReplay = false;
+    if (keptFor !== nowChosen()) { kept.clear(); keptFor = nowChosen(); }
     window.pitwallCompare.clear();
     const lap = Number($("lap").value), last = Math.max(lap, Number(raceContext().race?.total_laps || 57) - 1);
     [1, 2].forEach(n => { $(`own-lap-${n}`).min = lap; $(`own-lap-${n}`).max = last; });
@@ -140,7 +143,8 @@
     dimLaps(); answer(null, []); text("own-run", "模擬"); sources();
   }
   // 對答案之後：模擬改放進當年真正的賽況，和表格一致，三台一起跑。還原測試紀錄時不重算，先只放當年紀錄，要看再點。
-  function revealed(strategy, restored = false) {
+  // 回到按過「對答案」的圈也不重算，算過的模擬車直接放回來。
+  function revealed(strategy, restored = "") {
     ++sequence; review = strategy;
     if (strategy?.own) {
       const { stops, expected } = strategy.own;
@@ -148,9 +152,10 @@
       if (!own) answer(expected?.position, [["完賽時間", expected && `從這一圈起 ${timeText(expected.simulated_s)}`]]);
       own = { stops, position: expected?.position };
     }
-    if (restored) { wanted.delete("own"); wanted.delete("system"); }
+    const done = stops => restored === "kept" && !!stops && kept.has(JSON.stringify(requestOf(stops, true)));
+    if (restored) for (const [kind, stops] of [["own", own?.stops], ["system", strategy?.system?.stops]]) if (!done(stops)) wanted.delete(kind);
     sources();
-    $("real-strategy").scrollIntoView?.({ block: "nearest" });
+    if (restored !== "kept") $("real-strategy").scrollIntoView?.({ block: "nearest" });
     return draw();
   }
   window.pitwallPlan = {

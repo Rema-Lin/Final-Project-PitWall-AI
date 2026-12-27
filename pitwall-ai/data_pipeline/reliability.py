@@ -12,12 +12,13 @@ from pathlib import Path
 
 REPORT = Path(__file__).resolve().parents[1] / "reports" / "blind" / "blind_test.json"
 FINAL = "final_test_2026.json"  # beside REPORT
+SEASONS = "accuracy_by_season.json"  # beside REPORT
 QUESTIONS = ("rejoin", "rival_pit", "undercut", "race_order")
 STRATEGY_LABEL = "情境比較：盲測沒有勝過猜名次不變"
 TRAINING = "這一年是訓練資料，這裡列的是 2025–2026 的成績。"
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=4)
 def _load(path: str, stamp: int) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
@@ -60,7 +61,7 @@ def reliability(question: str, season: int, *, assumed_pit_loss: bool = False) -
     if data is None:
         return {"question": question, "verdict": "unknown", "label": "尚未盲測", "simple_label": None, "note": None}
     group, scores = _group(data, int(season))
-    score, verdict, notes = scores[question], data["verdicts"][question], []
+    score, verdict, notes, extra = scores[question], data["verdicts"][question], [], {}
     if int(season) <= 2024:
         notes.append(TRAINING)
     if question == "rejoin":
@@ -81,6 +82,7 @@ def reliability(question: str, season: int, *, assumed_pit_loss: bool = False) -
         simple = f"只看胎齡 {score['simple_rule_auc']:.0%} 對"
     elif question == "undercut":
         score = data["pooled"]["undercut"]
+        extra = {"success_rate": score["success_rate"]}
         label, simple = f"盲測 {score['cases']} 次：還沒證明看車距比看平均準", f"2025–2026 實際成功 {score['success_rate']:.0%}"
         notes.append("只算前車 6 圈內也進站的情況。")
     else:
@@ -88,7 +90,22 @@ def reliability(question: str, season: int, *, assumed_pit_loss: bool = False) -
         label = STRATEGY_LABEL if verdict == "no_advantage" else f"情境比較：盲測平均差 {score['system']:.1f} 名"
         simple = f"盲測平均差 {score['system']:.2f} 名，猜名次不變差 {score['simple_rule']:.2f} 名（{score['decisions']} 個決策點）"
     return {"question": question, "verdict": verdict, "group": group, "label": label, "simple_label": simple, "note": "".join(notes) or None,
-            "system": score["system"], "simple_rule": score["simple_rule"], "cases": score["cases"], "report": "reports/blind/BLIND_TEST.md"}
+            "system": score["system"], "simple_rule": score["simple_rule"], "cases": score["cases"], "report": "reports/blind/BLIND_TEST.md", **extra}
+
+
+def confidence(low: int, high: int, *, assumed_pit_loss: bool = False) -> dict | None:
+    """How sure is a rejoin answer? The width of its own range, with how often answers that wide were right in 2025-2026.
+
+    None on a circuit without its own pit loss: a narrow range was not a good sign there.
+    """
+    data = _read(REPORT.with_name(SEASONS))
+    if data is None or assumed_pit_loss:
+        return None
+    covers = high - low + 1
+    level = "高" if covers == 1 else "中" if covers <= 3 else "低"
+    seen = data["sureness"]["2025_2026"][level]
+    return {"level": level, **{k: seen[k] for k in ("stops", "exact", "within_one")},
+            "text": f"把握{level}：測試時像這樣的 {seen['stops']} 次，{seen['exact']:.0%} 完全猜中，{seen['within_one']:.0%} 差 1 名以內"}
 
 
 def observed_frequency(probability: float | None, season: int) -> dict | None:

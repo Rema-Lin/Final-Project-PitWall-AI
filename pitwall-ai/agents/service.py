@@ -44,6 +44,7 @@ SKILLS = {
     "counterfactual-replay": "固定決策截點後模擬替代策略；不讀取未來天氣。",
     "post-race-review": "以歷史決策截點檢視方案；完整賽後真值僅供事後評分。",
     "race-time-optimization": "依目前賽況（含前後車交通）搜尋讓我方預期完賽時間最短的進站圈與輪胎。",
+    "lap-time-forecast": "預測接下來幾圈的單圈時間；沿用目前的胎或換上指定的新胎。",
 }
 
 
@@ -120,8 +121,8 @@ class PitWallService:
             from ml.models import PaceModels
             models = PaceModels(self.root)
         if engine is None:
-            from simulator.engine import StrategyEngine
-            engine = StrategyEngine(store=store, models=models)
+            from simulator.site_limits import SiteEngine
+            engine = SiteEngine(store=store, models=models)
         self.store, self.engine, self.models = store, engine, models
         self._init_lock = RLock()
         self.trace_dir = Path(os.environ.get("PITWALL_TRACE_DIR", self.root / "reports" / "traces"))
@@ -134,7 +135,8 @@ class PitWallService:
         """Multi-car simulator sharing this service's engine; built on first use."""
         if getattr(self, "_field", None) is None:
             from simulator.field import FieldSimulator
-            self._field = FieldSimulator(engine=self.engine)
+            from simulator.site_limits import SiteEngine, SiteFieldEngine
+            self._field = FieldSimulator(engine=SiteFieldEngine(self.engine) if isinstance(self.engine, SiteEngine) else self.engine)
         return self._field
 
     @property
@@ -174,9 +176,12 @@ class PitWallService:
         return self._blind_review
 
     def _outlook(self, params: dict) -> dict:
-        from data_pipeline.reliability import observed_frequency, reliability
+        from data_pipeline.reliability import confidence, observed_frequency, reliability
         data, season = self.short_term.outlook(**params), _season(params["session_id"])
-        data["reliability"] = {"rejoin": reliability("rejoin", season, assumed_pit_loss=data["pit_loss_source"] == "assumed_23_s"),
+        rejoin, assumed = data["rejoin"], data["pit_loss_source"] == "assumed_23_s"
+        if rejoin["available"]:
+            rejoin["confidence"] = confidence(rejoin["low"], rejoin["high"], assumed_pit_loss=assumed)
+        data["reliability"] = {"rejoin": reliability("rejoin", season, assumed_pit_loss=assumed),
                                "rival_pit": reliability("rival_pit", season), "undercut": reliability("undercut", season)}
         for side in ("ahead", "behind"):
             car = data["rival_stops"].get(side)

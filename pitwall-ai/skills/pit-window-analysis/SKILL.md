@@ -1,17 +1,33 @@
 ---
 name: pit-window-analysis
-description: 在明確的歷史決策截點比較合法進站候選。
+description: 現在進站會排第幾、該不該進站，以及比較早一圈或晚一圈。
 ---
 
-輸入：session_id、driver、as_of_lap；選用已註明的固定情境。
+輸入：session_id、driver、as_of_lap。
 
-1. 查詢 get_race_state 與 get_stint_history，確認資料截止圈、目前旗號與 strategy_mode（validated_dry 或實驗性外推）。
-2. 以 compare_strategies 列舉 0、1、2 次未來進站，計入已用配方。
-3. 使用相同固定當前天氣、近期 pace 與額外進站損失比較候選。
-4. 檢查模型校正誤差、外推範圍、敏感度及資料品質；差距太小則明示不足以排序。需要量化不確定性時用 run_monte_carlo（同樣參數），以 probability_best_faster_than_second 與 P5–P95 說明，機率不是勝率。
-5. 回答必須包含 plan_id、數值欄位、秒數單位及 evidence trace_id，並通過程式審查。
-   若明確要全場交通或隨機事件的不確定性，改用 run_field_monte_carlo，避免把單車區間當成全場結果。差值直接引用工具欄位，不自行相減。
+## 計算步驟
 
-停止條件：狀態缺失、規則未支援、無合法策略、工具失敗或證據不符。不得編造數字。
+1. 目前輪胎、胎齡、旗號和 strategy_mode 已經查過就不要重查。
+2. 問「現在進站」（會排第幾、會不會卡在車後、對手會不會進站、先進站能不能超過前車）時用 short_term_outlook。
+3. 問「該不該進站」時，同一次一起呼叫 short_term_outlook 和 compare_strategies。
+4. 只比較換法、沒有問現在進站時，用 compare_strategies。
+5. 使用者要機率、區間或 Monte Carlo 時才用 run_monte_carlo；提到其他車時改用 run_field_monte_carlo。
 
-限制與規則參考：[共同規則](../references/rules.md)。由 Agent 依技能目錄選用後才載入；Skills 的成效以 C1–C4 評估報告為準，不由本文件宣稱。
+工具說不能預測或失敗時就停止，不改參數硬算。
+
+## 寫答案
+
+- 有問現在進站：先寫進站後大約第幾名和把握高低，再寫早一圈或晚一圈差幾秒。
+- 工具說不能預測名次（下雨、安全車、紅旗）時寫出原因，不要自己猜名次。
+- 使用者問的圈數不在工具列出的換法裡，就說這次沒有算到那一圈。
+- 沒問到的對手進站機率和先進站成功率不用寫。
+
+## 檢查重點
+
+- 進站後的名次是出站時的預測，不是完賽名次；把握的百分比是測試時猜中的比例，不是這一次的機率。
+- 沒有替使用者決定該不該進站；ranking_status 不是 clear 時有說分不出哪個快。
+- 胎齡只核對答案和 tyre_age 是否一樣。tyre_age 比這一段跑過的圈數多不是錯誤，因為換上的可能是用過的胎。
+
+## 參考
+
+[共同規則](../references/rules.md)

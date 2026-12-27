@@ -24,7 +24,9 @@ import pandas as pd
 from data_pipeline.classification import announced_laps
 from data_pipeline.store import RaceStore
 from data_pipeline.tracks import track_key
-from ml.short_term import FIT_SEASONS, field_at, fit, fixed_loss_position, lap_features, pit_loss, race_data
+from data_pipeline.strategy_scope import event_rule
+from ml.short_term import (FIT_SEASONS, PIT_HORIZON, arrivals, field_at, fit, fixed_loss_position, lap_features, pit_loss, race_data,
+                           rejoin_distribution)
 from scripts.blind_backtest import OUT, ROOT, WORKERS, compare, protocol, score_short_term
 from scripts.estimate_pit_loss import stop_losses
 import simulator.short_term as served
@@ -32,6 +34,10 @@ import simulator.short_term as served
 CIRCUIT, CIRCUIT_NAME = "hungary", "匈牙利"
 FIXED_SECONDS = range(17, 27)
 SHUFFLES = 200
+SURE = (("高", 1, 1), ("中", 2, 3), ("低", 4, 99))  # how many positions the system's 80% range covers
+# What the answer looks at, one more thing per row. The last row swaps the machine-learning part for a plain table.
+STEPS = (("own_loss", "現在的車距，加上這條賽道的進站損失"), ("with_pace", "再加上每台車最近的速度"), ("with_errors", "再加上過去推算會差多少"),
+         ("position", "**再加上對手也可能進站（系統）**"), ("table_stops", "對手進站改用胎齡表，不用機器學習"))
 _held: dict = {}  # season -> (model fitted without it, pit losses measured without it)
 
 
@@ -75,7 +81,8 @@ def answer_race(meta: dict) -> dict:
     try:
         race = score_short_term(ROOT, meta)
         store = RaceStore(ROOT)
-        loss_s, _ = served.ShortTerm(store, ROOT).loss(meta["race"])
+        engine = served.ShortTerm(store, ROOT)
+        loss_s, _ = engine.loss(meta["race"])
     finally:
         served.ShortTerm = original
     features, stops = lap_features(store.laps(meta["session_id"]), announced_laps(meta, ROOT)), []
@@ -84,9 +91,15 @@ def answer_race(meta: dict) -> dict:
             continue
         me, rivals = field_at(features, case["driver"], case["lap"])
         assert fixed_loss_position(me, rivals) == case["simple"]
+        model, limit = engine.model, event_rule(meta).get("max_tyre_age")
+        table, (mine, arrive) = model.tables["rejoin"], arrivals(me, rivals, loss_s, model.tables["rejoin"]["out_lap_share"])
+        answered = lambda chance: rejoin_distribution(me, rivals, loss_s, table, chance)["position"]
+        assert answered(np.nan_to_num(model.stop_probability(rivals, 1, limit)) if len(rivals) else None) == case["position"]
+        next_lap = 1 - (1 - np.clip(model.tyre_age_rule(rivals), 0, .99)) ** (1 / PIT_HORIZON)  # the table covers five laps
         stops.append({"session_id": meta["session_id"], "season": meta["season"], "track": meta["track"],
-                      **{k: case[k] for k in ("driver", "lap", "actual", "position", "simple")},
-                      "now": 1 + int(rivals["lap"].ge(int(me["lap"])).sum()), "own_loss": fixed_loss_position(me, rivals, loss_s),
+                      **{k: case[k] for k in ("driver", "lap", "actual", "position", "low", "high", "simple")},
+                      "with_pace": 1 + int((arrive < mine).sum()), "with_errors": answered(None), "table_stops": answered(next_lap),
+                      "own_pit_loss": race["own_pit_loss"], "now": 1 + int(rivals["lap"].ge(int(me["lap"])).sum()), "own_loss": fixed_loss_position(me, rivals, loss_s),
                       **{f"fixed_{s}": fixed_loss_position(me, rivals, float(s)) for s in FIXED_SECONDS}})
     return {"session_id": meta["session_id"], "stops": stops}
 
@@ -127,6 +140,13 @@ def check_against_blind_test(stops: pd.DataFrame) -> dict:
     return {"races_compared": len(reported), "different": different}
 
 
+def by_sureness(stops: pd.DataFrame) -> dict:
+    """Grouped only by how wide the system's own range is, which is known before the stop."""
+    width = stops["high"] - stops["low"] + 1
+    groups = {level: stops.loc[width.between(low, high)] for level, low, high in SURE}
+    return {level: {"stops": len(g), "share": round(len(g) / len(stops), 4), **summary(g, "position")} for level, g in groups.items() if len(g)}
+
+
 def score(stops: pd.DataFrame, statistics: dict) -> dict:
     fitted, recent, circuit = (stops.loc[keep].copy() for keep in (stops["season"].isin(FIT_SEASONS), ~stops["season"].isin(FIT_SEASONS), stops["track"].eq(CIRCUIT)))
     # Both rules below are chosen on 2022-2024, then judged on 2025-2026.
@@ -139,6 +159,9 @@ def score(stops: pd.DataFrame, statistics: dict) -> dict:
     tracks = stops.groupby(stops["track"].replace("barcelona", "spain"))[["position", "simple", "actual"]].apply(lambda g: (g["position"] - g["actual"]).abs().mean() - (g["simple"] - g["actual"]).abs().mean())
     return {"all_seasons": {**total(stops), "by_season": by_year(stops), "circuits": len(tracks), "circuits_better": int(tracks.lt(0).sum())},
             "circuit": {"track": CIRCUIT, **total(circuit), "by_season": by_year(circuit)},
+            "sureness": {"2025_2026": by_sureness(recent), "2022_2024": by_sureness(fitted),
+                         "no_own_pit_loss": by_sureness(recent.loc[~recent["own_pit_loss"].astype(bool)])},
+            "steps_2025_2026": {column: summary(recent, column) for column, _ in STEPS},
             "luck_2025_2026": {"stops": len(recent), "races": recent["session_id"].nunique(), "best_fixed_seconds": best, "typical_places_lost": lost,
                                "system": summary(recent, "position"), "shuffled": shuffled(recent, statistics["seed"]),
                                "lose_typical_places": against(recent, "lose", statistics), "fixed_23_s": against(recent, "simple", statistics),
@@ -152,6 +175,11 @@ def markdown(report: dict) -> str:
     head = ["| 年 | 次數 | 系統 | 簡單規則 | 完全猜中 | 差 1 名以內 |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
     versus = lambda r: f"{r['races_better']}／{r['races_worse']}／{r['races_tied']} | {r['difference_95'][0]:+.2f}～{r['difference_95'][1]:+.2f}"
     guess = lambda name, r: f"| {name} | {r['mean_error']:.2f} | {r['exact']:.0%} | " + (f"{r['within_one']:.0%} | {versus(r)} |" if "races_better" in r else f"{format(r['within_one'], '.0%') if 'within_one' in r else '—'} | — | — |")
+    recent, fitted, steps = report["sureness"]["2025_2026"], report["sureness"]["2022_2024"], report["steps_2025_2026"]
+    new = report["sureness"]["no_own_pit_loss"]["高"]
+    covers = {1: "1 個名次", 2: "2–3 個名次", 4: "4 個以上"}
+    cells = lambda g: f"{g['stops']}（{g['share']:.0%}） | {g['exact']:.0%} | {g['within_one']:.0%}"
+    sure_rows = [f"| {level} | {covers[low]} | {cells(recent[level])} | {cells(fitted[level])} |" for level, low, _ in SURE]
     return "\n".join([
         "# 五個賽季的準確度，和是不是運氣", "", "由 `python -m scripts.accuracy_by_season` 產生。題目是「現在進站，出站後排第幾」，數字是平均差幾名，越小越好。", "",
         "2022–2024 年：先拿掉那一季的資料重新訓練，再回答那一季。2025–2026 年：用現在的模型。簡單規則是車距加固定 23 秒。", "",
@@ -164,6 +192,14 @@ def markdown(report: dict) -> str:
         guess("簡單規則（23 秒）", luck["fixed_23_s"]), guess("每條賽道用自己的進站損失", luck["circuit_pit_loss"]),
         guess(f"最好的固定秒數（{luck['best_fixed_seconds']} 秒）", luck["best_fixed"]), guess("**系統**", luck["system"]), "",
         f"如果系統和最好的固定秒數其實一樣準，出現這種場數差距的機會是 {luck['best_fixed']['chance_if_equal']:.2%}。", "",
+        "## 系統知道自己有沒有把握嗎", "", "系統除了名次，也會給一個範圍（它認為八成的機會落在裡面）。只看範圍有多寬來分組，這在進站前就知道。", "",
+        "| 把握 | 範圍 | 2025–2026 次數 | 完全猜中 | 差 1 名以內 | 2022–2024 次數 | 完全猜中 | 差 1 名以內 |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |", *sure_rows, "",
+        "這個分法是看過成績後才想到的，但兩段年份分開算，趨勢一樣。", "",
+        f"系統沒有進站資料的賽道不適用：範圍只有 1 個名次的 {new['stops']} 次，只猜中 {new['exact']:.0%}。所以網站在這些賽道不顯示把握。", "",
+        "## 每多看一樣東西，準多少", "", f"2025–2026 年，{luck['stops']} 次進站。", "",
+        "| 看什麼 | 平均差幾名 | 完全猜中 | 差 1 名以內 |", "| --- | ---: | ---: | ---: |",
+        *[f"| {name} | {steps[column]['mean_error']:.2f} | {steps[column]['exact']:.0%} | {steps[column]['within_one']:.0%} |" for column, name in STEPS], "",
+        "機器學習只負責猜對手會不會進站。換成簡單的胎齡表，成績幾乎一樣，所以進步主要來自把這些因素一起算進去，不是機器學習本身。", "",
         "## 限制", "", *[f"- {note}" for note in report["notes"]], ""])
 
 

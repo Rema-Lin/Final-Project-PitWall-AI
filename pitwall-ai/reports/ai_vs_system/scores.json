@@ -1,0 +1,85 @@
+{
+ "stops": 124,
+ "races": 43,
+ "ways": {
+  "alone": {
+   "answered": 9,
+   "no_position": 115,
+   "mean_error": 4.6667,
+   "exact": 0.0,
+   "within_one": 0.2222,
+   "tool_on_the_same_stops": 0.4444,
+   "tool_minus_this_95": [
+    -6.625,
+    -2.25
+   ],
+   "median_s": 1.1
+  },
+  "with_data": {
+   "answered": 123,
+   "no_position": 1,
+   "mean_error": 3.0407,
+   "exact": 0.1789,
+   "within_one": 0.3984,
+   "tool_on_the_same_stops": 0.7398,
+   "tool_minus_this_95": [
+    -2.8943,
+    -1.7213
+   ],
+   "median_s": 2.7
+  },
+  "website": {
+   "answered": 124,
+   "no_position": 0,
+   "mean_error": 0.7419,
+   "exact": 0.5565,
+   "within_one": 0.8226,
+   "tool_on_the_same_stops": 0.7419,
+   "tool_minus_this_95": [
+    0.0,
+    0.0
+   ],
+   "median_s": 9.1
+  },
+  "position": {
+   "answered": 124,
+   "no_position": 0,
+   "mean_error": 0.7419,
+   "exact": 0.5565,
+   "within_one": 0.8226,
+   "tool_on_the_same_stops": 0.7419,
+   "tool_minus_this_95": [
+    0.0,
+    0.0
+   ]
+  },
+  "fixed_18": {
+   "answered": 124,
+   "no_position": 0,
+   "mean_error": 0.8952,
+   "exact": 0.4919,
+   "within_one": 0.75,
+   "tool_on_the_same_stops": 0.7419,
+   "tool_minus_this_95": [
+    -0.3226,
+    0.0159
+   ]
+  },
+  "simple": {
+   "answered": 124,
+   "no_position": 0,
+   "mean_error": 1.25,
+   "exact": 0.3952,
+   "within_one": 0.6613,
+   "tool_on_the_same_stops": 0.7419,
+   "tool_minus_this_95": [
+    -0.7333,
+    -0.2903
+   ]
+  }
+ },
+ "website": {
+  "same_as_tool": 124,
+  "fixed_format": 0
+ }
+}

@@ -99,7 +99,7 @@
   }
 
   function addStep(e) {
-    if (e.event === "queued") { showNote(`等待中：${e.who ? `${e.who} 正在使用，` : ""}前面還有 ${e.ahead} 個`); return; }
+    if (e.event === "queued") { showNote(`等待中：${e.who ? `${e.who}正在使用，` : ""}前面還有 ${e.ahead} 個`); return; }
     showNote();
     window.pitwallFlow?.step(e);
     trackKit(e);
@@ -259,8 +259,9 @@
   }
 
   // 範例問題：固定 9 題，都用真的模型問過。每次打開網頁隨機出 3 題，不和上次重複。
-  const EXAMPLES = ["現在該進站嗎？", "什麼時候進站最好？", "現在輪胎用了幾圈？", "到目前為止換過幾次胎？", "考慮其他車，怎麼換胎最快？",
-    "只看我方，比較幾種換胎辦法", "用中性胎預測接下來 5 圈的圈速", "現在進站換哪一種胎比較快？", "用 Monte Carlo 比較進站策略穩不穩"];
+  // 前五題是拿當年結果測試過的短期問題。
+  const EXAMPLES = ["現在進站會排第幾？", "現在該進站嗎？", "前後的對手快要進站了嗎？", "先進站能不能超過前車？", "現在進站會不會卡在車後？", "考慮其他車，怎麼換胎最快？",
+    "現在輪胎用了幾圈？", "用中性胎預測接下來 5 圈的圈速", "到目前為止換過幾次胎？"];
   function pickExamples() {
     const key = "pitwall-chat-examples";
     let last = [];

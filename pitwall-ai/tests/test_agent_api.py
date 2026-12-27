@@ -29,9 +29,9 @@ def scripted(mcp):
 
 
 def author_from_last(text_for, field):
-    """The Supervisor's written answer: one sentence from the newest evidence, with its citation."""
+    """The Supervisor's written answer: one sentence from the newest evidence that has the field, with its citation."""
     def step(messages):
-        view = payload_of(messages[-1])["evidence"][-1]
+        view = next(e for e in reversed(payload_of(messages[-1])["evidence"]) if field in e["facts"])
         return json.dumps({"summary_zh": text_for(view["facts"]), "citations": [f"{view['ref']}.{field}"]}, ensure_ascii=False)
     return step
 
@@ -91,7 +91,7 @@ def test_websocket_streams_steps_before_result(scripted):
     kinds = [e["event"] for e in stepped]
     assert kinds.index("tool_started") < kinds.index("tool_completed") and kinds.index("model_started") < kinds.index("model_completed")
     assert {e["analysis_id"] for e in stepped} == {"ws-analysis-1"} and {e["context_version"] for e in stepped} == {"v9"}
-    assert [e["tool"] for e in stepped if e["event"] == "tool_completed"] == ["get_race_state", "compare_strategies"]
+    assert [e["tool"] for e in stepped if e["event"] == "tool_completed"] == ["get_race_state", "compare_strategies", "short_term_outlook"]
 
 
 def test_without_a_model_key_the_ai_says_so(monkeypatch, mcp):

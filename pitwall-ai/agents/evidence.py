@@ -21,6 +21,44 @@ def _pick(source: dict, keys) -> dict:
     return {k: source[k] for k in keys if k in source and source[k] is not None}
 
 
+RIVAL_STATUS = {"in_pit": "這一圈正在進站", "too_late": "剩餘圈數太少，不預測", "unknown_tyre": "缺少輪胎資料", "not_asked": "這一圈不適用"}
+
+
+def _outlook_view(data: dict, facts: dict, units: dict, semantics: dict) -> None:
+    """The three short-term answers. Refusals carry a reason and no number."""
+    rejoin, stops, undercut = data["rejoin"], data["rival_stops"], data["undercut"]
+    why = lambda part: str(part.get("reason_text") or "這一圈不適用").rstrip("。").replace("：這三題只適用乾地", "，路面乾的時候才能預測").replace("不估", "無法預測")
+    if rejoin["available"]:
+        facts["rejoin"] = _pick(rejoin, ["position_now", "position", "low", "high", "places_lost", "pit_lap", "traffic_probability"])
+        # Named apart from the cars around us now: a reviewer once took them for the same car.
+        facts["rejoin"].update({f"after_stop_{k}": rejoin[k] for k in ("car_ahead", "gap_ahead_s", "car_behind", "gap_behind_s") if rejoin.get(k) is not None})
+        sure = rejoin.get("confidence")
+        facts["confidence"] = _pick(sure, ["level", "stops", "exact", "within_one"]) if sure else "這條賽道沒有進站資料，不評把握"
+    else:
+        facts["rejoin"] = why(rejoin)
+    if stops["available"]:
+        facts["rival_stops"] = {side: ({"driver": car["driver"], "probability": car["probability"]} if car["status"] == "ok" else
+                                       {"driver": car["driver"], "status": RIVAL_STATUS.get(car["status"], "不適用")}) if car else "沒有車"
+                                for side, car in (("front_car_now", stops["ahead"]), ("rear_car_now", stops["behind"]))}
+        facts["rival_stops"]["within_laps"] = stops["horizon_laps"]
+    else:
+        facts["rival_stops"] = why(stops)
+    attack = undercut["attack"]
+    if attack:
+        facts["undercut"] = {"front_car_now": attack["driver"], "gap_now_s": attack["gap_s"]}
+        average = data.get("reliability", {}).get("undercut", {}).get("success_rate")
+        if average is not None:
+            facts["undercut"]["average_success_rate"] = average
+    else:
+        facts["undercut"] = why(undercut) if undercut.get("reason_text") else "前車離太遠或條件不符"
+    units.update({"rejoin": "position_and_s", "confidence": "fraction_0_1", "rival_stops": "fraction_0_1", "undercut": "s_and_fraction_0_1"})
+    semantics.update({
+        "rejoin": "跑完 pit_lap 那一圈就進站，出站圈跑完時的預測名次 position；low–high 是可能範圍；traffic_probability 是出站後卡在別台車後面的機會；after_stop 開頭的是出站後前後的車，不是現在的前後車。這是預測，不是真實結果，也不是完賽名次",
+        "confidence": "把握高低，看可能範圍有多窄；exact 是測試時這種情況完全猜中的比例，within_one 是差 1 名以內的比例",
+        "rival_stops": "front_car_now 是現在賽道上的前車、rear_car_now 是後車；probability 是接下來 within_laps 圈內會進站的機會",
+        "undercut": "先進站超過現在的前車 front_car_now：gap_now_s 是我方落後它幾秒；average_success_rate 是 2025–2026 年所有這樣做的平均成功率，不分車距，不是這一次的機率"})
+
+
 def normalize(output: dict) -> dict:
     """Small evidence view with explicit unit and time-point semantics."""
     data = output.get("data") if isinstance(output.get("data"), dict) else {}
@@ -99,6 +137,8 @@ def normalize(output: dict) -> dict:
                           "best_plan_vs_second_plan_s": "同一台車的最快方案比次快方案少用幾秒，不是與第二名車手的車距",
                           "ranking_status": "insufficient_evidence=差距小於模型誤差，不足以明確排序",
                           "historical_improvement_verified": "false=尚未驗證真的優於當年，不是驗證失敗"})
+    elif tool == "short_term_outlook":
+        _outlook_view(data, facts, units, semantics)
     elif tool in ("run_monte_carlo", "run_field_monte_carlo"):
         field_mc = tool == "run_field_monte_carlo"
         candidates = data.get("candidates") or []
@@ -167,8 +207,10 @@ def normalize(output: dict) -> dict:
         semantics.update({"race_time_from_cutoff_s": "從決策圈到完賽、含交通損失的模擬時間，不是真實結果",
                           "sc_bunching_s": "安全車收攏車距造成的時間差；工具已計算，負數代表模擬時間縮短，不要自行相減",
                           "gap_ahead_s": "模擬完賽時與前車的時間差，不是出站時的車距",
-                          "position": "模擬完賽參考名次，不是歷史名次或發車位",
-                          "base_second_best_gap_s": "基準參數下與次佳方案的差距，不可代替所有敏感度情境",
+                          "position": "模擬完賽的參考名次，測試時沒有比直接猜「名次不變」準，只能當參考；不是歷史名次或發車位",
+                          "base_second_best_gap_s": "最快方案比次快方案少用幾秒；說「比次快方案快幾秒」時只能用這個欄位",
+                          "saving_vs_time_best_s": "比「不考慮其他車時最快的方案」少用幾秒，不是和次快方案的差距",
+                          "delta_vs_time_best_s": "和「不考慮其他車時最快的方案」差幾秒，不是和次快方案的差距",
                           "minimum_sensitivity_margin_s": "所列敏感度情境中，最快方案比次佳方案少用秒數的最小值，不是車距",
                           "mode": "hindsight_review 使用對手之後的實際資料，只能賽後檢討；decision_time 才是當時可得資訊",
                           "field_complete": "false=部分車輛狀態未知而被排除，名次與交通為條件式比較",
@@ -232,6 +274,26 @@ def affirmative_claim(text: str, pattern: str) -> bool:
     return False
 
 
+THOUSANDS = re.compile(r"(?<=\d)[,，](?=\d{3}(?!\d))")  # 3,617 is one number
+SECOND_PLAN = re.compile(r"次[快佳]|第二(?:快|佳)|第\s*[二2]\s*名的?\s*(?:方案|策略)")
+
+
+def wrong_second_gap(text: str, evidence: list[dict]) -> str | None:
+    """The whole-field search gives two gaps: to the second-best plan, and to the plan that ignores other cars. They were mixed up."""
+    for facts in (item["facts"] for item in evidence):
+        right, other = facts.get("base_second_best_gap_s"), facts.get("saving_vs_time_best_s")
+        if right is None or other is None:
+            continue
+        for clause in re.split(r"[。；;，,\n]", THOUSANDS.sub("", text)):
+            if SECOND_PLAN.search(clause):
+                for token in re.findall(r"(\d+(?:\.\d+)?)\s*秒", clause):
+                    near = lambda known: abs(float(token) - abs(known)) <= 0.5 * 10 ** -len(token.partition(".")[2]) + 1e-9
+                    if near(other) and not near(right):
+                        return (f"{token} 秒不是和次快方案的差距，是和「不考慮其他車時最快的方案」的差距；和次快方案的差距是 base_second_best_gap_s＝{right} 秒，"
+                                "請改寫這個數字並引用該欄位，或刪去這句")
+    return None
+
+
 def ungrounded_numbers(text: str, evidence: list[dict], question: str = "") -> list[str]:
     """Numbers written in the answer that no cited evidence, context or the question contains."""
     allowed: list[float] = []
@@ -240,7 +302,7 @@ def ungrounded_numbers(text: str, evidence: list[dict], question: str = "") -> l
         _numbers([item.get("as_of_lap"), item.get("session_id")], allowed)
     _numbers(question, allowed)
     missing = []
-    for token, percent in re.findall(r"(?<![A-Za-z0-9_.\-])(-?\d+(?:\.\d+)?)\s*(%|％)?", text or ""):
+    for token, percent in re.findall(r"(?<![A-Za-z0-9_.\-])(-?\d+(?:\.\d+)?)\s*(%|％)?", THOUSANDS.sub("", text or "")):
         decimals = len(token.split(".")[1]) if "." in token else 0
         tolerance = 0.5 * 10 ** -decimals + 1e-9
         value = float(token)
@@ -321,11 +383,16 @@ def validate_answer(answer: Any, evidence: list[dict], question: str = "") -> li
         if loose:
             add("ungrounded_number", "說明中的數字沒有工具來源：" + "、".join(loose[:6])
                 + number_advice(loose[:6], numeric_sources, evidence, question))
+        mixed_up = wrong_second_gap(summary, evidence)
+        if mixed_up:
+            add("value_mismatch", mixed_up)
         if any(e["facts"].get("mode") == "hindsight_review" for e in cited) and not affirmative_claim(summary, r"賽後|事後|hindsight"):
             add("hindsight_not_disclosed", "引用賽後檢討（使用對手之後的實際資料）時，說明必須明講是事後資訊")
         if not any(e["facts"].get("mode") == "hindsight_review" for e in cited) and affirmative_claim(
                 summary, r"賽後(?:檢討|回顧|分析)?|事後(?:資訊|檢討|回顧|分析)|hindsight"):
             add("hindsight_mode_mismatch", "本次沒有賽後檢討工具證據，不得把當下決策說成賽後檢討")
+        if re.search(r"[一二三四五六七八九]成(?!為|績|功|本|立|員)", summary):
+            add("ungrounded_number", "比例要寫成百分比（例如 53%），程式才能和工具結果核對；不要寫「五成」")
         if re.search(r"胎齡[^。，]{0,6}\d+\s*年|\d+\s*年的?輪胎", summary):
             add("unit_error", "胎齡單位是圈，不是年")
         if any("秒" in clause and re.search(SECOND_CAR, clause) for clause in re.split(r"[。；;，,\n]", summary)):
@@ -355,12 +422,40 @@ def _stops_text(stops: list[dict]) -> str:
     return "、".join(f"跑完第 {s['lap']} 圈換{TYRE_ZH.get(s['compound'], s['compound'])}" for s in stops) or "不再進站"
 
 
+SIMULATIONS = ("run_monte_carlo", "run_field_monte_carlo", "optimize_race_time", "simulate_field", "compare_strategies", "simulate_strategy")
+
+
+def outlook_text(f: dict) -> str:
+    """The short-term answers in words; each number is one the tool gave."""
+    r, sure, rivals, undercut = f["rejoin"], f.get("confidence"), f["rival_stops"], f["undercut"]
+    if isinstance(r, str):
+        return f"現在進站會排第幾，這一圈不能預測：{r}。"
+    text = f"現在進站，大約會排第 {r['position']} 名（現在第 {r['position_now']} 名"
+    text += f"，可能範圍第 {r['low']}–{r['high']} 名）。" if r["low"] != r["high"] else "）。"
+    if isinstance(sure, dict):
+        text += f"把握{sure['level']}：測試時這種情況完全猜中 {sure['exact']:.0%}，差 1 名以內 {sure['within_one']:.0%}。"
+    if r["traffic_probability"] >= .5:
+        text += f"出站後卡在別台車後面的機會是 {r['traffic_probability']:.0%}。"
+    if isinstance(rivals, dict):
+        said = [f"{name} {car['driver']} {car['probability']:.0%}" for name, car in (("前車", rivals["front_car_now"]), ("後車", rivals["rear_car_now"])) if isinstance(car, dict) and "probability" in car]
+        if said:
+            text += f"{rivals['within_laps']} 圈內會進站的機會：{'、'.join(said)}。"
+    if isinstance(undercut, dict) and "average_success_rate" in undercut:
+        text += f"先進站超過前車，過去比賽平均 {undercut['average_success_rate']:.0%} 成功。"
+    return text
+
+
 def template_answer(evidence: list[dict]) -> dict | None:
     """Deterministic Traditional-Chinese answer built only from verified evidence values."""
     if not evidence:
         return None
-    primary = next((e for e in reversed(evidence) if e["ok"] and e["tool"] in
-                    ("run_monte_carlo", "run_field_monte_carlo", "optimize_race_time", "simulate_field", "compare_strategies", "simulate_strategy")), None)
+    outlook = next((e for e in reversed(evidence) if e["ok"] and e["tool"] == "short_term_outlook"), None)
+    if outlook:
+        answer = {"summary_zh": outlook_text(outlook["facts"]),
+                  "facts": [{"trace_id": outlook["trace_id"], "field": k, "value": v, "unit": outlook["units"].get(k, "not_applicable")} for k, v in outlook["facts"].items()]}
+        rest = template_answer([e for e in evidence if e["ok"] and e["tool"] in SIMULATIONS])
+        return {"summary_zh": answer["summary_zh"] + rest["summary_zh"], "facts": answer["facts"] + rest["facts"]} if rest else answer
+    primary = next((e for e in reversed(evidence) if e["ok"] and e["tool"] in SIMULATIONS), None)
     primary = primary or next((e for e in reversed(evidence) if e["ok"]), None) or evidence[-1]
     f, units = primary["facts"], primary["units"]
     if not f:
@@ -380,7 +475,7 @@ def template_answer(evidence: list[dict]) -> dict | None:
         text = f"工具沒有完成這次查詢（{f['error_code']}）：{f['error_message']} 因此沒有可引用的策略數字。"
     elif primary["tool"] in ("optimize_race_time", "simulate_field"):
         use("stops"); use("race_time_from_cutoff_s")
-        text = f"含全場交通的模擬：{_stops_text(f.get('stops', []))}，從決策圈到完賽約 {f['race_time_from_cutoff_s']} 秒"
+        text = f"含全場交通的模擬：{_stops_text(f.get('stops', []))}，從決策圈到完賽約 {f['race_time_from_cutoff_s']:.1f} 秒"
         if use("traffic_loss_s"):
             text += f"，其中交通損失 {f['traffic_loss_s']} 秒"
         text += "。"
@@ -419,7 +514,7 @@ def template_answer(evidence: list[dict]) -> dict | None:
         text += "抽樣不含安全車、事故、天氣與交通。"
     elif primary["tool"] in ("compare_strategies", "simulate_strategy", "render_scenario") and "remaining_time_s" in f:
         use("stops"); use("remaining_time_s")
-        text = f"單車模擬（不含交通）：{_stops_text(f.get('stops', []))}，預估剩餘時間 {f['remaining_time_s']} 秒。"
+        text = f"單車模擬（不含交通）：{_stops_text(f.get('stops', []))}，預估剩餘時間 {f['remaining_time_s']:.1f} 秒。"
         if f.get("ranking_status") == "insufficient_evidence":
             use("ranking_status")
             text += "候選之間的差距小於模型誤差，不足以明確排序。"
@@ -432,7 +527,7 @@ def template_answer(evidence: list[dict]) -> dict | None:
         text += "。"
     elif primary["tool"] == "get_stint_history":
         use("stint_count")
-        text = f"截至決策圈共觀測到 {f['stint_count']} 段 stint；不含之後的進站。"
+        text = f"截至決策圈共用過 {f['stint_count']} 套胎；不含之後的進站。"
     elif primary["tool"] == "predict_lap_times":
         use("horizon")
         text = f"模型預測了接下來 {f['horizon']} 圈的單圈時間；這是預測值，不是實際圈速。"

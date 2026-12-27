@@ -15,12 +15,12 @@ drives the page and writes screenshots plus reports/ui_check/ui_check.json:
    must not appear under the newly selected race;
 7. every race, dry, wet or 2026, shows the blind-test label on the random-simulation panel;
 8. both side panels can be dragged wider on every tab, without breaking the page layout;
-9. the last tests are listed under 測試紀錄 with who, when and how long, running buttons count the seconds,
+9. the last tests are listed under 測試紀錄, for the admin only, with who, when and how long, running buttons count the seconds,
    and opening a record from another race brings back exactly what was on the screen;
 10. the login page comes first, and logging out returns to it;
 11. your own plan is simulated, compared with the system and the real plan, and all three cars run together on the 3D
     track, each with its live gap; buttons add or remove a car;
-12. a second person cannot calculate while the first one is testing, and is told who that is.
+12. a second person cannot calculate while the first one is testing, and is told that the admin is testing.
 
     python -m scripts.ui_check [--trace reports/traces/agent-....json]
 """
@@ -205,7 +205,7 @@ def check_one_at_a_time(url: str, account: dict) -> dict:
             result[button] = {"message": other.js("document.querySelector('#notice').textContent"), "can_retry": other.js(f"!document.querySelector('{button}').disabled")}
         other.click("[data-panel=trust]")
         other.screenshot(OUT / "09_someone_is_testing.png")
-        result["records_added"] = other.js("fetch('/api/records').then(r => r.json()).then(r => r.records.filter(x => x.user === 'Second').length)")
+        result["records_hidden"] = other.js("fetch('/api/records').then(r => r.status === 403 && document.querySelector('#records-open').hidden)")
     return result
 
 
@@ -350,6 +350,7 @@ def main(trace_path: str | None = None) -> dict:
             checks["restored_records"] = check_restore(browser, shown)
             browser.js("fetch('/api/me').then(r => r.status)")  # Tester is still here
             checks["one_at_a_time"] = check_one_at_a_time(url, account)
+            checks["one_at_a_time"]["records_added"] = browser.js("fetch('/api/records').then(r => r.json()).then(r => r.records.filter(x => x.user === 'Second').length)")
             checks["side_panels"] = check_side_panels(browser)
             checks["stale_response"] = check_stale_response(browser)
             checks["whole_race_label"] = [check_whole_race_label(browser, session_id) for session_id in ("2025_bahrain_R", "2025_australia_R", "2026_saopaulo_R")]
@@ -434,7 +435,7 @@ def main(trace_path: str | None = None) -> dict:
     if records["kinds"] != ["只看我方", "全場比賽", "對答案", "對答案"] or not records["fits"] or not records["timed"] or not records["signed"] or not all("秒" in text for text in records["running"]):
         problems.append(f"test records: {records}")
     refused = {k: v for k, v in checks["one_at_a_time"].items() if k.startswith("#")}
-    if checks["one_at_a_time"]["records_added"] or not all("Tester 正在測試" in x["message"] and x["can_retry"] for x in refused.values()):
+    if checks["one_at_a_time"]["records_added"] or not checks["one_at_a_time"]["records_hidden"] or not all("管理員正在測試" in x["message"] and x["can_retry"] for x in refused.values()):
         problems.append(f"second person: {checks['one_at_a_time']}")
     for kind, restored in checks["restored_records"].items():
         if not restored["same"] or not restored["visible"] or "已還原：Tester" not in restored["message"]:

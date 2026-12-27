@@ -47,7 +47,7 @@
 
 沒有下載速度、油門或煞車資料。車輛位置只在校正 3D 賽道的方向、起跑線和高低起伏時線上讀取，原始資料不存進專案，也不進模型。
 
-### 天氣資料來源（計時塔的「下雨」「賽道濕」標示）
+### 天氣資料來源（計時塔的「Rain」「Wet Track」標示）
 
 天氣是**真實歷史紀錄**，不是推測，也不是天氣預報網站的資料：
 
@@ -57,7 +57,7 @@
 | 怎麼拿到 | 2022 巴林：FastF1 `session.weather_data`；其餘 112 場：同一份資料的 TracingInsights 公開封存，每場的 `Race/weather.json`（欄位 `wT` 時間、`wAT` 氣溫、`wTT` 賽道溫度、`wR` 下雨），例如 `https://raw.githubusercontent.com/TracingInsights-Archive/2024/main/S%C3%A3o%20Paulo%20Grand%20Prix/Race/weather.json` |
 | 本機檔案 | 原始：`data/raw/<場次>_weather.parquet`、`data/raw/<場次>_archive/weather.json`（網址與 SHA-256 記在 `provenance.json`）；對齊後：`data/processed/<場次>.parquet` 的 `air_temp_c`、`track_temp_c`、`rainfall` |
 | 對到每一圈 | `data_pipeline/fetch.py`：取「這圈開始當下或之前最後一筆」天氣紀錄（backward asof），不會用到之後的天氣 |
-| 計時塔怎麼判斷下雨 | `/api/history` 的 `weather`（`data_pipeline/store.py`）：這一圈只要有任何一台車開跑時的天氣紀錄是 Rainfall = 是（也就是這圈期間氣象站記到下雨），就算這圈下雨；計時塔依領先者目前跑到第幾圈，顯示「下雨」；沒有降雨紀錄，但一半以上在跑的車用半雨胎／全雨胎時，顯示「賽道濕」（這個是由當下真實輪胎推出來的，不是天氣紀錄） |
+| 計時塔怎麼判斷下雨 | `/api/history` 的 `weather`（`data_pipeline/store.py`）：這一圈只要有任何一台車開跑時的天氣紀錄是 Rainfall = 是（也就是這圈期間氣象站記到下雨），就算這圈下雨；計時塔依領先者目前跑到第幾圈，顯示「Rain」；沒有降雨紀錄，但一半以上在跑的車用半雨胎／全雨胎時，顯示「Wet Track」（這個是由當下真實輪胎推出來的，不是天氣紀錄） |
 
 注意：
 

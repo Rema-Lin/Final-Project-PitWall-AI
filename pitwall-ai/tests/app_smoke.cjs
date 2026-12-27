@@ -33,7 +33,7 @@ const scene={
 };
 const label=(text,simple)=>({verdict:'not_confirmed',group:'2026',label:text,simple_label:simple,note:'最後 3 場全新比賽，能算的 59 次進站平均差 0.7 名，簡單規則差 0.8 名，場數太少，還不能說已確認。',system:.62,simple_rule:1.03,cases:355});
 const outlookData=lap=>lap===30?{blocked:'wet',rejoin:{available:false,reason_text:'下雨或場上有人用雨胎：這三題只適用乾地。'}}:{blocked:null,
-  rejoin:{available:true,position_now:lap-17,position:lap-15,low:lap-16,high:lap-14,places_lost:2,car_ahead:'HAD',gap_ahead_s:2.6,car_behind:'ANT',gap_behind_s:1.2,traffic_probability:.7,simple_rule_position:7},
+  rejoin:{available:true,position_now:lap-17,position:lap-15,low:lap-16,high:lap-14,places_lost:2,confidence:{level:'中',stops:532,exact:.532,within_one:.8703},car_ahead:'HAD',gap_ahead_s:2.6,car_behind:'ANT',gap_behind_s:1.2,traffic_probability:.7,simple_rule_position:7},
   rival_stops:{available:true,ahead:{driver:'HAD',status:'ok',probability:.36,observed_frequency:{low:.3,high:.4,happened:.34,text:'系統說 30%–40% 時，實際 34% 有進站'}},
     behind:{driver:'ANT',status:'ok',probability:.62,observed_frequency:{low:.6,high:.7,happened:.44,text:'系統說 60%–70% 時，實際 44% 有進站'}}},
   undercut:{available:true,attack:{driver:'HAD',gap_s:2.6,cases:69,successes:17},threat:{driver:'ANT',gap_s:1.2}},
@@ -61,7 +61,7 @@ const toasts=[],views=[];
 const lastToast=()=>toasts.at(-1);
 const sandbox={window:{pitwallUI:{toast:(message,error=false)=>toasts.push({message,error}),show:name=>views.push(name)},raceScene:scene,RACE_TEAMS:{'2025_bahrain_R':{VER:{name:'Red Bull Racing',color:'#3671C6'},TSU:{name:'Red Bull Racing',color:'#3671C6'},HAM:{name:'Mercedes',color:'#27F4D2'}}}},document:{getElementById:id=>{assert(dom[id],`DOM element ${id}`);return dom[id];},querySelectorAll},Event:class{constructor(type){this.type=type;}},URLSearchParams,performance:{now:()=>100},fetch:async(url,options)=>{
   const body=options?.body?JSON.parse(options.body):null;
-  if(url==='/api/me')return response({user:'Tester'});
+  if(url==='/api/me')return response({user:'Tester',can_see_records:true});
   if(url==='/api/records'&&body){if(failSave)return {ok:false,status:500,json:async()=>({})};saved.unshift({id:saved.length+1,user:'<Tester>',created_at:'2026-12-26T06:03:00+00:00',...body});return response({id:saved.length});}
   if(url==='/api/records')return response({records:saved.map(({snapshot,...r})=>r),keep:150});
   if(url.startsWith('/api/records/')){const found=saved.find(r=>r.id===Number(url.split('/').at(-1)));return found?response(found):{ok:false,status:404,json:async()=>({detail:'x'})};}
@@ -151,8 +151,8 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   assert.match(vm.runInContext("{const box=$('scorecard'),kept=box.innerHTML;renderScorecard(testCard);const said=box.innerHTML;box.innerHTML=kept;said}",sandbox),/最後用 1 場全新的比賽來考（2026 卡達）：.*能算的只有 30 次進站，太少/,'a race that was left out is not counted');
 
   // Step 1: the three short answers appear without pressing anything; their scores are next to them.
-  assert.equal(dom['rejoin-answer'].textContent,'約第 5 名'); assert.equal(dom['rejoin-brief'].textContent,'現在第 3 名，掉 2 名');
-  assert.equal(dom['rejoin-detail'].innerHTML.replace(/<\/dd>/g,'|').replace(/<[^>]+>/g,' '),' 可能範圍  第 4–6 名| 前面的車  HAD，差 2.6 秒| 後面的車  ANT，差 1.2 秒| 路況  容易卡在車後|');
+  assert.equal(dom['rejoin-answer'].textContent,'約第 5 名'); assert.equal(dom['rejoin-brief'].textContent,'現在第 3 名，掉 2 名，把握中');
+  assert.equal(dom['rejoin-detail'].innerHTML.replace(/<\/dd>/g,'|').replace(/<[^>]+>/g,' '),' 可能範圍  第 4–6 名| 把握  中：測試時像這樣的 532 次，53% 完全猜中，87% 差 1 名以內| 前面的車  HAD，差 2.6 秒| 後面的車  ANT，差 1.2 秒| 路況  容易卡在車後|');
   assert.equal((html.match(/<details id="(rejoin|rivals|undercut)-more" class="more"><summary>細節/g)||[]).length,3,'method and scores are folded away until asked for');
   assert.equal(dom['rejoin-score'].textContent,'用系統沒學過的 2026 比賽測試 355 次：平均差 0.6 名。簡單算法（進站固定算 23 秒）平均差 1.0 名，這題它猜第 7 名。\n最後 3 場全新比賽，能算的 59 次進站平均差 0.7 名，簡單算法差 0.8 名，場數太少，還不能說一定比較準。','plain words, same numbers, and the caveat stays');
   assert.match(dom['rivals-score'].textContent,/76% 分得出是哪台。只看輪胎新舊是 70%/); assert.match(dom['undercut-score'].textContent,/2025–2026 比賽測試 355 次：.*還沒證明/);
@@ -168,10 +168,10 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   assert.match(requests.filter(r=>r.url.startsWith('/api/review')).at(-1).url,/^\/api\/review\?.*as_of_lap=20&strategy=true$/);
   assert.equal(dom['rejoin-truth'].className,'truth wrong'); assert.equal(dom['rivals-truth'].className,'truth right'); assert.equal(dom['undercut-truth'].className,'truth');
   assert.match(dom['rejoin-truth'].innerHTML,/當年結果<\/b>✗ 猜第 5 名，實際第 6 名/); assert.match(dom['rivals-truth'].innerHTML,/當年結果<\/b>前後車 2 台，猜對 2 台/); assert.match(dom['rivals-detail'].innerHTML,/✓ HAD：說 36%.*✓ ANT：說 62%.*全場 18 台/s); assert.match(dom['undercut-truth'].innerHTML,/當年結果<\/b>當年 VER 沒有在下一圈先進站/);
-  assert.match(dom['real-strategy'].innerHTML,/<th><\/th><th>系統<\/th><th>當年<\/th>.*第 27 圈換硬胎<\/td><td>第 32 圈換中性胎.*事前猜<\/th><td>第 5 名<\/td><td>第 7 名.*和當年比<\/th><td>快 10\.8 秒<\/td><td>—.*真正結果<\/th><td>—<\/td><td>第 6 名/,'without a plan of your own only two columns'); assert.match(dom['real-strategy'].innerHTML,/<strong>建議比較快<\/strong>.*<details.*在模擬裡快 10\.8 秒。只是模擬/s,'the conclusion is outside, the reason is folded'); assert.match(dom['real-strategy'].innerHTML,/不算進測試成績/);
+  assert.match(dom['real-strategy'].innerHTML,/<th><\/th><th>系統<\/th><th>當年<\/th>.*第 27 圈換硬胎<\/td><td>第 32 圈換中性胎.*事前猜名次<\/th><td>第 5 名<\/td><td>第 7 名.*模擬名次<\/th>.*真正名次<\/th><td>—<\/td><td>第 6 名<\/td>.*和當年比<\/th><td>快 10\.8 秒<\/td><td>—/,'without a plan of your own only two columns'); assert.match(dom['real-strategy'].innerHTML,/<strong>建議比較快<\/strong>.*<details.*在模擬裡快 10\.8 秒。只是模擬/s,'the conclusion is outside, the reason is folded'); assert.match(dom['real-strategy'].innerHTML,/不算進測試成績/);
   assert.equal(dom.reveal.hidden,true,'nothing left to reveal');
   // The test record goes to the server with everything needed to show this screen again, also when the prediction was wrong.
-  await flush(); assert.equal(dom.account.textContent,'Tester');
+  await flush(); assert.equal(dom.account.textContent,'Tester'); assert.equal(dom['records-open'].hidden,false,'the admin gets the button');
   assert.equal(saved.length,1); assert.equal(saved[0].kind,'對答案'); assert.match(saved[0].title,/VER・第 20 圈$/); assert.match(saved[0].result,/^✗ 猜第 5 名，實際第 6 名/); assert.ok(saved[0].seconds>=0);
   assert.deepEqual(saved[0].snapshot.screen,{race:'2025_bahrain_R',driver:'VER',lap:20,scenario:'green',sc_start:21,sc_end:23});
   await fire('records-open'); assert.equal(recordsOpen,true); assert.match(dom['records-title'].textContent,/最近 150 筆/);
@@ -189,7 +189,13 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   assert.match(lastToast().message,/^已還原：<Tester>・2026\/12\/26/);
   await openRecord('99'); assert.deepEqual(lastToast(),{message:'這筆紀錄已經刪除',error:true});
   failSave=true; await sandbox.window.pitwallRecords.add({view:'x',kind:'x',title:'x',result:'r'}); assert.match(lastToast().message,/沒有存到/); failSave=false; toasts.length=0;
-  dom.lap.value='20'; await fire('lap','input'); assert.equal(dom.reveal.hidden,false);
+  // A revealed lap keeps its result while the race and driver stay the same; other laps still have to be asked.
+  const asked=()=>requests.filter(r=>/^\/api\/(review|plan)/.test(r.url)).length, askedOnce=asked();
+  dom.lap.value='21'; await fire('lap','input'); assert.equal(dom.reveal.hidden,false); assert.equal(dom['rejoin-truth'].hidden,true); assert.equal(dom['real-strategy'].hidden,true);
+  dom.lap.value='20'; await fire('lap','input'); assert.equal(dom.reveal.hidden,true); assert.deepEqual(shown(),before,'the kept result is back'); assert.equal(dom['rejoin-truth'].hidden,false); assert.equal(dom['real-strategy'].hidden,false);
+  assert.equal(asked(),askedOnce,'nothing is calculated again'); assert.equal(saved.length,1,'coming back adds no record');
+  dom.driver.value='HAM'; await fire('driver','change'); dom.lap.value='20'; await fire('lap','input'); assert.equal(dom.reveal.hidden,false,'another driver has no result yet');
+  dom.driver.value='VER'; await fire('driver','change'); dom.lap.value='20'; await fire('lap','input'); assert.equal(dom.reveal.hidden,false,'changing the driver forgets the results'); assert.equal(dom['rejoin-truth'].hidden,true);
   holdNext='review'; const late=fire('reveal'); await flush(); assert.match(dom.reveal.textContent,/^對照中… \d+ 秒$/,'the button counts the seconds');
   dom.lap.value='21'; await fire('lap','input');
   assert.equal(dom['rejoin-truth'].hidden,true,'a new lap hides the old result'); assert.equal(dom['rejoin-answer'].textContent,'約第 6 名');
@@ -207,12 +213,13 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   const towerFrame=extra=>sceneConfig.onFrame({...playback,leader_lap:30,standings:[{driver:'VER',team:{color:'#3671C6'},selected:true,interval:{text:'Interval'},compound:'HARD'},{driver:'HAM',team:{color:'#111316'},interval:{text:'+1.234'},compound:'MEDIUM'}],...extra});
   towerFrame({flag:'GREEN',race_time_s:3725});
   assert.doesNotMatch(dom['live-standings'].innerHTML,/brand-mark/,'tower has no wordmark');
-  assert.match(dom['live-standings'].innerHTML,/第 <b>30<\/b> \/ 57 圈/,'lap counter');
+  assert.match(dom['live-standings'].innerHTML,/Lap <b>30<\/b> \/ 57</,'lap counter');
+  assert.match(dom['live-standings'].innerHTML,/gap is-label">Interval</,'leader shows Interval');
   assert.match(dom['live-standings'].innerHTML,/\+1\.234/,'interval to the car ahead');
   assert.match(dom['live-standings'].innerHTML,/tyre-medium" title="MEDIUM">M</,'tyre letter');
   assert.match(dom['live-standings'].innerHTML,/flag-green">1:02:05</,'footer shows the race clock');
   towerFrame({flag:'RED',race_time_s:3726});
-  assert.match(dom['live-standings'].innerHTML,/flag-red">紅旗</,'red flag replaces the clock');
+  assert.match(dom['live-standings'].innerHTML,/flag-red">Red Flag</,'red flag replaces the clock');
   towerFrame({flag:'SC',race_time_s:3727});
   assert.match(dom['live-standings'].innerHTML,/flag-sc">Safety Car</);
   assert.equal(dom['live-standings'].hidden,false,'timing tower is shown');
@@ -286,7 +293,20 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   assert.match(dom['live-compare-body'].innerHTML,/當年紀錄.*你的模擬<\/td><td>第 3 名.*軟胎 3 圈.*快 4\.2 秒.*事前猜的/s); assert.doesNotMatch(dom['live-compare-body'].innerHTML,/差不多/,'no verdict while the error is still in the gap');
   playback.time_s=700; await fire('reveal');
   assert.match(requests.filter(r=>r.url.startsWith('/api/review')).at(-1).url,/&own=30-SOFT$/);
-  assert.match(dom['real-strategy'].innerHTML,/<strong>你的和當年差不多<\/strong>.*<th>你的<\/th><th>系統<\/th><th>當年<\/th>.*第 30 圈換軟胎.*事前猜<\/th><td>第 3 名<\/td><td>第 5 名<\/td><td>第 7 名.*和當年比<\/th><td>差不多<\/td><td>快 10\.8 秒/s);
+  assert.match(dom['real-strategy'].innerHTML,/<strong>你的和當年分不出誰快<\/strong>.*<th>你的<\/th><th>系統<\/th><th>當年<\/th>.*第 30 圈換軟胎.*事前猜名次<\/th><td>第 3 名<\/td><td>第 5 名<\/td><td>第 7 名.*和當年比<\/th><td>分不出誰快<\/td><td>快 10\.8 秒/s);
+  // A set that runs longer than the model has seen on this track gets a reminder (2026 Hungary HAD, lap 18).
+  {
+    const html=vm.runInContext(`(()=>{const keep=[$('race').value,$('lap').value,state.rows,state.races,$('real-strategy').innerHTML];
+      $('race').value='2026_hungary_R';$('lap').value='18';state.rows=[{lap:18,compound:'MEDIUM',tyre_age:18}];state.races=[{session_id:'2026_hungary_R',season:2026,race:'Hungary',total_laps:70}];
+      const e={position:6};
+      renderRealStrategy({available:true,basis:'decision_time',verdict:'system_faster',difference_s:-12.6,text:'建議比較快：x',reasons:[],
+        own:{text:'第 19 圈換硬胎、第 47 圈換中性胎',stops:[{lap:19,compound:'HARD'},{lap:47,compound:'MEDIUM'}],conclusion:'你的和當年差不多：x',verdict:'about_equal',difference_s:-3,simulated_s:4508.6,position:6,expected:e},
+        system:{text:'第 18 圈換軟胎、第 48 圈換軟胎',stops:[{lap:18,compound:'SOFT'},{lap:48,compound:'SOFT'}],simulated_s:4499,position:6,expected:e},
+        actual:{text:'第 19 圈換硬胎、第 42 圈換硬胎',stops:[],simulated_s:4511.6,real_s:4500,position:6,real_position:6,retired_after_lap:null,expected:e}});
+      const h=$('real-strategy').innerHTML; [$('race').value,$('lap').value,state.rows]=keep; state.races=keep[3]; $('real-strategy').innerHTML=keep[4]; return h;})()`,sandbox);
+    const c=[...html.matchAll(/class="caution">(.*?)<\/p>/g)].map(m=>m[1]);
+    assert.deepEqual(c,['系統的軟胎要跑 30 圈，模型在這條賽道只學過 18 圈，僅供參考。']); assert.doesNotMatch(html,/沒跑過/);
+  }
   // After the reveal all three run together, with the simulator's own error taken out lap by lap.
   assert.deepEqual(planCalls().slice(-2).map(r=>[r.body.stops[0].lap,r.body.hindsight]),[[30,true],[27,true]],'the same reruns as the table'); assert.equal(playback.time_s,700,'at the same moment of the race');
   assert.deepEqual(sourceButtons(),['real:true','own:true','system:true']); assert.deepEqual(Array.from(ghostCars,c=>c.key),['own','system']);
@@ -294,7 +314,7 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   assert.equal(endOf(ghostCars[0],25),2499-10,'the rerun of the real plan was 10 s slow by lap 25'); assert.equal(endOf(ghostCars[0],57),5722-74);
   assert.equal(endOf(ghostCars[0],32),2000+1222-24,'the lap of the real stop uses the laps around it, not the clock inside the pit lane');
   assert.equal(ghostCars[0].segments.find(s=>s.kind==='pit').duration_s,22,'a stop keeps its length'); assert.equal(ghostCars[0].positions[25],1,'the place among the real cars, as drawn');
-  assert.match(dom['live-compare-body'].innerHTML,/你的模擬.*差不多.*系統模擬.*模擬誤差 [\d.]+ 秒，已扣掉/s);
+  assert.match(dom['live-compare-body'].innerHTML,/你的模擬.*系統模擬.*模擬誤差 [\d.]+ 秒，已扣掉/s);
   // Each button adds or removes one car; the last one stays. Without the recorded race the simulated field is shown.
   await pick('own'); assert.deepEqual(sourceButtons(),['real:true','own:false','system:true']); assert.deepEqual(Array.from(ghostCars,c=>c.key),['system']); assert.equal(playback.time_s,700,'the race does not jump');
   await pick('real'); assert.deepEqual(JSON.parse(JSON.stringify(sceneConfig.field.made_for.stops)),[{lap:27,compound:'HARD'}]); assert.equal(ghostCars.length,0); assert.equal(vm.runInContext('state.blindReplay',sandbox),false);
@@ -315,6 +335,11 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   dom['own-lap-1'].value='33'; dom['own-tyre-1'].value='SOFT'; dom['own-tyre-2'].value=''; await fire('own-run'); assert.equal(planCalls().at(-1).body.as_of_lap,22,'the late answer of another lap is not reused');
   holdNext='plan'; const first=fire('reveal'); await flush(); const sentNow=planCalls().length; await pick('own');
   assert.equal(planCalls().length,sentNow,'never two calculations at once'); assert.equal(dom['own-run'].disabled,true); held(); await first; await flush(); assert.equal(dom['own-run'].disabled,false); assert.deepEqual(sourceButtons(),['real:true','own:true','system:true']);
+  // Leaving this lap and coming back brings the comparison and all three cars back without a new calculation.
+  const table=dom['real-strategy'].innerHTML, askedNow=asked(), savedNow=saved.length;
+  dom.lap.value='23'; await fire('lap','input'); assert.deepEqual(sourceButtons(),['real:true']); assert.equal(dom.reveal.hidden,false);
+  dom.lap.value='22'; await fire('lap','input'); assert.deepEqual(sourceButtons(),['real:true','own:true','system:true']); assert.deepEqual(Array.from(ghostCars,c=>c.key),['own','system']);
+  assert.equal(dom['real-strategy'].innerHTML,table); assert.equal(dom['own-lap-1'].value,30); assert.equal(asked(),askedNow); assert.equal(saved.length,savedNow); assert.equal(dom['own-run'].disabled,false);
   // A car the server cannot simulate is left out, the others stay.
   await pick('own'); await pick('system'); dom['own-lap-1'].value='34'; await fire('own-lap-1','change'); assert.deepEqual(sourceButtons(),['real:true','system:false']);
   const recalculated=planCalls().length;
@@ -334,9 +359,29 @@ const fire=async(id,event='click')=>{await dom[id].events[event]?.({type:event})
   tried(false,'scored'); assert.equal(at(2399)[3],':還沒','settled one lap after the rival stopped too'); assert.equal(at(2400)[3],':沒超過'); tried(null,'not_tried'); assert.deepEqual([at(2099)[3],at(2100)[3]],[':還沒',':當年沒先進站']);
   race20.race_control={periods:[{kind:'VSC',start_s:2050,end_s:2100}]}; outlook('NOR','ALO',2); assert.equal(at(2300)[0],':有 Virtual Safety Car，不算','a neutralised stop is not judged');
   dom.driver.value='ALO'; outlook('SAI','NOR',2); assert.equal(at(2300)[0],':當年沒在這時進站');
+
+// During the race the panel only says who still has to stop; the verdict waits until both cars have finished.
+{
+  const v=(o)=>{sandbox.o=o;return vm.runInContext(`(()=>{
+    const saved=state.history;
+    const lap=(n,a,b)=>({kind:'lap',lap:n,progress_from:n-1,progress_to:n,start_time_s:a,end_time_s:b,duration_s:b-a});
+    const pit=(n,a,b)=>({kind:'pit',lap:n,progress_from:n,progress_to:n,start_time_s:a,end_time_s:b,duration_s:b-a});
+    const me=$('driver').value,cut=Number($('lap').value);
+    const comp=n=>o.before&&n<cut?'MEDIUM':n<=cut+2?'HARD':'SOFT';
+    const rows=[]; for(let n=1;n<=cut+3;n++){const e=100+(n-cut)*100; rows.push({lap:n,lap_start_s:e-100,lap_end_s:e,lap_time_s:100,compound:comp(n),stint:comp(n),tyre_age:n,position:4,pit_in:n===cut+2||(!!o.before&&n===cut-1),pit_in_time_s:n===cut+2?e-1:null,pit_out_time_s:n===cut+3?e-80:null,track_status:'1'});}
+    state.history={drivers:[{driver:me,team:'x',status:'Finished',finished:true,final_position:4,grid_position:4,laps:rows}]};
+    const T=-historyTimeline(me).t0;
+    const field={selected_driver:me,race_elapsed_at_t0_s:0,cars:[{driver:me,finish_position:4,segments:[lap(cut,T,T+100),lap(cut+1,T+100,T+200),pit(cut+1,T+200,T+220),lap(cut+2,T+220,T+310),lap(cut+3,T+310,T+400)]}]};
+    window.pitwallCompare.build({main:'real',others:['system'],runs:{system:field},strategy:{actual:{stops:[],simulated_by_lap_s:[0,100,200,300]}}});
+    window.pitwallCompare.frame({historical:false,playing:false,time_s:T+o.t,position:4,selected:{progress:cut,finished:!!o.end},standings:null,ghosts:[{key:'system',name:'系統模擬',color:'#fff',position:4,compound:'HARD',tyre_age:1,phase:'track',gap_s:o.gap??-6.2,finished:!!o.end}]});
+    const h=$('live-compare-body').innerHTML; state.history=saved;
+    return (/<small>(.*?)<\\/small>/.exec(h)||[])[1]||'(none)';})()`,sandbox);};
+  const got={before_any:v({t:150}),system_in:v({t:205}),system_in_had_stop:v({t:205,before:1}),both:v({t:350}),end_small:v({t:400,end:1}),end_big:v({t:400,end:1,gap:-12})};
+  assert.deepEqual(got,{before_any:'(none)',system_in:'當年還沒進站',system_in_had_stop:'多進站 1 次',both:'(none)',end_small:'分不出誰快',end_big:'(none)'});
+}
   // Per-lap times are missing in older saved results: the gap is shown as it is, and says so.
-  dom.driver.value='VER'; await fire('driver','change'); dom.lap.value='20'; await fire('lap','input'); await fire('reveal');
-  assert.match(dom['live-compare-body'].innerHTML,/系統模擬.*差不多.*已扣掉/s); sandbox.testField=planData({hindsight:true}).timeline;
+  dom.driver.value='TSU'; await fire('driver','change'); dom.driver.value='VER'; await fire('driver','change'); dom.lap.value='20'; await fire('lap','input'); await fire('reveal');
+  assert.match(dom['live-compare-body'].innerHTML,/系統模擬.*已扣掉/s); sandbox.testField=planData({hindsight:true}).timeline;
   const raw=vm.runInContext("window.pitwallCompare.build({main:'real',others:['system'],runs:{system:testField},strategy:{actual:{stops:[]}}})",sandbox); sceneConfig.onFrame({...playback,playing:false});
   assert.equal(raw[0].finish_position,7); assert.match(dom['live-compare-body'].innerHTML,/差距裡有模擬誤差/); assert.doesNotMatch(dom['live-compare-body'].innerHTML,/差不多|已扣掉/);
   vm.runInContext("window.pitwallCompare.build({main:'real',others:[],runs:{},strategy:null})",sandbox); sceneConfig.onFrame({...playback,ghosts:[],playing:false,historical:false}); assert.equal(dom['live-compare'].hidden,true,'nothing to compare: no panel');

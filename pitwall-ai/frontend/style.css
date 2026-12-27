@@ -50,7 +50,7 @@ main{flex:1;min-height:0;display:grid;overflow:clip}
 
 /* 左：名次 */
 .tower-panel{position:relative;min-width:0;min-height:0;background:var(--panel);border-right:1px solid var(--line)}
-.tower-panel:has(>[hidden]):before{content:"目前只顯示我方";display:block;padding:16px;color:var(--muted)}
+.tower-panel:has(>[hidden]):before{content:"Showing our car only";display:block;padding:16px;color:var(--muted)}
 .timing-tower{height:100%;margin:0;padding:0 8px;list-style:none;display:flex;flex-direction:column;overflow:hidden;font-variant-numeric:tabular-nums}
 .tower-lap{flex:none;padding:12px 6px 8px;font-size:15px;color:var(--muted)}
 .tower-lap b{color:#fff;font-size:22px}
@@ -285,10 +285,11 @@ summary{cursor:pointer;font-size:13px;color:var(--muted);width:max-content}
 .live-compare th{font-weight:400;font-size:12px;color:var(--muted);text-align:left;padding:2px 10px 2px 0;border-bottom:1px solid var(--line)}
 .live-compare td{padding:3px 10px 3px 0;white-space:nowrap}
 .live-compare td:last-child,.live-compare th:last-child{padding-right:0;min-width:96px}
-.live-compare small{margin-left:5px;font-size:12px;color:var(--muted)}
+.live-compare small{display:block;font-size:12px;color:var(--muted)}
 .live-compare p{margin:4px 0 6px;font-size:12px;color:var(--muted)}
 .live-compare .up{color:#7fe08a}.live-compare .down{color:#ff8a80}
 .plans{table-layout:fixed}
+#real-strategy .caution{color:#ffcf70}
 .plans th:first-child{width:78px}
 .plans th,.plans td{white-space:normal!important;vertical-align:top}
 
@@ -304,6 +305,18 @@ summary{cursor:pointer;font-size:13px;color:var(--muted);width:max-content}
 .record small{color:var(--muted)}
 .record small b{color:var(--text)}
 [inert]>.record{opacity:.5}
+
+/* 設定：帳號 */
+.account-settings{width:min(640px,92vw)}
+.account-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px;padding:9px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.account-row strong,#settings-user{overflow-wrap:anywhere}
+.account-tags{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.account-tags .tag{background:var(--field);border-color:#3a4456}
+.account-tags .is-locked{color:#ffcf70;border-color:#8a6a1d}
+.account-edit{flex:1 0 100%;display:flex;gap:8px}
+.account-edit button{flex:none}
+.account-settings .ok{color:#7fe08a;font-size:13px}
+.show-passwords{flex-direction:row;align-items:center;gap:8px;cursor:pointer}
 
 /* 短提示 */
 .toast{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:20;max-width:min(520px,90vw);padding:14px 30px;border-radius:12px;background:#14693b;border:1px solid #4fcf85;color:#fff;font-size:19px;font-weight:700;text-align:center;box-shadow:0 10px 30px #000b;pointer-events:none;animation:toast .18s ease-out}

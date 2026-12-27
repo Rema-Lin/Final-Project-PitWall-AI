@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     """Looks at the model server once at the start, in the background: everything but the AI works without it."""
+    accounts.take_over()
     threading.Thread(target=lambda: model_problem(log=True), daemon=True).start()
     yield
 
@@ -155,6 +156,7 @@ def _run_chat(request: ChatRequest, user: str, emit=None, gone=None) -> dict:
     """The model server and the CPU do one thing at a time, so a question waits in line and the page shows its place."""
     def told(ahead: int, who: str | None) -> None:
         if emit:
+            who = who and ("你" if who == user else turn.shown_name(who))  # account names stay on the server
             emit({"analysis_id": request.analysis_id, "context_version": request.context_version, "event": "queued", "role": "System", "live": True, "ahead": ahead, "who": who})
     with turn.wait(user, told, gone):
         return _answer(request, emit)
@@ -181,7 +183,7 @@ class Login(BaseModel):
 
 @app.post("/api/login")
 def login(request: Request, form: Login):
-    if not accounts.settings()[0]:
+    if not accounts.names():
         raise HTTPException(503, "還沒設定帳號，請看 README 第 2 節")
     try:
         session = accounts.log_in(form.name, form.password, request.client.host if request.client else "")
@@ -205,7 +207,7 @@ def logout(request: Request):
 
 @app.get("/api/me")
 def me(request: Request):
-    return {"user": request.state.user}
+    return {"user": request.state.user, "can_see_records": accounts.is_admin(request.state.user)}
 
 
 class NewRecord(BaseModel):
@@ -217,9 +219,15 @@ class NewRecord(BaseModel):
     snapshot: dict[str, Any]
 
 
+def _admin_only(request: Request) -> None:
+    if not accounts.is_admin(request.state.user):
+        raise HTTPException(403, "只有管理員能用")
+
+
 @app.get("/api/records")
-def records():
-    """The last test records of every account, newest first, without what was on the screen."""
+def records(request: Request):
+    """The last test records of every account, newest first, without what was on the screen. For the admin only."""
+    _admin_only(request)
     return {"records": accounts.list_records(), "keep": accounts.KEEP}
 
 
@@ -233,11 +241,68 @@ def add_record(request: Request, record: NewRecord):
 
 
 @app.get("/api/records/{record_id}")
-def record(record_id: int):
+def record(request: Request, record_id: int):
+    _admin_only(request)
     found = accounts.get_record(record_id)
     if found is None:
         raise HTTPException(404, "這筆紀錄已經刪除")
     return found
+
+
+class AccountName(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: StrictStr = Field(max_length=100)
+
+
+class AccountPassword(AccountName):
+    password: StrictStr = Field(max_length=1000)
+
+
+class AccountRename(AccountName):
+    new_name: StrictStr = Field(max_length=100)
+
+
+@app.get("/api/accounts")
+def account_list(request: Request):
+    """For the settings screen: every account and whether it is locked, never a password."""
+    _admin_only(request)
+    return {"accounts": accounts.overview()}
+
+
+@app.post("/api/accounts")
+def add_account(request: Request, form: AccountPassword):
+    _admin_only(request)
+    try:
+        return {"name": accounts.add_account(form.name, form.password)}
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/api/accounts/password")
+def change_password(request: Request, form: AccountPassword):
+    """The account has to log in again; an admin who changes their own password stays logged in on this page."""
+    _admin_only(request)
+    try:
+        return {"name": accounts.set_password(form.name, form.password, request.cookies.get(accounts.COOKIE))}
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/api/accounts/name")
+def rename_account(request: Request, form: AccountRename):
+    """Nobody is logged out by it; from the next login on, only the new name works."""
+    _admin_only(request)
+    try:
+        return {"name": accounts.rename(form.name, form.new_name)}
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/api/accounts/unlock")
+def unlock_account(request: Request, form: AccountName):
+    _admin_only(request)
+    accounts.unlock(form.name)
+    return {"ok": True}
 
 
 @app.get("/api/health")

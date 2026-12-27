@@ -1,6 +1,6 @@
 """One tester at a time: the first person to calculate has the system until they log out or stop using it.
 
-The others can still look at races and records, but a calculation is refused with that person's name.
+The others can still look at races, but a calculation is refused. They are told that someone, or the admin, is testing, never the account name.
 A question to the AI is not refused: it waits in line and runs between two calculations (`wait`).
 Kept in memory, so it only works with a single server process, which is how scripts/manage.py starts it.
 """
@@ -24,6 +24,12 @@ class Busy(Exception):
 
 class Left(Exception):
     """The page of a waiting question was closed."""
+
+
+def shown_name(user: str) -> str:
+    """What the other people are told instead of the account name."""
+    from backend import accounts  # accounts imports this module
+    return "管理員" if accounts.is_admin(user) else "有人"
 
 
 def _taken(user: str) -> bool:
@@ -51,6 +57,12 @@ def leave(user: str) -> None:
                 _now["user"] = None
 
 
+def rename(old: str, new: str) -> None:
+    """The account has a new name; it keeps its turn."""
+    with _lock:
+        _now.update({key: new for key in ("user", "by") if _now.get(key) == old})
+
+
 @contextmanager
 def take(user: str):
     """Around every heavy calculation, in the thread that does it, so a closed page does not free the CPU too early."""
@@ -58,7 +70,7 @@ def take(user: str):
         if _now["running"] and _now.get("by") == user:
             raise Busy("你上一次的計算還沒跑完，請稍後再試")
         if _now["running"] or _taken(user):
-            raise Busy(f"{_now.get('by') if _now['running'] else _now['user']} 正在測試，請稍後再試")
+            raise Busy(f"{shown_name(_now['by'] if _now['running'] else _now['user'])}正在測試，請稍後再試")
         _begin(user)
     try:
         yield

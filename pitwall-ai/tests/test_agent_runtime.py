@@ -5,6 +5,7 @@ flow, permissions, grounding and validation. It is not evidence about any real
 language model's tool-use ability.
 """
 import json
+from pathlib import Path
 import re
 
 import httpx
@@ -14,8 +15,10 @@ from agents.context import ScreenContext, grounding_problem, named_context, ques
 from agents.evidence import normalize, template_answer, ungrounded_numbers, validate_answer
 from agents.llm import MODEL, ServerLLM, LLMError, LLMReply, parse_json_object, read_settings
 from agents.mcp_client import DirectToolClient
-from agents.runtime import LIMITS, ROLE_TOOLS, AgentRuntime, _Run
-from agents.skills import CORE_SKILLS, SkillLibrary
+from agents.runtime import LIMITS, ROLE_TOOLS, AgentRuntime, _Run, choose_skill
+from agents.schemas import TOOL_SCHEMAS
+from agents.service import SKILLS as SERVICE_SKILLS
+from agents.skills import CORE_SKILLS, ROLE_SECTIONS, SkillLibrary
 
 CTX = {"session_id": "2025_bahrain_R", "driver": "VER", "as_of_lap": 20}
 SCREEN = ScreenContext(**CTX, context_version="v1")
@@ -359,7 +362,7 @@ def test_four_roles_follow_fixed_flow_with_code_enforced_permissions(tools):
 def test_role_calling_a_tool_outside_its_permission_is_refused_in_code(tools):
     assign = dict(**CTX, data_task="查狀態", strategy_task="比較")
     def author(messages):
-        view = payload_of(messages[-1])["evidence"][-1]
+        view = next(e for e in payload_of(messages[-1])["evidence"] if e["tool"] == "compare_strategies")
         return json.dumps({"summary_zh": "已取得單車策略比較結果，排序細節見引用。", "facts": cite(view, "ranking_status")}, ensure_ascii=False)
     steps = [[call("assign_work", **assign)], [call("compare_strategies", **CTX)], "停", [call("compare_strategies", **CTX)], author,
              json.dumps({"accept": True, "issues": []})]
@@ -367,8 +370,8 @@ def test_role_calling_a_tool_outside_its_permission_is_refused_in_code(tools):
     denied = [e for e in result["trace"] if e["event"] == "tool_denied"]
     assert len(denied) == 1 and denied[0]["role"] == "Data Analyst" and denied[0]["tool"] == "compare_strategies"
     executed = [e for e in result["trace"] if e["event"] == "tool_completed"]
-    assert [(e["role"], e["tool"]) for e in executed] == [("Data Analyst", "get_race_state"), ("Strategy", "compare_strategies")], \
-        "the refused call never reached the tool; the programme made the basic lookup itself"
+    assert [(e["role"], e["tool"]) for e in executed] == [("Data Analyst", "get_race_state"), ("Strategy", "compare_strategies"), ("Strategy", "short_term_outlook")], \
+        "the refused call never reached the tool; the programme made the basic lookup and the short-term answer itself"
 
 
 def test_reviewer_return_limit_blocks_publication(tools):
@@ -384,13 +387,74 @@ def test_reviewer_return_limit_blocks_publication(tools):
     assert returns[0]["to"] == "Strategy" and recalculated["status"] == "answered"
 
 
-def test_c4_supervisor_selects_skill_and_strategy_receives_its_body(tools):
+def test_c4_gives_each_role_only_its_own_part_of_the_skill(tools):
+    """Until 2026-12-28 only the Strategy role read the Skill, while every wrong answer came from the writing."""
     result, llm = run(tools, graph_steps([{"accept": True, "issues": []}], skill="pit-window-analysis"), "現在應不應該進站？", arch="C4")
     assert result["status"] == "answered"
     assert [l["name"] for l in result["skills"]["loads"]] == ["pit-window-analysis"]
-    body = SkillLibrary().load("pit-window-analysis")["body"]
-    systems = {i: c["system"] for i, c in enumerate(llm.calls)}
-    assert body not in systems[0] and body in systems[2] and body not in systems[1] and body not in systems[3]
+    parts = SkillLibrary().load("pit-window-analysis")["sections"]
+    order = [e["role"] for e in result["trace"] if e["event"] == "model_completed"]
+    assert order == ["Supervisor", "Data Analyst", "Strategy", "Supervisor", "Risk Reviewer"]
+    expected = [None, None, "Strategy", "Author", "Risk Reviewer"]
+    for sent, role in zip(llm.calls, expected):
+        for reader, title in ROLE_SECTIONS.items():
+            assert (parts[title] in sent["system"]) is (reader == role), (role, title)
+
+
+def test_c3_reads_no_skill_at_all(tools):
+    _, llm = run(tools, graph_steps([{"accept": True, "issues": []}]), "現在應不應該進站？", arch="C3")
+    assert not any("Skill" in sent["system"] for sent in llm.calls)
+
+
+def test_a_lookup_opens_no_skill(tools):
+    def author(messages):
+        view = payload_of(messages[-1])["evidence"][-1]
+        return json.dumps({"summary_zh": f"這套輪胎已使用 {view['facts']['tyre_age']} 圈。", "facts": cite(view, "tyre_age")}, ensure_ascii=False)
+    done = json.dumps({"accept": True, "issues": []})
+    by_program, _ = run(tools, [[call("get_race_state", **CTX)], author, done], "現在輪胎狀況怎麼樣？", arch="C4", dispatch=True)
+    assign = dict(**CTX, data_task="查輪胎狀態", strategy_task="", skill="pit-window-analysis")
+    by_model, _ = run(tools, [[call("assign_work", **assign)], [call("get_race_state", **CTX)], author, done], "現在輪胎狀況怎麼樣？", arch="C4")
+    for result in (by_program, by_model):
+        assert result["status"] == "answered" and result["skills"]["loads"] == []
+        assert next(e for e in result["trace"] if e["event"] == "assignment")["assignment"]["skill"] == "", "the page must not show a Skill nobody read"
+
+
+def test_an_unknown_skill_name_falls_back_to_the_rule(tools):
+    result, _ = run(tools, graph_steps([{"accept": True, "issues": []}], skill="no-such-skill"), "只看單車、不考慮交通，比較換胎辦法", arch="C4")
+    assert [l["name"] for l in result["skills"]["loads"]] == ["pit-window-analysis"]
+
+
+@pytest.mark.parametrize("question, skill", [
+    ("現在該進站嗎？", "pit-window-analysis"),
+    ("現在該換硬胎還是中性胎？", "pit-window-analysis"),
+    ("只看單車、不考慮交通，比較接下來的換胎辦法", "pit-window-analysis"),  # names traffic only to leave it out
+    ("考慮其他車，怎麼換胎最快？", "race-time-optimization"),
+    ("假設第 27 到 30 圈有安全車，考慮全場交通，找最快的策略", "race-time-optimization"),
+    ("假設第 26 到 28 圈有虛擬安全車，只看單車，比較換胎策略", "safety-car-response"),
+    ("如果安全車出來，換硬胎好嗎？", "safety-car-response"),
+    ("如果跑完第 25 圈換硬胎，單車試算會怎樣？", "counterfactual-replay"),
+    ("把「跑完第 25 圈換軟胎」放進全場多車模擬", "counterfactual-replay"),
+    ("第 30 圈換硬胎好還是第 35 圈換中性胎好？", "counterfactual-replay"),
+    ("如果現在換硬胎會怎樣？", "counterfactual-replay"),
+    ("預測接下來 5 圈的單圈時間", "lap-time-forecast"),
+    ("繼續用目前的硬胎，預測未來 5 圈每圈幾秒", "lap-time-forecast"),
+    ("現在換硬胎，接下來五圈圈速多少？", "lap-time-forecast"),
+    ("賽後檢討：第 25 圈換硬胎會不會比較快？", "post-race-review"),
+])
+def test_the_rule_picks_the_skill_for_the_question(question, skill):
+    assert choose_skill(question) == skill
+    assert choose_skill(question, "hindsight_review") == "post-race-review"
+
+
+def test_every_skill_has_a_part_for_each_role_and_only_names_tools_that_role_can_call():
+    library, labels = SkillLibrary(), (Path(__file__).resolve().parents[1] / "frontend/agent_flow.js").read_text(encoding="utf-8")
+    assert set(library.names()) == set(SERVICE_SKILLS), "the MCP catalogue lists the same Skills"
+    for name in library.names():
+        parts = library.load(name)["sections"]
+        assert all(parts.get(title) for title in ROLE_SECTIONS.values()), name
+        named = {tool for tool in TOOL_SCHEMAS if tool in parts[ROLE_SECTIONS["Strategy"]]}
+        assert named and named <= set(ROLE_TOOLS["Strategy"]), name
+        assert f'"{name}":' in labels, "the page needs a Chinese name for it"
 
 
 def test_validator_accepts_correct_and_rejects_each_error_class(tools):
@@ -529,7 +593,8 @@ def test_supervisor_calling_a_numerical_tool_gets_one_reminder(tools):
     result, _ = run(tools, steps, "現在應不應該進站？", arch="C3")
     assert result["status"] == "answered"
     assert [e["event"] for e in result["trace"]].count("supervisor_retry") == 1
-    assert [e["role"] for e in result["trace"] if e["event"] == "tool_completed"] == ["Data Analyst", "Strategy"]
+    assert [(e["role"], e["tool"]) for e in result["trace"] if e["event"] == "tool_completed"] == [
+        ("Data Analyst", "get_race_state"), ("Strategy", "compare_strategies"), ("Strategy", "short_term_outlook")]
 
 
 def test_pure_lookup_skips_the_strategy_role(tools):
@@ -622,7 +687,7 @@ def test_template_answers_a_strategy_question_with_a_strategy(tools):
     assert result["status"] == "answered" and result["fallback"]["used"]
     assert "stint" not in result["answer"]["summary_zh"] and "預估剩餘時間" in result["answer"]["summary_zh"]
     lookup, _ = run(tools, [[call("get_stint_history", **CTX)], LLMError("llm_timeout", "逾時")], "列出這位車手的 stint 歷程")
-    assert "stint" in lookup["answer"]["summary_zh"] and lookup["budget"]["used"]["tool_calls"] == 1
+    assert "用過 2 套胎" in lookup["answer"]["summary_zh"] and lookup["budget"]["used"]["tool_calls"] == 1
 
 
 def test_skills_never_tell_the_four_roles_to_answer_in_another_format():
@@ -677,6 +742,10 @@ def test_a_role_that_only_writes_text_is_reminded_and_the_state_is_still_looked_
     # Reminded and still no call: the programme makes the lookup itself, so there is evidence to answer from.
     result, _ = run(tools, ["硬胎，24 圈", "還是硬胎", answer, ACCEPT], "目前是什麼胎？", SCREEN, arch="C4", dispatch=True)
     assert result["status"] == "answered" and [e["tool"] for e in result["evidence"]] == ["get_race_state"]
+    # A list of races is not a lookup of this car.
+    listed, _ = run(tools, [[call("list_races")], "查完了", json.dumps({"summary_zh": "胎況如引用。", "citations": ["E2.compound"]}), ACCEPT],
+                    "目前是什麼胎？", SCREEN, arch="C4", dispatch=True)
+    assert listed["status"] == "answered" and [e["tool"] for e in listed["evidence"]] == ["list_races", "get_race_state"]
 
 
 def test_strategy_may_say_that_nothing_needs_calculating(tools):

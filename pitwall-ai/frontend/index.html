@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>F1 PitWall AI</title>
   <link rel="icon" href="/static/favicon.svg?v=app20261225h" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/style.css?v=app20261227g">
+  <link rel="stylesheet" href="/static/style.css?v=app20261227k">
 </head>
 <body>
 <header>
@@ -13,13 +13,14 @@
   <nav class="segment" aria-label="頁面"><button type="button" data-view="main" aria-pressed="true">比賽與策略</button><button type="button" data-view="data" aria-pressed="false">數據</button></nav>
   <label>比賽<select id="race"></select></label>
   <label>車手<select id="driver"></select></label>
-  <button id="records-open" type="button" class="secondary">測試紀錄</button>
+  <button id="records-open" type="button" class="secondary" hidden>測試紀錄</button>
+  <button id="settings-open" type="button" class="secondary" hidden>設定</button>
   <span id="account" class="account"></span><button id="logout" type="button" class="secondary">登出</button>
 </header>
 
 <main>
   <section id="view-main" class="view is-active" aria-label="比賽與策略">
-    <aside class="tower-panel" aria-label="名次"><ol id="live-standings" class="timing-tower" aria-label="即時名次，點車手可切換" hidden></ol><div id="tower-resize" class="resize is-right" role="separator" aria-orientation="vertical" aria-label="名次欄寬度" title="左右拖曳調整寬度，雙擊還原" tabindex="0"></div></aside>
+    <aside class="tower-panel" aria-label="Standings"><ol id="live-standings" class="timing-tower" aria-label="Live standings, click a driver to switch" hidden></ol><div id="tower-resize" class="resize is-right" role="separator" aria-orientation="vertical" aria-label="Standings width" title="Drag to resize, double-click to reset" tabindex="0"></div></aside>
 
     <div class="stage">
       <div id="stage-race" class="layer is-active">
@@ -142,8 +143,18 @@
 </main>
 
 <dialog id="records" class="records" aria-labelledby="records-title"><div class="records-head"><h2 id="records-title">測試紀錄</h2><button id="records-close" type="button" class="secondary">關閉</button></div><div id="records-list" class="scroll"></div></dialog>
+<dialog id="settings" class="records account-settings" aria-labelledby="settings-title">
+  <div class="records-head"><h2 id="settings-title">設定</h2><button id="settings-close" type="button" class="secondary">關閉</button></div>
+  <p>目前登入：<strong id="settings-user"></strong></p>
+  <p id="settings-message" role="status" hidden></p>
+  <div class="scroll"><div id="settings-list" aria-label="所有帳號"></div></div>
+  <form id="settings-add" class="card"><h2>新增帳號</h2>
+    <div class="row"><label class="grow">使用者名稱<input id="settings-name" type="text" maxlength="30" autocomplete="off" autocapitalize="none" required></label><label class="grow">密碼（至少 6 個字）<input id="settings-password" type="password" data-password minlength="6" maxlength="200" autocomplete="new-password" required></label><button>新增</button></div>
+  </form>
+  <label class="show-passwords"><input id="settings-show" type="checkbox">顯示輸入的密碼</label>
+</dialog>
 <div id="notice" class="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="/static/plain.js?v=app20261227h" defer></script><script src="/static/ui.js?v=app20261226h" defer></script><script src="/static/teams.js?v=app20261225h" defer></script><script src="/static/scene.js?v=app20261227b" defer></script><script src="/static/records.js?v=app20261226k" defer></script><script src="/static/app.js?v=app20261227h" defer></script><script src="/static/compare.js?v=app20261227b" defer></script><script src="/static/own_plan.js?v=app20261227b" defer></script><script src="/static/agent_flow.js?v=app20261227fix" defer></script><script src="/static/chat.js?v=app20261227f" defer></script><script type="module" src="/static/agent_flow_3d.js?v=app20261226h"></script><script src="/static/montecarlo.js?v=app20261227g" defer></script><script src="/static/field_montecarlo.js?v=app20261227g" defer></script>
+<script src="/static/plain.js?v=app20261227h" defer></script><script src="/static/ui.js?v=app20261226h" defer></script><script src="/static/teams.js?v=app20261225h" defer></script><script src="/static/scene.js?v=app20261227b" defer></script><script src="/static/records.js?v=app20261227b" defer></script><script src="/static/settings.js?v=app20261228a" defer></script><script src="/static/app.js?v=app20261228b" defer></script><script src="/static/compare.js?v=app20261227c" defer></script><script src="/static/own_plan.js?v=app20261228a" defer></script><script src="/static/agent_flow.js?v=app20261227fix" defer></script><script src="/static/chat.js?v=app20261227g" defer></script><script type="module" src="/static/agent_flow_3d.js?v=app20261226h"></script><script src="/static/montecarlo.js?v=app20261227g" defer></script><script src="/static/field_montecarlo.js?v=app20261227g" defer></script>
 </body>
 </html>

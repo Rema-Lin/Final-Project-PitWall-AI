@@ -35,7 +35,7 @@
     render_scenario: "準備播放畫面", optimize_race_time: "找完賽最快的進站辦法", simulate_field: "模擬全場比賽",
     short_term_outlook: "算現在進站會排第幾", query_history: "查歷年紀錄", blind_review: "翻這場比賽的紀錄" };
   const SKILL_ZH = { "pit-window-analysis": "進站時機分析", "race-time-optimization": "全場最快完賽", "safety-car-response": "Safety Car 應對",
-    "post-race-review": "賽後檢討", "counterfactual-replay": "假設情境重播" };
+    "post-race-review": "賽後檢討", "counterfactual-replay": "指定換法試算", "lap-time-forecast": "圈速預測" };
   const STATE_ZH = { idle: "等待中", active: "正在做", done: "完成", failed: "被擋下", skipped: "這次沒用到" };
 
   let s = null, clock = null, slot = 0;

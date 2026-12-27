@@ -4,15 +4,21 @@ Only `name` and `description` from each SKILL.md front matter enter the prompt a
 start. Every body or reference load is recorded with its size and hash so the
 context cost of Skills can be measured; tokens stay None unless the model
 service reports them.
+
+Each body has one part per role (ROLE_SECTIONS). With four roles, every role gets
+its own part; a single agent reads the whole body.
 """
 from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
-# 原計畫書的四個核心 Skills；race-time-optimization 是後來加的第五個。
+# 原計畫書的四個核心 Skills；race-time-optimization 和 lap-time-forecast 是後來加的。
 CORE_SKILLS = ("pit-window-analysis", "safety-car-response", "counterfactual-replay", "post-race-review")
+# Author is the Supervisor when it writes the answer.
+ROLE_SECTIONS = {"Strategy": "計算步驟", "Author": "寫答案", "Risk Reviewer": "檢查重點"}
 
 
 class SkillLibrary:
@@ -55,7 +61,9 @@ class SkillLibrary:
             raise ValueError(f"Unknown skill: {name}")
         text = (self.dir / name / "SKILL.md").read_text(encoding="utf-8")
         body = text.split("---", 2)[2].strip() if text.startswith("---") else text
+        parts = re.split(r"^## +(.+?) *$", body, flags=re.M)
         return {"name": name, "body": body, "loaded_characters": len(body),
+                "sections": {title: part.strip() for title, part in zip(parts[1::2], parts[2::2])},
                 "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "tokens": None}
 
     def reference(self, name: str = "rules") -> dict:

@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
 
+from agents.evaluation import paired_difference
 from agents.llm import MODEL
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,6 +148,32 @@ def combine(paths, out: Path):
     return out
 
 
+def skills_on_60(model: str) -> tuple[dict | None, str | None]:
+    """The newest completed run that asked the 60 questions with and without Skills, for the same model."""
+    for path in sorted((ROOT / "reports/agent_eval").glob("formal-skill-*.json"), reverse=True):
+        run = json.loads(path.read_text(encoding="utf-8"))
+        if run.get("completed") and run["llm"]["model"] == model and {"C3", "C4"} <= set(run["summary"]):
+            rows = {a: [r for r in run["rows"] if r["architecture"] == a] for a in ("C3", "C4")}
+            return {"rows": rows, "paired": {k: paired_difference(rows["C3"], rows["C4"], k)
+                                             for k in ("model_success", "success", "tool_and_arguments_correct")}}, path.relative_to(ROOT).as_posix()
+    return None, None
+
+
+def skills_section(run: dict, source: str) -> list[str]:
+    counts = {a: {k: sum(bool(r[k]) for r in rows) for k in run["paired"]} for a, rows in run["rows"].items()}
+    total = len(run["rows"]["C3"])
+    lines = ["", f"## 有沒有 Skills：{total} 題", "", f"來源：`{source}`。同一個模型、同一版程式，每題各問一次。", "",
+             "| 項目 | C3 沒有 Skills | C4 有 Skills | C4 − C3 | 95% 範圍 |", "| --- | ---: | ---: | ---: | ---: |"]
+    for key, label in (("model_success", "模型自己答對"), ("success", "加上固定格式補救"), ("tool_and_arguments_correct", "工具和參數正確")):
+        p = run["paired"][key]
+        lines.append(f"| {label} | {counts['C3'][key]}／{total} | {counts['C4'][key]}／{total} | {p['difference']} | {p['ci95'][0]} 到 {p['ci95'][1]} |")
+    low, high = run["paired"]["model_success"]["ci95"]
+    verdict = "Skills 有幫助。" if low > 0 else "有 Skills 反而比較差。" if high < 0 else "**看不出 Skills 有沒有幫助。**"
+    return lines + ["", f"跑之前先訂好：看「模型自己答對」，95% 範圍完全大於 0 才算有幫助。結果：{verdict}",
+                    "這些題目在修正程式時看過，而且每題只問一次。",
+                    "這是 Skills 分段以前考的，當時只有策略角色讀得到 Skill；分段後沒有重考。"]
+
+
 def generate(path: Path, followup: Path = None):
     path = Path(path)
     path = path.resolve() if path.is_absolute() else (ROOT / path).resolve()
@@ -165,9 +192,10 @@ def generate(path: Path, followup: Path = None):
             break
     formal = report["set"] == "agent_formal_60"
     all_right = all(s["task_success_rate"] == 1 for s in report["summary"].values())
+    skills, skills_source = (None, None) if formal else skills_on_60(report["llm"]["model"])
     names = {"C1": "一個 AI", "C2": "一個 AI＋Skills", "C3": "四角色", "C4": "四角色＋Skills（網站使用）"}
     lines = ["# RQ4：Skills 和四個角色能不能讓 AI 更可靠？", "",
-             "資料範圍：正式評估。" if formal else "**答案：還不能說。** 只考了開發題" + ("，每種架構都完成全部題目，分不出高下" if all_right else "") + "；正式測試沒有做。", "",
+             "資料範圍：正式評估。" if formal else "**答案：還不能說。** 只考了開發題" + ("，每種架構都完成全部題目，分不出高下" if all_right else "") + ("；60 題只比過有沒有 Skills（見下方）。" if skills else "；正式測試沒有做。"), "",
              f"來源：`{path.relative_to(ROOT).as_posix()}`；模型：`{report['llm']['model']}`；測試完成：{report.get('completed', '舊報告未標示')}。", "",
              "| 架構 | 次數 | 任務成功率 | 模型直接成功率 | 工具與參數正確率 | 答案語意通過率 | 模板回退率 | P95（秒） |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -186,6 +214,8 @@ def generate(path: Path, followup: Path = None):
         if p:
             lines.append(f"| {b} − {a} | {what} | {p['difference']} | {p['ci95'][0]} 到 {p['ci95'][1]} | {p['paired_cases']} |")
     lines += ["", "差異是 0 是因為兩邊都完成全部題目，題目太少也太簡單，**不能證明兩者一樣好**。" if all_right and not formal else ""]
+    if skills:
+        lines += skills_section(skills, skills_source)
     if later:
         lines += followup_section(later, later_source, report)
     if reviewer:
@@ -208,6 +238,7 @@ def generate(path: Path, followup: Path = None):
         "summary": report["summary"], "paired": report.get("paired", {}),
         "followup": {"source": later_source, "completed": later.get("completed", False), "summary": later["summary"],
                      "paired": later.get("paired", {}), "resumed_at": later.get("resumed_at", [])} if later else None,
+        "skills_on_60": {"source": skills_source, "paired": skills["paired"]} if skills else None,
         "reviewer_source": reviewer_source,
         "reviewer": reviewer}, ensure_ascii=False, indent=2), encoding="utf-8")
 

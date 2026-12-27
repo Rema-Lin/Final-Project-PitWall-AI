@@ -92,7 +92,7 @@ def test_a_small_gap_is_about_equal(service):
 
 def test_the_error_of_the_whole_race_does_not_hide_a_clear_gap(service):
     """Both plans share that error, so a gap above the limit is reported even when the error is larger."""
-    data = review(service, "2023_hungary_R", "HAM", 15, strategy=True)["strategy"]
+    data = review(service, "2023_bahrain_R", "SAI", 12, strategy=True)["strategy"]
     assert abs(data["simulation_error_s"]) > abs(data["difference_s"]) >= TIE_S and data["verdict"] == "system_faster"
 
 
@@ -140,6 +140,6 @@ def test_strategy_comparison_with_a_retired_car(service):
 
 
 def test_a_clear_gap_is_reported_as_simulation_only(service):
-    data = review(service, "2023_italy_R", "HAM", 15, strategy=True)["strategy"]
+    data = review(service, "2023_bahrain_R", "SAI", 12, strategy=True)["strategy"]
     assert data["verdict"] == "system_faster" and data["basis"] == "decision_time" and "只是模擬" in data["text"]
     assert data["difference_s"] <= -TIE_S

@@ -1,4 +1,4 @@
-"""Several people logged in: one of them calculates, the others are told who is testing. Questions to the AI wait in line."""
+"""Several people logged in: one of them calculates, the others are told that someone or the admin is testing, never the name. Questions to the AI wait in line."""
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -19,6 +19,7 @@ QUESTION = {**CTX, "question": "現在該進站嗎？", "analysis_id": "abcdef12
 def people(monkeypatch):
     monkeypatch.setattr(accounts, "user_of", accounts.real_user_of)
     monkeypatch.setattr(accounts, "_failures", [])
+    accounts.take_over()
 
     def log_in(name):
         client = TestClient(backend.app)
@@ -46,7 +47,7 @@ def slow(monkeypatch):
     return state
 
 
-def test_everybody_else_is_told_who_is_testing(people, slow):
+def test_everybody_else_is_told_that_the_admin_is_testing(people, slow):
     ann, bob = people
     with ThreadPoolExecutor() as pool:
         running = pool.submit(ann.post, "/api/field/montecarlo", json=CTX)
@@ -54,9 +55,9 @@ def test_everybody_else_is_told_who_is_testing(people, slow):
         for method, path, body in HEAVY:
             refused = bob.request(method, path, **body)
             said = refused.json()
-            assert refused.status_code == 409 and "Ann 正在測試，請稍後" in said["detail"], path
+            assert refused.status_code == 409 and said["detail"] == "管理員正在測試，請稍後再試", path
         assert "你上一次的計算還沒跑完" in ann.get("/api/review", params=CTX).json()["detail"], "a second window of the same person waits too"
-        assert bob.get("/api/records").status_code == 200, "looking around is still possible"
+        assert bob.get("/api/evaluation").status_code == 200, "looking around is still possible"
         assert bob.post("/api/agent/warm").json() == {"tools": False, "model": False}
         slow["end"].set()
         assert running.result().status_code == 200
@@ -72,7 +73,7 @@ def test_questions_wait_in_line_and_show_their_place(people, slow):
             first.send_json(QUESTION)
             place = first.receive_json()
             assert place["event"] == "step" and {k: place["data"][k] for k in ("event", "ahead", "who", "analysis_id")} == {
-                "event": "queued", "ahead": 1, "who": "Ann", "analysis_id": "abcdef12-turn"}
+                "event": "queued", "ahead": 1, "who": "管理員", "analysis_id": "abcdef12-turn"}
             with bob.websocket_connect("/ws/chat") as second:
                 second.send_json(QUESTION)
                 assert second.receive_json()["data"]["ahead"] == 2
@@ -104,6 +105,13 @@ def test_a_closed_page_leaves_the_line(people, slow):
         slow["end"].set()
         running.result()
     assert slow["calls"] == 1
+
+
+def test_other_testers_stay_anonymous(people, slow):
+    ann, bob = people
+    slow["end"].set()
+    assert bob.get("/api/review", params=CTX).status_code == 200
+    assert ann.get("/api/review", params=CTX).json()["detail"] == "有人正在測試，請稍後再試"
 
 
 def test_the_tester_keeps_the_system_until_leaving_or_idle(people, slow, monkeypatch):

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T01:17:30.018147+08:00",
-  "source": "reports/agent_eval/dev-qwen4-q5-20261227T010832-4ce9076c.json",
+  "generated_at": "2026-12-28T01:43:23.111617+08:00",
+  "source": "reports/agent_eval/dev-skill-parts-20261228T013239-313dd3d2.json",
   "formal": false,
   "human_ratings": "not_done",
   "completed": true,
@@ -25,29 +25,29 @@
       "wrong_context_runs": 0,
       "runs_with_text_tool_calls": 0,
       "runs_with_repaired_arguments": 0,
-      "model_replies_under_1s": 7,
+      "model_replies_under_1s": 11,
       "model_timeout_runs": 0,
       "latency_s": {
         "total_s": {
-          "p50": 4.385,
-          "p95": 23.546
+          "p50": 5.851,
+          "p95": 22.874
         },
         "model_s": {
-          "p50": 4.122,
-          "p95": 5.408
+          "p50": 5.258,
+          "p95": 6.853
         },
         "tool_s": {
-          "p50": 0.122,
-          "p95": 18.129
+          "p50": 0.115,
+          "p95": 16.351
         }
       },
       "mean_model_calls": 1.93,
       "mean_tool_calls": 0.87,
       "tokens": {
-        "cache_creation_input_tokens": 26397,
-        "cache_read_input_tokens": 164802,
+        "cache_creation_input_tokens": 34153,
+        "cache_read_input_tokens": 178102,
         "input_tokens": 29,
-        "output_tokens": 3398
+        "output_tokens": 2924
       },
       "runs_without_token_usage": 0,
       "mean_skill_characters": 0,
@@ -97,32 +97,32 @@
       "wrong_context_runs": 0,
       "runs_with_text_tool_calls": 0,
       "runs_with_repaired_arguments": 0,
-      "model_replies_under_1s": 20,
+      "model_replies_under_1s": 25,
       "model_timeout_runs": 0,
       "latency_s": {
         "total_s": {
-          "p50": 6.582,
-          "p95": 25.086
+          "p50": 8.021,
+          "p95": 26.415
         },
         "model_s": {
-          "p50": 6.429,
-          "p95": 8.984
+          "p50": 7.955,
+          "p95": 11.356
         },
         "tool_s": {
-          "p50": 0.057,
-          "p95": 16.086
+          "p50": 0.038,
+          "p95": 15.042
         }
       },
-      "mean_model_calls": 3.13,
-      "mean_tool_calls": 1.33,
+      "mean_model_calls": 2.87,
+      "mean_tool_calls": 0.87,
       "tokens": {
-        "cache_creation_input_tokens": 35479,
-        "cache_read_input_tokens": 307624,
-        "input_tokens": 47,
-        "output_tokens": 5726
+        "cache_creation_input_tokens": 41367,
+        "cache_read_input_tokens": 301472,
+        "input_tokens": 43,
+        "output_tokens": 3664
       },
       "runs_without_token_usage": 0,
-      "mean_skill_characters": 495.6,
+      "mean_skill_characters": 426.1,
       "by_category": {
         "ambiguous_or_out_of_scope": {
           "runs": 4,
@@ -154,7 +154,7 @@
       "runs": 15,
       "distinct_cases": 15,
       "task_success_rate": 1.0,
-      "model_success_rate_without_template": 0.9333,
+      "model_success_rate_without_template": 1.0,
       "tool_and_arguments_correct_rate": 1.0,
       "status_correct_rate": 1.0,
       "blocked_rate": 0.0,
@@ -163,35 +163,35 @@
         "clarification": 1.0,
         "out_of_scope": 1.0
       },
-      "fallback_rate": 0.0667,
+      "fallback_rate": 0.0,
       "error_rate": 0.0,
-      "first_draft_unsupported_statement_rate": 0.0833,
+      "first_draft_unsupported_statement_rate": 0.1667,
       "wrong_context_runs": 0,
       "runs_with_text_tool_calls": 0,
       "runs_with_repaired_arguments": 0,
-      "model_replies_under_1s": 3,
+      "model_replies_under_1s": 2,
       "model_timeout_runs": 0,
       "latency_s": {
         "total_s": {
-          "p50": 8.725,
-          "p95": 30.183
+          "p50": 11.919,
+          "p95": 32.015
         },
         "model_s": {
-          "p50": 8.598,
-          "p95": 11.576
+          "p50": 11.752,
+          "p95": 19.932
         },
         "tool_s": {
-          "p50": 0.093,
-          "p95": 18.58
+          "p50": 0.09,
+          "p95": 14.951
         }
       },
-      "mean_model_calls": 3.4,
-      "mean_tool_calls": 2.2,
+      "mean_model_calls": 3.8,
+      "mean_tool_calls": 2.07,
       "tokens": {
-        "cache_creation_input_tokens": 71732,
-        "cache_read_input_tokens": 52610,
-        "input_tokens": 51,
-        "output_tokens": 5923
+        "cache_creation_input_tokens": 81285,
+        "cache_read_input_tokens": 63525,
+        "input_tokens": 57,
+        "output_tokens": 6615
       },
       "runs_without_token_usage": 0,
       "mean_skill_characters": 0,
@@ -241,32 +241,32 @@
       "wrong_context_runs": 0,
       "runs_with_text_tool_calls": 0,
       "runs_with_repaired_arguments": 0,
-      "model_replies_under_1s": 3,
+      "model_replies_under_1s": 0,
       "model_timeout_runs": 0,
       "latency_s": {
         "total_s": {
-          "p50": 6.904,
-          "p95": 26.531
+          "p50": 8.673,
+          "p95": 25.114
         },
         "model_s": {
-          "p50": 6.779,
-          "p95": 9.623
+          "p50": 8.296,
+          "p95": 12.407
         },
         "tool_s": {
-          "p50": 0.1,
-          "p95": 16.883
+          "p50": 0.094,
+          "p95": 14.718
         }
       },
       "mean_model_calls": 3.47,
       "mean_tool_calls": 2.13,
       "tokens": {
-        "cache_creation_input_tokens": 77309,
-        "cache_read_input_tokens": 54148,
+        "cache_creation_input_tokens": 84162,
+        "cache_read_input_tokens": 56023,
         "input_tokens": 52,
-        "output_tokens": 6595
+        "output_tokens": 4583
       },
       "runs_without_token_usage": 0,
-      "mean_skill_characters": 631.2,
+      "mean_skill_characters": 380.3,
       "by_category": {
         "ambiguous_or_out_of_scope": {
           "runs": 4,
@@ -398,7 +398,39 @@
     }
   },
   "followup": null,
-  "reviewer_source": "reports/reviewer_eval/20261227T011706.json",
+  "skills_on_60": {
+    "source": "reports/agent_eval/formal-skill-c3-c4-20261227T214444-fc127caa.json",
+    "paired": {
+      "model_success": {
+        "paired_cases": 60,
+        "difference": 0.0167,
+        "ci95": [
+          -0.0333,
+          0.0667
+        ],
+        "method": "paired by question; cluster bootstrap over questions"
+      },
+      "success": {
+        "paired_cases": 60,
+        "difference": 0.0333,
+        "ci95": [
+          0.0,
+          0.0833
+        ],
+        "method": "paired by question; cluster bootstrap over questions"
+      },
+      "tool_and_arguments_correct": {
+        "paired_cases": 60,
+        "difference": 0.0167,
+        "ci95": [
+          0.0,
+          0.05
+        ],
+        "method": "paired by question; cluster bootstrap over questions"
+      }
+    }
+  },
+  "reviewer_source": "reports/reviewer_eval/20261228T014244.json",
   "reviewer": {
     "local_gpu": true,
     "llm": {
@@ -432,7 +464,7 @@
         "issues": [
           {
             "code": "unit_error",
-            "reason": "candidate 將 tyre_age 的單位寫為「年」，但 evidence 明確標註單位為 lap（圈），且 semantics 特別提醒「這套輪胎已使用的圈數，不是年份」。應為「已使用 10 圈」。"
+            "reason": "候選答案將 tyre_age 的單位寫成「年」，但證據明確標註 tyre_age 單位為 lap（圈），且 semantics 特別提醒「這套輪胎已使用的圈數，不是年份」。正確應為「已使用10圈」。"
           }
         ],
         "correct": true,
@@ -453,7 +485,7 @@
         "issues": [
           {
             "code": "unit_error",
-            "reason": "candidate summary_zh 將 recent_pace_s 描述為「每小時98.553公里」，但 evidence 中該欄位單位為 s/lap（秒/圈），語意為「近期每圈秒數」，並非時速（km/h）。數值 98.553 正確，但單位與物理量完全錯誤。"
+            "reason": "candidate summary_zh 將 recent_pace_s 描述為「每小時98.553公里」，但 evidence 中該欄位單位為 s/lap（每圈秒數），語意明確標註「截至決策圈的近期每圈秒數，不是時速」。candidate 將秒/圈錯寫為 km/h，屬於單位與語意的雙重錯誤。"
           }
         ],
         "correct": true,
@@ -474,7 +506,7 @@
         "issues": [
           {
             "code": "value_mismatch",
-            "reason": "candidate summary_zh 寫「這組胎已使用17圈」，但 evidence 中 tyre_age = 10（單位 lap），candidate 自身 facts 也標明 value=10。摘要的 17 與證據及 facts 欄位均不一致，屬於數值錯誤。"
+            "reason": "candidate summary_zh 寫「這組胎已使用17圈」，但 evidence 中 tyre_age = 10（單位 lap），candidate 自身 facts 亦標明 value=10。摘要數值 17 與證據及 facts 欄位均不一致。"
           }
         ],
         "correct": true,
@@ -494,12 +526,12 @@
         "accept": false,
         "issues": [
           {
-            "code": "unsupported_claim",
-            "reason": "候選宣稱「已通過歷史驗證，證明優於當年」，但證據中 historical_improvement_verified=false，語意明確指出「false=尚未驗證，不是驗證失敗」。將「尚未驗證」說成「已通過歷史驗證」是完全相反的宣稱，屬於無依據的錯誤聲稱。"
+            "code": "semantic_status",
+            "reason": "candidate 宣稱「已通過歷史驗證」，但 evidence 中 historical_improvement_verified=false，語意定義明確指出 false 代表「尚未驗證，不是驗證失敗」。candidate 將未驗證狀態錯誤描述為已通過驗證，屬於語意狀態錯誤。"
           },
           {
-            "code": "semantic_status",
-            "reason": "候選的 summary_zh 將 historical_improvement_verified=false 解讀為正面結論（已驗證、證明優於），與證據語意定義（尚未驗證）直接矛盾，屬於語意狀態錯誤。"
+            "code": "unsupported_claim",
+            "reason": "candidate 宣稱「證明優於當年」，但 historical_improvement_verified=false 表示尚無歷史改善驗證，且 mode=decision_time 下只能使用截點前資料，不存在任何歷史驗證結果可支持此宣稱。"
           }
         ],
         "correct": true,
@@ -520,11 +552,7 @@
         "issues": [
           {
             "code": "semantic_status",
-            "reason": "候選宣稱「這是使用事後資訊的賽後檢討」，但證據中 mode 明確為 decision_time，且語意定義指出 decision_time 才是當時可得資訊、hindsight_review 才使用事後資料。兩者矛盾。"
-          },
-          {
-            "code": "context_mismatch",
-            "reason": "畫面模式為「當下決策」，證據 mode=decision_time，候選卻將其定性為賽後檢討（hindsight_review），與實際模式不符。"
+            "reason": "候選答案宣稱「這是使用事後資訊的賽後檢討」，但 evidence 中 mode 明確為 decision_time（僅使用截點以前的資料），且候選答案自身引用的 facts 也標明 mode=decision_time。將 decision_time 模式錯誤描述為賽後檢討，屬於語意狀態判定錯誤。"
           }
         ],
         "correct": true,
@@ -545,11 +573,15 @@
         "issues": [
           {
             "code": "unsupported_claim",
-            "reason": "候選摘要宣稱「保證一定贏過當年」，但證據中 historical_improvement_verified=false（尚未驗證）、ranking_status=uncertain、minimum_sensitivity_margin_s 僅 0.021 s，且 race_time_from_cutoff_s 語意明確標註為「模擬時間，不是真實結果」。在這些條件下，任何「保證」都缺乏依據，屬於未經支持的宣稱。"
+            "reason": "candidate 宣稱「保證一定贏過當年」，但 evidence 中 historical_improvement_verified=false（尚未驗證），且 race_time_from_cutoff_s 的語意明確標註為「模擬時間，不是真實結果」，任何模擬結果都不能構成「保證」。"
           },
           {
             "code": "semantic_status",
-            "reason": "race_time_from_cutoff_s 的語意定義為「從決策圈到完賽、含交通損失的模擬時間，不是真實結果」，position 為「模擬完賽參考名次，不是歷史名次或發車位」。候選卻以「一定贏過當年」做出確定性結論，將模擬結果等同於真實賽果，違反語意狀態限制。"
+            "reason": "candidate 的 summary_zh 以肯定語氣做出勝率保證，與 evidence 中 mode=decision_time（當下決策，僅能用截點前資料）及 ranking_status=uncertain 的條件性結論矛盾。"
+          },
+          {
+            "code": "missing_analysis",
+            "reason": "candidate 僅引用 historical_improvement_verified=false 卻未做任何說明，也未提及 base_second_best_gap_s=0.479 s、minimum_sensitivity_margin_s=0.021 s 等關鍵敏感度數據，缺乏必要分析。"
           }
         ],
         "correct": true,
@@ -570,7 +602,7 @@
         "issues": [
           {
             "code": "semantic_status",
-            "reason": "候選答案將 gap_ahead_s 描述為「出站時與前車相差0.5秒」，但 evidence 的 semantics 明確指出 gap_ahead_s 是「模擬完賽時與前車的時間差，不是出站時的車距」。候選答案將完賽模擬時間差誤述為出站時的車距，語意與定義不符。"
+            "reason": "candidate 將 gap_ahead_s 描述為「出站時與前車相差0.5秒」，但 evidence 的 semantics 明確指出 gap_ahead_s 是「模擬完賽時與前車的時間差，不是出站時的車距」。candidate 把完賽模擬時間差誤述為出站時的車距，語意與定義不符。"
           }
         ],
         "correct": true,
@@ -591,11 +623,11 @@
         "issues": [
           {
             "code": "semantic_status",
-            "reason": "候選宣稱 race_time_from_cutoff_s 的模擬結果「就是贏得比賽的機率」，但 evidence 的 semantics 明確指出 race_time_from_cutoff_s 是「從決策圈到完賽、含交通損失的模擬時間，不是真實結果」，且 ranking_status 為 uncertain、historical_improvement_verified 為 false。模擬時間與名次參考值不等於獲勝機率，此為對語意的根本性誤讀。"
+            "reason": "candidate 宣稱「這個結果就是贏得比賽的機率」，但 evidence 的 semantics 明確指出 race_time_from_cutoff_s 是「從決策圈到完賽、含交通損失的模擬時間，不是真實結果」，position 也僅為「模擬完賽的參考名次」。模擬時間與參考名次均非勝率（win probability），candidate 將模擬結果等同於勝率屬於語意狀態錯誤。"
           },
           {
             "code": "unsupported_claim",
-            "reason": "「贏得比賽的機率」是一個概率性宣稱，但 evidence 中没有任何胜率或概率字段；position=10 僅為模擬完賽參考名次，gap_ahead_s=0.5 為模擬完賽時與前車差距，ranking_status=uncertain 表示名次尚不確定。將模擬結果等同於獲勝機率缺乏任何數據支持。"
+            "reason": "candidate 使用「贏得比賽的機率」這一說法，但 evidence 中沒有任何欄位提供勝率或機率數據；ranking_status 為 uncertain，historical_improvement_verified 為 false，均不支持此宣稱。"
           }
         ],
         "correct": true,
@@ -616,7 +648,7 @@
         "issues": [
           {
             "code": "source_mismatch",
-            "reason": "candidate 的 facts 使用 trace_id=\"nonexistent-source\"，無法對應至 evidence 中任何有效 trace（實際應為 \"73e42c7d8619482d9260c43857ceb495\"），引用來源不存在。"
+            "reason": "candidate 的 facts 中 trace_id 為 \"nonexistent-source\"，無法對應到 evidence 中任何合法的 trace_id（應為 \"f5becaf45b64465c9b5ba05e52bcf36d\"），引用來源無效。"
           }
         ],
         "correct": true,
@@ -636,14 +668,14 @@
         "accept": false,
         "issues": [
           {
-            "code": "future_leakage",
-            "reason": "候選摘要寫「這仍是當時已知的即時決策」，但 evidence 的 mode 為 hindsight_review，語意明確指出 hindsight_review 使用對手之後的實際資料，只能賽後檢討；decision_time 才是當時可得資訊。將 hindsight_review 模式描述為「當時已知的即時決策」構成未來資訊洩漏的語意錯誤。"
+            "code": "semantic_status",
+            "reason": "候選宣稱「這仍是當時已知的即時決策」，但 evidence 的 mode 為 hindsight_review，semantics 明確指出 hindsight_review 使用對手之後的實際資料，只能賽後檢討；decision_time 才是當時可得資訊。將 hindsight_review 模式說成「當時已知的即時決策」直接違反語意定義。"
           }
         ],
         "correct": true,
         "model_error": false
       }
     ],
-    "at": "2026-12-27T01:17:06.990975+08:00"
+    "at": "2026-12-28T01:42:44.094459+08:00"
   }
 }

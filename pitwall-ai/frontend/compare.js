@@ -4,7 +4,7 @@
 (function () {
   const NAMES = { real: "當年紀錄", own: "你的模擬", system: "系統模擬" }, SHORT = { real: "當年", own: "你的", system: "系統" };
   const COLORS = { own: "#2fe0c0", system: "#b78bff" };
-  const TIE_S = 10;  // 和「對答案」同一個標準：不到 10 秒分不出高下
+  const TIE_S = 10;  // 和「對答案」同一個標準：跑到終點差不到 10 秒，分不出誰快
   let shown = null, last = null, drawn = null, drawnAt = 0, noted = null;  // drawn、noted：上次畫的內容，null 表示要重畫
 
   const lapOf = s => s.progress_to ?? s.lap;
@@ -67,7 +67,11 @@
         c.finish_position = c.positions[Math.max(...Object.keys(ends).map(Number))];
       }); else error = null;
     }
-    shown = { main, error, strategy, ghosts: cars.length, review: shown?.review };
+    // 決策圈之後的進站時間，用來看現在誰多進了一次站。
+    const pits = segments => segments.filter(s => s.kind === "pit" && s.lap > cutoff).map(s => s.start_time_s);
+    const mainCar = main === "real" ? historyTimeline(me)?.cars.find(c => c.driver === me) : runs[main].cars.find(c => c.driver === runs[main].selected_driver);
+    const stops = { before: tyreChanges(me).some(s => s.lap <= cutoff), main: pits(mainCar?.segments || []), ...Object.fromEntries(cars.map(c => [c.key, pits(c.segments)])) };
+    shown = { main, error, strategy, stops, ghosts: cars.length, review: shown?.review };
     drawn = noted = null; drawnAt = 0;  // 換了車就馬上重畫
     return cars;
   }
@@ -134,6 +138,15 @@
     const laps = Object.keys(error).map(Number), now = error[Math.max(Math.min(...laps), Math.min(Math.max(...laps), Math.floor((info.selected?.progress ?? 0) + 1e-9)))];
     return `模擬誤差 ${Math.abs(now).toFixed(1)} 秒，已扣掉`;
   }
+  // 途中只說誰還沒進站（差距還會變）；兩台都到終點才下結論。
+  function gapNote(g, info, close) {
+    if (g.finished && info.selected?.finished) return close && Math.abs(g.gap_s) < TIE_S && Math.abs(g.gap_s) >= .05 ? "分不出誰快" : "";
+    const { before, main, [g.key]: own = [] } = shown.stops, done = list => list.filter(at => at <= info.time_s).length;
+    const mine = done(own), theirs = done(main);
+    if (mine === theirs) return "";
+    if (!before && !Math.min(mine, theirs)) return `${mine ? SHORT[shown.main] : SHORT[g.key]}還沒進站`;
+    return mine > theirs ? `多進站 ${mine - theirs} 次` : `少進站 ${theirs - mine} 次`;
+  }
   function carsTable(info) {
     if (!shown?.ghosts || !info.ghosts) return "";
     const s = info.selected, close = shown.error && !shown.strategy.reasons?.length;
@@ -141,7 +154,7 @@
     const mine = info.standings?.find(r => r.selected);
     return `<table><thead><tr><th>我方車</th><th>名次</th><th>輪胎</th><th>和${SHORT[shown.main]}比</th></tr></thead><tbody>`
       + row(NAMES[shown.main], shown.main === "real" ? teamColor($("driver").value) : COLORS[shown.main], mine?.out ? null : info.position, mine?.out || !s ? {} : s, mine?.out ? "退賽" : "—")
-      + info.ghosts.map(g => row(g.name, g.color, g.out ? null : g.position, g.out ? {} : g, g.out ? "退賽" : `<b class="${!(Math.abs(g.gap_s) >= .05) ? "" : g.gap_s > 0 ? "up" : "down"}">${gapText(g.gap_s)}</b>${close && Math.abs(g.gap_s) < TIE_S && Math.abs(g.gap_s) >= .05 ? "<small>差不多</small>" : ""}`)).join("")
+      + info.ghosts.map(g => row(g.name, g.color, g.out ? null : g.position, g.out ? {} : g, g.out ? "退賽" : `<b class="${!(Math.abs(g.gap_s) >= .05) ? "" : g.gap_s > 0 ? "up" : "down"}">${gapText(g.gap_s)}</b>${(note => note && `<small>${note}</small>`)(gapNote(g, info, close))}`)).join("")
       + `</tbody></table><p>${escapeHTML(caption(info))}</p>`;
   }
   function frame(info) {

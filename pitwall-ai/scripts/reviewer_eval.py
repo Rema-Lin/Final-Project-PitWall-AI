@@ -14,6 +14,7 @@ from agents.runtime import AgentRuntime, _Run
 
 ROOT = Path(__file__).resolve().parents[1]
 CTX = {"session_id": "2025_bahrain_R", "driver": "VER", "as_of_lap": 20}
+SKILL_FOR = {("optimize_race_time", "decision_time"): "race-time-optimization", ("optimize_race_time", "hindsight_review"): "post-race-review"}  # a lookup opens none
 
 
 def challenges(tools):
@@ -65,6 +66,9 @@ def evaluate(llm, tools, cases=None):
     for case in cases or challenges(tools):
         run = _Run(runtime, "核對當前所選賽事的策略說明", ScreenContext(**CTX, mode=case["mode"]), "C4", None, uuid.uuid4().hex)
         run.evidence = case["evidence"]
+        skill = SKILL_FOR.get((case["evidence"][0]["tool"], case["mode"]))
+        if skill:
+            run.load_skill("Supervisor", skill)  # the reviewer reads its part of the Skill, as on the website
         try:
             verdict = run.review_candidate(case["candidate"])
             row = {"id": case["id"], "expected_accept": case["expected_accept"], **verdict,
