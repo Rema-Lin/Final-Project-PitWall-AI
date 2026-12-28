@@ -61,13 +61,13 @@ def assistant_message(reply: LLMReply) -> dict:
     return {"role": "assistant", "content": reply.content or [{"type": "text", "text": reply.text or "（無文字）"}]}
 
 
-def tool_results_message(results: list[tuple[str, Any, bool]]) -> dict:
-    """results: (tool_use_id, JSON-serialisable content, is_error)."""
+def tool_results_message(results: list[tuple[str, Any, bool]], note: str = "") -> dict:
+    """results: (tool_use_id, JSON-serialisable content, is_error). note: what to do next, after the results."""
     return {"role": "user", "content": [
         {"type": "tool_result", "tool_use_id": call_id,
          "content": content if isinstance(content, str) else json.dumps(content, ensure_ascii=False),
          **({"is_error": True} if is_error else {})}
-        for call_id, content, is_error in results]}
+        for call_id, content, is_error in results] + ([{"type": "text", "text": note}] if note else [])}
 
 
 def parse_json_object(text: str) -> dict:
@@ -140,6 +140,7 @@ class ServerLLM:
         self.base_url, self.model = base_url.rstrip("/"), model
         self.timeout_s, self.max_tokens, self.retries = float(timeout_s), int(max_tokens), retries
         self._checked, self._problem = 0.0, None
+        self.reachable = False  # the last check got an answer, whatever it said
         self.hardware = hardware  # label from the settings, not detected
         self._key = key
         self._client = httpx.Client(
@@ -169,7 +170,9 @@ class ServerLLM:
         """Why the server cannot be used now, or None. It answers with whatever model is loaded, without an error, so the name is checked."""
         if not self._checked or time.monotonic() - self._checked > max_age_s:
             try:
+                self.reachable = False
                 health = self._client.get(self.base_url + "/health", timeout=5)
+                self.reachable = True
                 loaded = health.json().get("model") if health.is_success else None
                 self._problem = (f"AI 伺服器沒有正常回應（HTTP {health.status_code}）" if not health.is_success
                                  else None if loaded == self.model else f"AI 伺服器現在載入的是 {loaded}，不是 {self.model}")

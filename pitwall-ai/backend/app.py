@@ -99,7 +99,7 @@ def tool_result(name: str, arguments: dict, user: str | None = None):
 _model = {"client": None, "ready": None}  # ready: None until the first check
 
 
-def model_problem(log: bool = False) -> str | None:
+def model_problem(log: bool = False, max_age_s: float = 30) -> str | None:
     """Why the AI cannot be used now, or None when it can (or is not set up at all)."""
     from agents.llm import LLMError, ServerLLM
     try:
@@ -109,7 +109,7 @@ def model_problem(log: bool = False) -> str | None:
         if log:
             logging.getLogger("uvicorn.error").warning("AI: %s", exc)
         return None
-    problem = _model["client"].problem()
+    problem = _model["client"].problem(max_age_s)
     _model["ready"] = problem is None
     if log:
         logging.getLogger("uvicorn.error").log(logging.WARNING if problem else logging.INFO, "AI: %s", problem or f"{_model['client'].model} ready")
@@ -309,6 +309,15 @@ def unlock_account(request: Request, form: AccountName):
 def health():
     from agents.llm import api_key
     return {"status": "ok", "runtime": "cpu", "llm_enabled": bool(api_key()[0]), "llm_ready": _model["ready"], "version": app.version}
+
+
+@app.get("/api/gpu")
+def gpu():
+    """For the badge at the top of the page, which asks every 30 s. It does not count as using the system (accounts.QUIET_PATHS)."""
+    problem = model_problem(max_age_s=10)
+    client = _model["client"]
+    state = "unset" if client is None else "connected" if problem is None else "error" if client.reachable else "failed"
+    return {"state": state, "problem": problem}
 
 
 @app.get("/api/agent/status")

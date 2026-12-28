@@ -64,6 +64,15 @@ def test_everybody_else_is_told_that_the_admin_is_testing(people, slow):
     assert slow["calls"] == slow["most"] == 1
 
 
+def test_the_gpu_badge_does_not_keep_the_system_taken(people, monkeypatch):
+    ann, _ = people
+    monkeypatch.setattr(backend, "model_problem", lambda **kwargs: None)
+    monkeypatch.setitem(turn._now, "user", "Ann")
+    monkeypatch.setitem(turn._now, "seen", 1.0)
+    assert ann.get("/api/gpu").status_code == 200 and turn._now["seen"] == 1.0
+    assert ann.get("/api/me").status_code == 200 and turn._now["seen"] > 1.0
+
+
 def test_questions_wait_in_line_and_show_their_place(people, slow):
     ann, bob = people
     with ThreadPoolExecutor() as pool:

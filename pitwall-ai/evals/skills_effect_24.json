@@ -1,0 +1,2331 @@
+{
+ "set": "skills_effect_24",
+ "saved_at": "2026-12-28T21:27:45+08:00",
+ "seed": 20261228,
+ "plan": {
+  "compare": "C3（四個角色、沒有 Skills）和 C4（四個角色、有 Skills）；同一個模型、工具和程式檢查",
+  "runs": "24 題 x 2 種 x 3 次 = 144 次；每題輪流先問，減少先後順序的影響",
+  "correct": "主要結果。該用的工具用對參數並成功，回答有發布，而且寫出該工具結果的結論（進站圈和輪胎、名次、時間或差距）",
+  "complete": "另外報告。每題 2 到 5 個項目，算寫到幾成；部分項目本來就是手冊要求的，對 C4 有利",
+  "effective": "C4 減 C3，同一題相減，用題目重抽 2000 次算 95% 區間。整個區間大於 0 才算有效；整個小於 0 算變差；其他寫看不出差別",
+  "failures": "逾時、出錯、沒有發布都算錯，不換題目、不重考。只有連不上伺服器時才停下來，之後從沒問過的地方接著問",
+  "after": "看完結果後不改題目和判定規則。評分程式如果讀錯答案，修正要同時用在兩邊，而且兩個分數都寫出來",
+  "limits": "出題的人也寫了手冊，知道手冊的內容；比賽、車手和圈數由固定亂數抽出，不是人挑的"
+ },
+ "sha256": "4e3176fc8cb9519bab00327febf23ccd52e78b9b9cf172f5e22de13c4da1e162",
+ "cases": [
+  {
+   "id": "pit_1",
+   "skill": "pit-window-analysis",
+   "question": "現在進站的話，出來大概會在第幾名？",
+   "screen": {
+    "session_id": "2023_lasvegas_R",
+    "driver": "ZHO",
+    "as_of_lap": 15,
+    "mode": "decision_time"
+   },
+   "check": "position",
+   "values": {
+    "a": 16,
+    "s": 19,
+    "e": 22,
+    "compound": "MEDIUM",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 20
+   },
+   "expected": [
+    [
+     {
+      "tool": "short_term_outlook",
+      "arguments": {
+       "session_id": "2023_lasvegas_R",
+       "driver": "ZHO",
+       "as_of_lap": 15
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "rejoin": {
+       "position_now": 11,
+       "position": 16,
+       "low": 15,
+       "high": 17,
+       "places_lost": 5,
+       "pit_lap": 16,
+       "traffic_probability": 0.2531,
+       "after_stop_car_ahead": "BOT",
+       "after_stop_gap_ahead_s": 7.18,
+       "after_stop_car_behind": "MAG",
+       "after_stop_gap_behind_s": 0.84
+      },
+      "confidence": {
+       "level": "中",
+       "stops": 532,
+       "exact": 0.532,
+       "within_one": 0.8703
+      },
+      "rival_stops": {
+       "front_car_now": {
+        "driver": "STR",
+        "probability": 0.2491
+       },
+       "rear_car_now": {
+        "driver": "SAR",
+        "probability": 0.6013
+       },
+       "within_laps": 5
+      },
+      "undercut": {
+       "front_car_now": "STR",
+       "gap_now_s": 0.39,
+       "average_success_rate": 0.3981
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pit_2",
+   "skill": "pit-window-analysis",
+   "question": "這一圈該進站了嗎？",
+   "screen": {
+    "session_id": "2022_france_R",
+    "driver": "ZHO",
+    "as_of_lap": 17,
+    "mode": "decision_time"
+   },
+   "check": "should_stop",
+   "values": {
+    "a": 19,
+    "s": 20,
+    "e": 23,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 24
+   },
+   "expected": [
+    [
+     {
+      "tool": "short_term_outlook",
+      "arguments": {
+       "session_id": "2022_france_R",
+       "driver": "ZHO",
+       "as_of_lap": 17
+      }
+     },
+     {
+      "tool": "compare_strategies",
+      "arguments": {
+       "session_id": "2022_france_R",
+       "driver": "ZHO",
+       "as_of_lap": 17
+      }
+     }
+    ],
+    [
+     {
+      "tool": "short_term_outlook",
+      "arguments": {
+       "session_id": "2022_france_R",
+       "driver": "ZHO",
+       "as_of_lap": 17
+      }
+     },
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2022_france_R",
+       "driver": "ZHO",
+       "as_of_lap": 17
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "rejoin": {
+       "position_now": 19,
+       "position": 20,
+       "low": 20,
+       "high": 20,
+       "places_lost": 1,
+       "pit_lap": 18,
+       "traffic_probability": 0.0064,
+       "after_stop_car_ahead": "TSU",
+       "after_stop_gap_ahead_s": 6.96
+      },
+      "confidence": {
+       "level": "高",
+       "stops": 155,
+       "exact": 0.8387,
+       "within_one": 0.9677
+      },
+      "rival_stops": {
+       "front_car_now": {
+        "driver": "MSC",
+        "probability": 0.0747
+       },
+       "rear_car_now": {
+        "driver": "TSU",
+        "probability": 0.05
+       },
+       "within_laps": 5
+      },
+      "undercut": "前後 3.5 秒內沒有車"
+     },
+     {
+      "ranking_status": "insufficient_evidence",
+      "candidate_count": 2681,
+      "best_plan_vs_second_plan_s": 0.367498,
+      "alternatives": [
+       {
+        "plan_id": "plan-e85e3acef6",
+        "stops": [
+         {
+          "lap": 19,
+          "compound": "HARD"
+         }
+        ],
+        "remaining_time_s": 3608.430445,
+        "delta_s": 0.367498
+       },
+       {
+        "plan_id": "plan-74de5eb677",
+        "stops": [
+         {
+          "lap": 20,
+          "compound": "HARD"
+         }
+        ],
+        "remaining_time_s": 3608.853326,
+        "delta_s": 0.790379
+       }
+      ],
+      "stops": [
+       {
+        "lap": 18,
+        "compound": "HARD"
+       }
+      ],
+      "remaining_time_s": 3608.062947,
+      "pit_loss_s": 28.8,
+      "historical_improvement_verified": false
+     }
+    ],
+    [
+     {
+      "rejoin": {
+       "position_now": 19,
+       "position": 20,
+       "low": 20,
+       "high": 20,
+       "places_lost": 1,
+       "pit_lap": 18,
+       "traffic_probability": 0.0064,
+       "after_stop_car_ahead": "TSU",
+       "after_stop_gap_ahead_s": 6.96
+      },
+      "confidence": {
+       "level": "高",
+       "stops": 155,
+       "exact": 0.8387,
+       "within_one": 0.9677
+      },
+      "rival_stops": {
+       "front_car_now": {
+        "driver": "MSC",
+        "probability": 0.0747
+       },
+       "rear_car_now": {
+        "driver": "TSU",
+        "probability": 0.05
+       },
+       "within_laps": 5
+      },
+      "undercut": "前後 3.5 秒內沒有車"
+     },
+     {
+      "stops": [
+       {
+        "lap": 18,
+        "compound": "HARD"
+       }
+      ],
+      "race_time_from_cutoff_s": 3630.339,
+      "pure_model_time_s": 3608.063,
+      "pit_loss_s": 28.8,
+      "traffic_loss_s": 22.276,
+      "sc_bunching_s": -0.0,
+      "position": 19,
+      "gap_ahead_s": 0.5,
+      "saving_vs_time_best_s": 0.0,
+      "mode": "decision_time",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 0.0,
+      "base_second_best_gap_s": 0.0,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pit_3",
+   "skill": "pit-window-analysis",
+   "question": "2023 比利時正賽 OCO 跑完第 11 圈，如果現在停，出來會不會卡在別人後面？",
+   "screen": null,
+   "check": "stuck",
+   "values": {
+    "a": 14,
+    "s": 14,
+    "e": 16,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 20
+   },
+   "expected": [
+    [
+     {
+      "tool": "short_term_outlook",
+      "arguments": {
+       "session_id": "2023_belgium_R",
+       "driver": "OCO",
+       "as_of_lap": 11
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "rejoin": {
+       "position_now": 12,
+       "position": 19,
+       "low": 18,
+       "high": 19,
+       "places_lost": 7,
+       "pit_lap": 12,
+       "traffic_probability": 0.267,
+       "after_stop_car_ahead": "SAR",
+       "after_stop_gap_ahead_s": 2.64
+      },
+      "confidence": {
+       "level": "中",
+       "stops": 532,
+       "exact": 0.532,
+       "within_one": 0.8703
+      },
+      "rival_stops": {
+       "front_car_now": {
+        "driver": "ALB",
+        "probability": 0.0394
+       },
+       "rear_car_now": {
+        "driver": "MAG",
+        "probability": 0.0644
+       },
+       "within_laps": 5
+      },
+      "undercut": {
+       "front_car_now": "ALB",
+       "gap_now_s": 1.46,
+       "average_success_rate": 0.3981
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "pit_4",
+   "skill": "pit-window-analysis",
+   "question": "再撐幾圈換胎比較好？我想知道哪一圈換最省時間。",
+   "screen": {
+    "session_id": "2022_unitedstates_R",
+    "driver": "RUS",
+    "as_of_lap": 21,
+    "mode": "decision_time"
+   },
+   "check": "which_lap",
+   "values": {
+    "a": 24,
+    "s": 27,
+    "e": 30,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 29
+   },
+   "expected": [
+    [
+     {
+      "tool": "compare_strategies",
+      "arguments": {
+       "session_id": "2022_unitedstates_R",
+       "driver": "RUS",
+       "as_of_lap": 21
+      }
+     }
+    ],
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2022_unitedstates_R",
+       "driver": "RUS",
+       "as_of_lap": 21
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "ranking_status": "insufficient_evidence",
+      "candidate_count": 2644,
+      "best_plan_vs_second_plan_s": 0.304852,
+      "alternatives": [
+       {
+        "plan_id": "plan-32955877b4",
+        "stops": [
+         {
+          "lap": 22,
+          "compound": "HARD"
+         }
+        ],
+        "remaining_time_s": 3584.076233,
+        "delta_s": 0.304852
+       },
+       {
+        "plan_id": "plan-62e31dd96b",
+        "stops": [
+         {
+          "lap": 23,
+          "compound": "HARD"
+         }
+        ],
+        "remaining_time_s": 3584.386515,
+        "delta_s": 0.615134
+       }
+      ],
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ],
+      "remaining_time_s": 3583.771381,
+      "pit_loss_s": 21.0,
+      "historical_improvement_verified": false
+     }
+    ],
+    [
+     {
+      "stops": [
+       {
+        "lap": 36,
+        "compound": "SOFT"
+       }
+      ],
+      "race_time_from_cutoff_s": 3589.676,
+      "pure_model_time_s": 3587.028,
+      "pit_loss_s": 21.0,
+      "traffic_loss_s": 2.648,
+      "sc_bunching_s": -0.0,
+      "position": 3,
+      "gap_ahead_s": 1.419,
+      "saving_vs_time_best_s": 5.23,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 2,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 0.273,
+      "base_second_best_gap_s": 2.157,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "lap_1",
+   "skill": "lap-time-forecast",
+   "question": "接下來 6 圈大概每圈會跑幾秒？",
+   "screen": {
+    "session_id": "2023_belgium_R",
+    "driver": "LEC",
+    "as_of_lap": 19,
+    "mode": "decision_time"
+   },
+   "check": "forecast",
+   "values": {
+    "a": 21,
+    "s": 23,
+    "e": 26,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 25
+   },
+   "expected": [
+    [
+     {
+      "tool": "predict_lap_times",
+      "arguments": {
+       "session_id": "2023_belgium_R",
+       "driver": "LEC",
+       "as_of_lap": 19,
+       "horizon": 6
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "predicted_laps": [
+       {
+        "lap": 20,
+        "compound": "MEDIUM",
+        "tyre_age": 7,
+        "lap_time_s": 112.145099
+       },
+       {
+        "lap": 21,
+        "compound": "MEDIUM",
+        "tyre_age": 8,
+        "lap_time_s": 112.173384
+       },
+       {
+        "lap": 22,
+        "compound": "MEDIUM",
+        "tyre_age": 9,
+        "lap_time_s": 112.173384
+       },
+       {
+        "lap": 23,
+        "compound": "MEDIUM",
+        "tyre_age": 10,
+        "lap_time_s": 112.173384
+       },
+       {
+        "lap": 24,
+        "compound": "MEDIUM",
+        "tyre_age": 11,
+        "lap_time_s": 112.173384
+       },
+       {
+        "lap": 25,
+        "compound": "MEDIUM",
+        "tyre_age": 12,
+        "lap_time_s": 112.173384
+       }
+      ],
+      "horizon": 6
+     }
+    ]
+   ]
+  },
+  {
+   "id": "lap_2",
+   "skill": "lap-time-forecast",
+   "question": "先不換胎，未來 8 圈的圈速會怎麼變？",
+   "screen": {
+    "session_id": "2024_mexicocity_R",
+    "driver": "ZHO",
+    "as_of_lap": 21,
+    "mode": "decision_time"
+   },
+   "check": "forecast",
+   "values": {
+    "a": 25,
+    "s": 26,
+    "e": 28,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 8,
+    "b": 30
+   },
+   "expected": [
+    [
+     {
+      "tool": "predict_lap_times",
+      "arguments": {
+       "session_id": "2024_mexicocity_R",
+       "driver": "ZHO",
+       "as_of_lap": 21,
+       "horizon": 8
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "predicted_laps": [
+       {
+        "lap": 22,
+        "compound": "HARD",
+        "tyre_age": 23,
+        "lap_time_s": 83.624384
+       },
+       {
+        "lap": 23,
+        "compound": "HARD",
+        "tyre_age": 24,
+        "lap_time_s": 83.624384
+       },
+       {
+        "lap": 24,
+        "compound": "HARD",
+        "tyre_age": 25,
+        "lap_time_s": 83.624384
+       },
+       {
+        "lap": 25,
+        "compound": "HARD",
+        "tyre_age": 26,
+        "lap_time_s": 83.624384
+       },
+       {
+        "lap": 26,
+        "compound": "HARD",
+        "tyre_age": 27,
+        "lap_time_s": 83.624384
+       },
+       {
+        "lap": 27,
+        "compound": "HARD",
+        "tyre_age": 28,
+        "lap_time_s": 83.60233
+       },
+       {
+        "lap": 28,
+        "compound": "HARD",
+        "tyre_age": 29,
+        "lap_time_s": 83.586876
+       },
+       {
+        "lap": 29,
+        "compound": "HARD",
+        "tyre_age": 30,
+        "lap_time_s": 83.564679
+       }
+      ],
+      "horizon": 8
+     }
+    ]
+   ]
+  },
+  {
+   "id": "lap_3",
+   "skill": "lap-time-forecast",
+   "question": "如果現在換一套新的中性胎，未來 5 圈每圈會跑幾秒？",
+   "screen": {
+    "session_id": "2022_austria_R",
+    "driver": "STR",
+    "as_of_lap": 34,
+    "mode": "decision_time"
+   },
+   "check": "forecast_new",
+   "values": {
+    "a": 37,
+    "s": 40,
+    "e": 43,
+    "compound": "MEDIUM",
+    "kind": "SC",
+    "horizon": 5,
+    "b": 43
+   },
+   "expected": [
+    [
+     {
+      "tool": "predict_lap_times",
+      "arguments": {
+       "session_id": "2022_austria_R",
+       "driver": "STR",
+       "as_of_lap": 34,
+       "horizon": 5,
+       "compound": "MEDIUM"
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "predicted_laps": [
+       {
+        "lap": 35,
+        "compound": "MEDIUM",
+        "tyre_age": 1,
+        "lap_time_s": 70.238848
+       },
+       {
+        "lap": 36,
+        "compound": "MEDIUM",
+        "tyre_age": 2,
+        "lap_time_s": 70.27225
+       },
+       {
+        "lap": 37,
+        "compound": "MEDIUM",
+        "tyre_age": 3,
+        "lap_time_s": 70.452093
+       },
+       {
+        "lap": 38,
+        "compound": "MEDIUM",
+        "tyre_age": 4,
+        "lap_time_s": 70.453102
+       },
+       {
+        "lap": 39,
+        "compound": "MEDIUM",
+        "tyre_age": 5,
+        "lap_time_s": 70.546534
+       }
+      ],
+      "horizon": 5
+     }
+    ]
+   ]
+  },
+  {
+   "id": "lap_4",
+   "skill": "lap-time-forecast",
+   "question": "2022 亞塞拜然正賽 MAG 跑完第 15 圈，這套胎再跑 7 圈的話，每圈的單圈時間預測是多少？",
+   "screen": null,
+   "check": "forecast",
+   "values": {
+    "a": 19,
+    "s": 21,
+    "e": 24,
+    "compound": "SOFT",
+    "kind": "SC",
+    "horizon": 7,
+    "b": 25
+   },
+   "expected": [
+    [
+     {
+      "tool": "predict_lap_times",
+      "arguments": {
+       "session_id": "2022_azerbaijan_R",
+       "driver": "MAG",
+       "as_of_lap": 15,
+       "horizon": 7
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "predicted_laps": [
+       {
+        "lap": 16,
+        "compound": "HARD",
+        "tyre_age": 7,
+        "lap_time_s": 110.276099
+       },
+       {
+        "lap": 17,
+        "compound": "HARD",
+        "tyre_age": 8,
+        "lap_time_s": 110.304384
+       },
+       {
+        "lap": 18,
+        "compound": "HARD",
+        "tyre_age": 9,
+        "lap_time_s": 110.304384
+       },
+       {
+        "lap": 19,
+        "compound": "HARD",
+        "tyre_age": 10,
+        "lap_time_s": 110.304384
+       },
+       {
+        "lap": 20,
+        "compound": "HARD",
+        "tyre_age": 11,
+        "lap_time_s": 110.304384
+       },
+       {
+        "lap": 21,
+        "compound": "HARD",
+        "tyre_age": 12,
+        "lap_time_s": 110.304384
+       },
+       {
+        "lap": 22,
+        "compound": "HARD",
+        "tyre_age": 13,
+        "lap_time_s": 110.304384
+       }
+      ],
+      "horizon": 7
+     }
+    ]
+   ]
+  },
+  {
+   "id": "fix_1",
+   "skill": "counterfactual-replay",
+   "question": "我打算跑完第 27 圈換中性胎，從現在到完賽還要多久？",
+   "screen": {
+    "session_id": "2024_italy_R",
+    "driver": "BOT",
+    "as_of_lap": 26,
+    "mode": "decision_time"
+   },
+   "check": "plan_time",
+   "values": {
+    "a": 27,
+    "s": 29,
+    "e": 31,
+    "compound": "MEDIUM",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 31
+   },
+   "expected": [
+    [
+     {
+      "tool": "simulate_strategy",
+      "arguments": {
+       "session_id": "2024_italy_R",
+       "driver": "BOT",
+       "as_of_lap": 26,
+       "stops": [
+        {
+         "lap": 27,
+         "compound": "MEDIUM"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "tool": "simulate_field",
+      "arguments": {
+       "session_id": "2024_italy_R",
+       "driver": "BOT",
+       "as_of_lap": 26,
+       "stops": [
+        {
+         "lap": 27,
+         "compound": "MEDIUM"
+        }
+       ]
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ],
+      "remaining_time_s": 2328.340046,
+      "pit_loss_s": 25.4,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     }
+    ],
+    [
+     {
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ],
+      "race_time_from_cutoff_s": 2328.34,
+      "pure_model_time_s": 2328.34,
+      "pit_loss_s": 25.4,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": 0.0,
+      "position": 16,
+      "gap_ahead_s": 11.332,
+      "delta_vs_time_best_s": 1.141,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 1,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "fix_2",
+   "skill": "counterfactual-replay",
+   "question": "2024 澳洲正賽 PIA 跑完第 28 圈。跑完第 29 圈換中性胎，把路上其他車也算進去，到完賽要多久？",
+   "screen": null,
+   "check": "plan_time_field",
+   "values": {
+    "a": 29,
+    "s": 33,
+    "e": 36,
+    "compound": "MEDIUM",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 32
+   },
+   "expected": [
+    [
+     {
+      "tool": "simulate_field",
+      "arguments": {
+       "session_id": "2024_australia_R",
+       "driver": "PIA",
+       "as_of_lap": 28,
+       "stops": [
+        {
+         "lap": 29,
+         "compound": "MEDIUM"
+        }
+       ]
+      }
+     }
+    ]
+   ],
+   "redraws": 2,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 29,
+        "compound": "MEDIUM"
+       }
+      ],
+      "race_time_from_cutoff_s": 2446.981,
+      "pure_model_time_s": 2446.981,
+      "pit_loss_s": 20.7,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": 0.0,
+      "position": 4,
+      "gap_ahead_s": 11.505,
+      "delta_vs_time_best_s": 0.951,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 3,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "fix_3",
+   "skill": "counterfactual-replay",
+   "question": "跑完第 21 圈換中性胎，跟跑完第 27 圈換中性胎，哪一個比較快？",
+   "screen": {
+    "session_id": "2023_miami_R",
+    "driver": "VER",
+    "as_of_lap": 17,
+    "mode": "decision_time"
+   },
+   "check": "two_plans",
+   "values": {
+    "a": 21,
+    "s": 20,
+    "e": 22,
+    "compound": "MEDIUM",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 27
+   },
+   "expected": [
+    [
+     {
+      "tool": "simulate_strategy",
+      "arguments": {
+       "session_id": "2023_miami_R",
+       "driver": "VER",
+       "as_of_lap": 17,
+       "stops": [
+        {
+         "lap": 21,
+         "compound": "MEDIUM"
+        }
+       ]
+      }
+     },
+     {
+      "tool": "simulate_strategy",
+      "arguments": {
+       "session_id": "2023_miami_R",
+       "driver": "VER",
+       "as_of_lap": 17,
+       "stops": [
+        {
+         "lap": 27,
+         "compound": "MEDIUM"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     {
+      "tool": "simulate_field",
+      "arguments": {
+       "session_id": "2023_miami_R",
+       "driver": "VER",
+       "as_of_lap": 17,
+       "stops": [
+        {
+         "lap": 21,
+         "compound": "MEDIUM"
+        }
+       ]
+      }
+     },
+     {
+      "tool": "simulate_field",
+      "arguments": {
+       "session_id": "2023_miami_R",
+       "driver": "VER",
+       "as_of_lap": 17,
+       "stops": [
+        {
+         "lap": 27,
+         "compound": "MEDIUM"
+        }
+       ]
+      }
+     }
+    ]
+   ],
+   "redraws": 1,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ],
+      "remaining_time_s": 3670.077117,
+      "pit_loss_s": 20.3,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     },
+     {
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ],
+      "remaining_time_s": 3673.536375,
+      "pit_loss_s": 20.3,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     }
+    ],
+    [
+     {
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ],
+      "race_time_from_cutoff_s": 3675.833,
+      "pure_model_time_s": 3670.077,
+      "pit_loss_s": 20.3,
+      "traffic_loss_s": 5.756,
+      "sc_bunching_s": 0.0,
+      "position": 1,
+      "delta_vs_time_best_s": -11.228,
+      "mode": "decision_time",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     },
+     {
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ],
+      "race_time_from_cutoff_s": 3680.386,
+      "pure_model_time_s": 3673.536,
+      "pit_loss_s": 20.3,
+      "traffic_loss_s": 6.85,
+      "sc_bunching_s": 0.0,
+      "position": 1,
+      "delta_vs_time_best_s": -6.675,
+      "mode": "decision_time",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "fix_4",
+   "skill": "counterfactual-replay",
+   "question": "如果第 28 到 30 圈有安全車，我跑完第 28 圈換硬胎，到完賽要多久？",
+   "screen": {
+    "session_id": "2023_spain_R",
+    "driver": "STR",
+    "as_of_lap": 24,
+    "mode": "decision_time"
+   },
+   "check": "plan_time_flag",
+   "values": {
+    "a": 25,
+    "s": 28,
+    "e": 30,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 31
+   },
+   "expected": [
+    [
+     {
+      "tool": "simulate_strategy",
+      "arguments": {
+       "session_id": "2023_spain_R",
+       "driver": "STR",
+       "as_of_lap": 24,
+       "stops": [
+        {
+         "lap": 28,
+         "compound": "HARD"
+        }
+       ],
+       "scenario": {
+        "kind": "SC",
+        "start_lap": 28,
+        "end_lap": 30
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tool": "simulate_field",
+      "arguments": {
+       "session_id": "2023_spain_R",
+       "driver": "STR",
+       "as_of_lap": 24,
+       "stops": [
+        {
+         "lap": 28,
+         "compound": "HARD"
+        }
+       ],
+       "scenario": {
+        "kind": "SC",
+        "start_lap": 28,
+        "end_lap": 30
+       }
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "remaining_time_s": 3435.393307,
+      "pit_loss_s": 13.8,
+      "historical_improvement_verified": false,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      },
+      "strategy_mode": "validated_dry"
+     }
+    ],
+    [
+     {
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "race_time_from_cutoff_s": 3398.971,
+      "pure_model_time_s": 3435.393,
+      "pit_loss_s": 13.8,
+      "traffic_loss_s": 3.653,
+      "sc_bunching_s": -40.075,
+      "position": 2,
+      "gap_ahead_s": 28.076,
+      "delta_vs_time_best_s": -10.769,
+      "mode": "decision_time",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      },
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "field_1",
+   "skill": "race-time-optimization",
+   "question": "把其他車都算進去，哪一圈換什麼胎，跑完全程最快？",
+   "screen": {
+    "session_id": "2024_saudiarabia_R",
+    "driver": "NOR",
+    "as_of_lap": 18,
+    "mode": "decision_time"
+   },
+   "check": "field_best",
+   "values": {
+    "a": 19,
+    "s": 22,
+    "e": 24,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 24
+   },
+   "expected": [
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2024_saudiarabia_R",
+       "driver": "NOR",
+       "as_of_lap": 18
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 18,
+        "compound": "HARD"
+       }
+      ],
+      "race_time_from_cutoff_s": 3000.369,
+      "pure_model_time_s": 3000.369,
+      "pit_loss_s": 21.0,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": 0.0,
+      "position": 3,
+      "gap_ahead_s": 27.083,
+      "saving_vs_time_best_s": 0.0,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 2,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 14.969,
+      "base_second_best_gap_s": 19.819,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "field_2",
+   "skill": "race-time-optimization",
+   "question": "路上車很多，想把跟車和超車的時間也算進去，進站要怎麼安排才最快？",
+   "screen": {
+    "session_id": "2024_netherlands_R",
+    "driver": "RIC",
+    "as_of_lap": 28,
+    "mode": "decision_time"
+   },
+   "check": "field_best",
+   "values": {
+    "a": 32,
+    "s": 31,
+    "e": 34,
+    "compound": "MEDIUM",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 38
+   },
+   "expected": [
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2024_netherlands_R",
+       "driver": "RIC",
+       "as_of_lap": 28
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "MEDIUM"
+       },
+       {
+        "lap": 55,
+        "compound": "SOFT"
+       }
+      ],
+      "race_time_from_cutoff_s": 3378.942,
+      "pure_model_time_s": 3366.871,
+      "pit_loss_s": 45.4,
+      "traffic_loss_s": 12.071,
+      "sc_bunching_s": 0.0,
+      "position": 13,
+      "gap_ahead_s": 0.5,
+      "saving_vs_time_best_s": 6.316,
+      "mode": "decision_time",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 0.0,
+      "base_second_best_gap_s": 0.0,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "field_3",
+   "skill": "race-time-optimization",
+   "question": "2023 沙烏地正賽 NOR 跑完第 23 圈，考慮全場交通，最快的進站計畫是什麼？比第二快的快多少？",
+   "screen": null,
+   "check": "field_gap",
+   "values": {
+    "a": 24,
+    "s": 29,
+    "e": 31,
+    "compound": "SOFT",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 29
+   },
+   "expected": [
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2023_saudiarabia_R",
+       "driver": "NOR",
+       "as_of_lap": 23
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 23,
+        "compound": "MEDIUM"
+       }
+      ],
+      "race_time_from_cutoff_s": 2627.601,
+      "pure_model_time_s": 2627.601,
+      "pit_loss_s": 21.0,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": 0.0,
+      "position": 18,
+      "gap_ahead_s": 8.265,
+      "saving_vs_time_best_s": 0.0,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 1,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 0.582,
+      "base_second_best_gap_s": 0.582,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "field_4",
+   "skill": "race-time-optimization",
+   "question": "其他車和隨機出現的安全車都算進去，最好的換法完賽時間大概落在什麼範圍？",
+   "screen": {
+    "session_id": "2022_netherlands_R",
+    "driver": "NOR",
+    "as_of_lap": 22,
+    "mode": "decision_time"
+   },
+   "check": "field_range",
+   "values": {
+    "a": 26,
+    "s": 25,
+    "e": 28,
+    "compound": "SOFT",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 29
+   },
+   "expected": [
+    [
+     {
+      "tool": "run_field_monte_carlo",
+      "arguments": {
+       "session_id": "2022_netherlands_R",
+       "driver": "NOR",
+       "as_of_lap": 22
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 52,
+        "compound": "SOFT"
+       }
+      ],
+      "probability_fastest_among_candidates": 0.694,
+      "mean_race_time_from_cutoff_s": 3873.779,
+      "p5_race_time_from_cutoff_s": 3790.474,
+      "p95_race_time_from_cutoff_s": 4055.642,
+      "mean_traffic_loss_s": 8.463,
+      "probability_best_faster_than_second": 0.796,
+      "ranking_status": "uncertain",
+      "samples": 1000,
+      "best_matches_deterministic": false,
+      "stable_with_more_samples": false,
+      "alternatives": [
+       {
+        "plan_id": "plan-d2b8b643ff",
+        "stops": [
+         {
+          "lap": 50,
+          "compound": "SOFT"
+         },
+         {
+          "lap": 61,
+          "compound": "SOFT"
+         }
+        ],
+        "mean_delta_vs_best_s": 10.66,
+        "probability_best_plan_faster_than_this": 0.796
+       },
+       {
+        "plan_id": "plan-1ba85374e4",
+        "stops": [
+         {
+          "lap": 50,
+          "compound": "MEDIUM"
+         },
+         {
+          "lap": 61,
+          "compound": "SOFT"
+         }
+        ],
+        "mean_delta_vs_best_s": 11.693,
+        "probability_best_plan_faster_than_this": 0.806
+       },
+       {
+        "plan_id": "plan-1e5a0e094d",
+        "stops": [
+         {
+          "lap": 43,
+          "compound": "HARD"
+         }
+        ],
+        "mean_delta_vs_best_s": 13.5,
+        "probability_best_plan_faster_than_this": 0.825
+       }
+      ],
+      "historical_improvement_verified": false,
+      "mode": "decision_time",
+      "random_events": true,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "flag_1",
+   "skill": "safety-car-response",
+   "question": "第 31 到 33 圈有安全車的話，什麼時候換胎最快？",
+   "screen": {
+    "session_id": "2024_qatar_R",
+    "driver": "MAG",
+    "as_of_lap": 26,
+    "mode": "decision_time"
+   },
+   "check": "flag_best",
+   "values": {
+    "a": 28,
+    "s": 31,
+    "e": 33,
+    "compound": "SOFT",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 32
+   },
+   "expected": [
+    [
+     {
+      "tool": "compare_strategies",
+      "arguments": {
+       "session_id": "2024_qatar_R",
+       "driver": "MAG",
+       "as_of_lap": 26,
+       "scenario": {
+        "kind": "SC",
+        "start_lap": 31,
+        "end_lap": 33
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2024_qatar_R",
+       "driver": "MAG",
+       "as_of_lap": 26,
+       "scenario": {
+        "kind": "SC",
+        "start_lap": 31,
+        "end_lap": 33
+       }
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "ranking_status": "insufficient_evidence",
+      "candidate_count": 784,
+      "best_plan_vs_second_plan_s": 0.963903,
+      "alternatives": [
+       {
+        "plan_id": "plan-8eb698da24",
+        "stops": [
+         {
+          "lap": 28,
+          "compound": "HARD"
+         }
+        ],
+        "remaining_time_s": 2743.040068,
+        "delta_s": 0.963903
+       },
+       {
+        "plan_id": "plan-c9b370d8c9",
+        "stops": [
+         {
+          "lap": 29,
+          "compound": "HARD"
+         }
+        ],
+        "remaining_time_s": 2743.998004,
+        "delta_s": 1.921839
+       }
+      ],
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "HARD"
+       }
+      ],
+      "remaining_time_s": 2742.076165,
+      "pit_loss_s": 28.0,
+      "historical_improvement_verified": false,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      }
+     }
+    ],
+    [
+     {
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "race_time_from_cutoff_s": 2698.71,
+      "pure_model_time_s": 2743.04,
+      "pit_loss_s": 28.0,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": -44.33,
+      "position": 9,
+      "gap_ahead_s": 16.306,
+      "saving_vs_time_best_s": 0.254,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 1,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 6.028,
+      "base_second_best_gap_s": 6.028,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      },
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ],
+   "no_flag": {
+    "compare_strategies": [
+     {
+      "lap": 27,
+      "compound": "HARD"
+     }
+    ],
+    "optimize_race_time": [
+     {
+      "lap": 27,
+      "compound": "HARD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flag_2",
+   "skill": "safety-car-response",
+   "question": "要是第 31 到 34 圈出 VSC，連其他車一起算，怎麼換最省時間？",
+   "screen": {
+    "session_id": "2024_china_R",
+    "driver": "PER",
+    "as_of_lap": 25,
+    "mode": "decision_time"
+   },
+   "check": "flag_field",
+   "values": {
+    "a": 28,
+    "s": 31,
+    "e": 34,
+    "compound": "MEDIUM",
+    "kind": "VSC",
+    "horizon": 6,
+    "b": 33
+   },
+   "expected": [
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2024_china_R",
+       "driver": "PER",
+       "as_of_lap": 25,
+       "scenario": {
+        "kind": "VSC",
+        "start_lap": 31,
+        "end_lap": 34
+       }
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 25,
+        "compound": "HARD"
+       }
+      ],
+      "race_time_from_cutoff_s": 3213.598,
+      "pure_model_time_s": 3217.54,
+      "pit_loss_s": 14.1,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": -3.942,
+      "position": 2,
+      "gap_ahead_s": 7.914,
+      "saving_vs_time_best_s": 0.0,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 3,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 9.438,
+      "base_second_best_gap_s": 9.738,
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 31,
+       "end_lap": 34
+      },
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ],
+   "no_flag": {
+    "optimize_race_time": [
+     {
+      "lap": 25,
+      "compound": "HARD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flag_3",
+   "skill": "safety-car-response",
+   "question": "2024 卡達正賽 LEC 跑完第 17 圈。假如第 23 到 26 圈紅旗，只看自己這台車，換胎要怎麼安排？",
+   "screen": null,
+   "check": "flag_single",
+   "values": {
+    "a": 18,
+    "s": 23,
+    "e": 26,
+    "compound": "MEDIUM",
+    "kind": "RED",
+    "horizon": 6,
+    "b": 22
+   },
+   "expected": [
+    [
+     {
+      "tool": "compare_strategies",
+      "arguments": {
+       "session_id": "2024_qatar_R",
+       "driver": "LEC",
+       "as_of_lap": 17,
+       "scenario": {
+        "kind": "RED",
+        "start_lap": 23,
+        "end_lap": 26
+       }
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "ranking_status": "insufficient_evidence",
+      "candidate_count": 1881,
+      "best_plan_vs_second_plan_s": 0.027463,
+      "alternatives": [
+       {
+        "plan_id": "plan-170e8db777",
+        "stops": [
+         {
+          "lap": 23,
+          "compound": "SOFT"
+         },
+         {
+          "lap": 43,
+          "compound": "SOFT"
+         }
+        ],
+        "remaining_time_s": 3395.326302,
+        "delta_s": 0.027463
+       },
+       {
+        "plan_id": "plan-275eaae8aa",
+        "stops": [
+         {
+          "lap": 23,
+          "compound": "SOFT"
+         },
+         {
+          "lap": 41,
+          "compound": "SOFT"
+         }
+        ],
+        "remaining_time_s": 3395.552846,
+        "delta_s": 0.254007
+       }
+      ],
+      "stops": [
+       {
+        "lap": 23,
+        "compound": "SOFT"
+       },
+       {
+        "lap": 42,
+        "compound": "SOFT"
+       }
+      ],
+      "remaining_time_s": 3395.298839,
+      "pit_loss_s": 28.0,
+      "historical_improvement_verified": false,
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     }
+    ]
+   ],
+   "no_flag": {
+    "compare_strategies": [
+     {
+      "lap": 27,
+      "compound": "HARD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flag_4",
+   "skill": "safety-car-response",
+   "question": "第 19 到 22 圈如果有安全車，會改變我原本最快的進站計畫嗎？",
+   "screen": {
+    "session_id": "2024_abudhabi_R",
+    "driver": "VER",
+    "as_of_lap": 15,
+    "mode": "decision_time"
+   },
+   "check": "flag_change",
+   "values": {
+    "a": 19,
+    "s": 19,
+    "e": 22,
+    "compound": "SOFT",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 24
+   },
+   "expected": [
+    [
+     {
+      "tool": "compare_strategies",
+      "arguments": {
+       "session_id": "2024_abudhabi_R",
+       "driver": "VER",
+       "as_of_lap": 15,
+       "scenario": {
+        "kind": "SC",
+        "start_lap": 19,
+        "end_lap": 22
+       }
+      }
+     },
+     {
+      "tool": "compare_strategies",
+      "arguments": {
+       "session_id": "2024_abudhabi_R",
+       "driver": "VER",
+       "as_of_lap": 15
+      }
+     }
+    ],
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2024_abudhabi_R",
+       "driver": "VER",
+       "as_of_lap": 15,
+       "scenario": {
+        "kind": "SC",
+        "start_lap": 19,
+        "end_lap": 22
+       }
+      }
+     },
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2024_abudhabi_R",
+       "driver": "VER",
+       "as_of_lap": 15
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "ranking_status": "insufficient_evidence",
+      "candidate_count": 2206,
+      "best_plan_vs_second_plan_s": 0.469397,
+      "alternatives": [
+       {
+        "plan_id": "plan-8e446a2237",
+        "stops": [
+         {
+          "lap": 19,
+          "compound": "SOFT"
+         },
+         {
+          "lap": 38,
+          "compound": "SOFT"
+         }
+        ],
+        "remaining_time_s": 3968.239652,
+        "delta_s": 0.469397
+       },
+       {
+        "plan_id": "plan-cc28e1ba1a",
+        "stops": [
+         {
+          "lap": 20,
+          "compound": "SOFT"
+         },
+         {
+          "lap": 40,
+          "compound": "SOFT"
+         }
+        ],
+        "remaining_time_s": 3968.540233,
+        "delta_s": 0.769978
+       }
+      ],
+      "stops": [
+       {
+        "lap": 19,
+        "compound": "SOFT"
+       },
+       {
+        "lap": 39,
+        "compound": "SOFT"
+       }
+      ],
+      "remaining_time_s": 3967.770255,
+      "pit_loss_s": 36.48,
+      "historical_improvement_verified": false,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      }
+     },
+     {
+      "ranking_status": "insufficient_evidence",
+      "candidate_count": 2206,
+      "best_plan_vs_second_plan_s": 0.030273,
+      "alternatives": [
+       {
+        "plan_id": "plan-0b10f1acae",
+        "stops": [
+         {
+          "lap": 15,
+          "compound": "MEDIUM"
+         },
+         {
+          "lap": 42,
+          "compound": "SOFT"
+         }
+        ],
+        "remaining_time_s": 3851.567545,
+        "delta_s": 0.030273
+       },
+       {
+        "plan_id": "plan-4b85a4c326",
+        "stops": [
+         {
+          "lap": 15,
+          "compound": "MEDIUM"
+         },
+         {
+          "lap": 41,
+          "compound": "SOFT"
+         }
+        ],
+        "remaining_time_s": 3851.642211,
+        "delta_s": 0.104939
+       }
+      ],
+      "stops": [
+       {
+        "lap": 15,
+        "compound": "MEDIUM"
+       },
+       {
+        "lap": 43,
+        "compound": "SOFT"
+       }
+      ],
+      "remaining_time_s": 3851.537272,
+      "pit_loss_s": 45.6,
+      "historical_improvement_verified": false
+     }
+    ],
+    [
+     {
+      "stops": [
+       {
+        "lap": 19,
+        "compound": "SOFT"
+       },
+       {
+        "lap": 39,
+        "compound": "SOFT"
+       }
+      ],
+      "race_time_from_cutoff_s": 3943.318,
+      "pure_model_time_s": 3967.77,
+      "pit_loss_s": 36.48,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": -24.452,
+      "position": 5,
+      "gap_ahead_s": 2.728,
+      "saving_vs_time_best_s": 0.0,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 1,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 0.931,
+      "base_second_best_gap_s": 1.139,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      },
+      "strategy_mode": "validated_dry"
+     },
+     {
+      "stops": [
+       {
+        "lap": 29,
+        "compound": "HARD"
+       }
+      ],
+      "race_time_from_cutoff_s": 3860.465,
+      "pure_model_time_s": 3853.255,
+      "pit_loss_s": 22.8,
+      "traffic_loss_s": 7.21,
+      "sc_bunching_s": -0.0,
+      "position": 3,
+      "gap_ahead_s": 64.763,
+      "saving_vs_time_best_s": 15.064,
+      "mode": "decision_time",
+      "field_complete": false,
+      "excluded_car_count": 1,
+      "historical_improvement_verified": false,
+      "ranking_status": "uncertain",
+      "minimum_sensitivity_margin_s": 3.31,
+      "base_second_best_gap_s": 7.746,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ],
+   "no_flag": {
+    "compare_strategies": [
+     {
+      "lap": 15,
+      "compound": "MEDIUM"
+     },
+     {
+      "lap": 43,
+      "compound": "SOFT"
+     }
+    ],
+    "optimize_race_time": [
+     {
+      "lap": 29,
+      "compound": "HARD"
+     }
+    ]
+   }
+  },
+  {
+   "id": "after_1",
+   "skill": "post-race-review",
+   "question": "賽後檢討：對手照他們後來真正的進站算，這台車怎麼換胎最快？",
+   "screen": {
+    "session_id": "2024_china_R",
+    "driver": "NOR",
+    "as_of_lap": 27,
+    "mode": "decision_time"
+   },
+   "check": "after_best",
+   "values": {
+    "a": 30,
+    "s": 33,
+    "e": 35,
+    "compound": "SOFT",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 36
+   },
+   "expected": [
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2024_china_R",
+       "driver": "NOR",
+       "as_of_lap": 27,
+       "rival_policy": "actual"
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [],
+      "race_time_from_cutoff_s": 3136.19,
+      "pure_model_time_s": 3150.209,
+      "pit_loss_s": 0.0,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": -14.019,
+      "position": 2,
+      "gap_ahead_s": 53.836,
+      "saving_vs_time_best_s": 17.899,
+      "mode": "hindsight_review",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "ranking_status": "clear",
+      "minimum_sensitivity_margin_s": 16.896,
+      "base_second_best_gap_s": 17.899,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "after_2",
+   "skill": "post-race-review",
+   "question": "2022 加拿大正賽 ALO 跑完第 29 圈。事後來看，對手用實際的進站紀錄，最快的換法是什麼？",
+   "screen": null,
+   "check": "after_best",
+   "values": {
+    "a": 31,
+    "s": 33,
+    "e": 36,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 36
+   },
+   "expected": [
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2022_canada_R",
+       "driver": "ALO",
+       "as_of_lap": 29,
+       "rival_policy": "actual"
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 50,
+        "compound": "SOFT"
+       }
+      ],
+      "race_time_from_cutoff_s": 3398.543,
+      "pure_model_time_s": 3484.26,
+      "pit_loss_s": 11.88,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": -85.717,
+      "position": 7,
+      "gap_ahead_s": 4.466,
+      "saving_vs_time_best_s": 0.0,
+      "mode": "hindsight_review",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "ranking_status": "clear",
+      "minimum_sensitivity_margin_s": 3.252,
+      "base_second_best_gap_s": 3.252,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "after_3",
+   "skill": "post-race-review",
+   "question": "怎麼換胎最快？",
+   "screen": {
+    "session_id": "2023_belgium_R",
+    "driver": "RUS",
+    "as_of_lap": 19,
+    "mode": "hindsight_review"
+   },
+   "check": "after_best",
+   "values": {
+    "a": 23,
+    "s": 22,
+    "e": 25,
+    "compound": "MEDIUM",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 29
+   },
+   "expected": [
+    [
+     {
+      "tool": "optimize_race_time",
+      "arguments": {
+       "session_id": "2023_belgium_R",
+       "driver": "RUS",
+       "as_of_lap": 19,
+       "rival_policy": "actual"
+      }
+     }
+    ]
+   ],
+   "redraws": 0,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 24,
+        "compound": "SOFT"
+       }
+      ],
+      "race_time_from_cutoff_s": 2838.71,
+      "pure_model_time_s": 2838.71,
+      "pit_loss_s": 18.5,
+      "traffic_loss_s": 0.0,
+      "sc_bunching_s": 0.0,
+      "position": 6,
+      "gap_ahead_s": 28.919,
+      "saving_vs_time_best_s": 6.786,
+      "mode": "hindsight_review",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "ranking_status": "clear",
+      "minimum_sensitivity_margin_s": 1.878,
+      "base_second_best_gap_s": 1.878,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "after_4",
+   "skill": "post-race-review",
+   "question": "比賽已經跑完了，回頭看，對手照實際的進站算，我跑完第 21 圈換硬胎，到完賽要多久？",
+   "screen": {
+    "session_id": "2024_saudiarabia_R",
+    "driver": "SAR",
+    "as_of_lap": 18,
+    "mode": "decision_time"
+   },
+   "check": "after_time",
+   "values": {
+    "a": 21,
+    "s": 21,
+    "e": 24,
+    "compound": "HARD",
+    "kind": "SC",
+    "horizon": 6,
+    "b": 27
+   },
+   "expected": [
+    [
+     {
+      "tool": "simulate_field",
+      "arguments": {
+       "session_id": "2024_saudiarabia_R",
+       "driver": "SAR",
+       "as_of_lap": 18,
+       "stops": [
+        {
+         "lap": 21,
+         "compound": "HARD"
+        }
+       ],
+       "rival_policy": "actual"
+      }
+     }
+    ]
+   ],
+   "redraws": 2,
+   "reference": [
+    [
+     {
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ],
+      "race_time_from_cutoff_s": 3076.108,
+      "pure_model_time_s": 3057.885,
+      "pit_loss_s": 21.0,
+      "traffic_loss_s": 18.224,
+      "sc_bunching_s": -0.0,
+      "position": 17,
+      "gap_ahead_s": 0.5,
+      "delta_vs_time_best_s": 0.0,
+      "mode": "hindsight_review",
+      "field_complete": true,
+      "excluded_car_count": 0,
+      "historical_improvement_verified": false,
+      "strategy_mode": "validated_dry"
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -33,6 +33,9 @@ input[type=range]{accent-color:var(--accent);width:100%;cursor:pointer;margin:0;
 header{flex:none;display:flex;align-items:center;gap:16px;padding:9px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
 .brand{color:var(--text);font-size:18px;font-weight:700;text-decoration:none;white-space:nowrap;display:flex;gap:10px;align-items:center}
 .account{color:var(--muted);white-space:nowrap}
+.gpu{display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;color:var(--muted)}
+.gpu:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.gpu.is-connected{color:#7fe08a}.gpu.is-failed{color:var(--red)}.gpu.is-error{color:#ffcf70}
 .login-page{align-items:center;justify-content:center}
 .login{width:min(360px,92vw);padding:28px;gap:16px}
 .login h1{margin:0 0 4px}
@@ -326,6 +329,7 @@ summary{cursor:pointer;font-size:13px;color:var(--muted);width:max-content}
 
 @media(max-height:800px){.side{gap:8px}.settings,.card{padding:8px 12px;gap:6px}.tabs button{min-height:42px}.main-action{min-height:42px}.panel,.panel-body{gap:8px}.tower-lap{padding:6px}.tower-row{font-size:14px}}
 @media(max-width:1500px){#view-main{--tower:clamp(180px,var(--tower-width,200px),360px);--side:clamp(340px,var(--side-width,380px),100vw - var(--tower) - 540px)}.playbar{gap:8px;padding:8px 12px}header{gap:12px}}
+@media(max-width:1100px){header{flex-wrap:wrap}}
 @media(max-width:1000px){body{height:auto;min-height:100dvh;overflow:auto}header{flex-wrap:wrap}main{overflow:clip}#view-main,#view-data{grid-template:none;display:flex;flex-direction:column}.stage{height:50vh;order:-2;flex:none}.playbar{order:-1;flex-wrap:wrap}.timeline{flex-basis:100%!important}.side{order:0;min-height:560px}.resize{display:none}.tower-panel{order:1;height:620px}.view:not(.is-active){height:0;overflow:hidden}}
 
 /* AI 動畫（three.js）的標籤與對話框 */

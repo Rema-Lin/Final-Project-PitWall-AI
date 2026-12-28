@@ -6,7 +6,8 @@ context cost of Skills can be measured; tokens stay None unless the model
 service reports them.
 
 Each body has one part per role (ROLE_SECTIONS). With four roles, every role gets
-its own part; a single agent reads the whole body.
+its own part; a single agent reads the whole body. A Skill may add a SECOND_ROUND
+part: the Strategy role gets it once, after its first calculations succeeded.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE_SKILLS = ("pit-window-analysis", "safety-car-response", "counterfactual-replay", "post-race-review")
 # Author is the Supervisor when it writes the answer.
 ROLE_SECTIONS = {"Strategy": "計算步驟", "Author": "寫答案", "Risk Reviewer": "檢查重點"}
+SECOND_ROUND = "第二輪"
 
 
 class SkillLibrary:

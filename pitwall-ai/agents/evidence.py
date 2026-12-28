@@ -8,6 +8,7 @@ race number.
 from __future__ import annotations
 
 import math
+import json
 import re
 from typing import Any
 
@@ -278,8 +279,14 @@ THOUSANDS = re.compile(r"(?<=\d)[,，](?=\d{3}(?!\d))")  # 3,617 is one number
 SECOND_PLAN = re.compile(r"次[快佳]|第二(?:快|佳)|第\s*[二2]\s*名的?\s*(?:方案|策略)")
 
 
+def _near(token: str, known: float) -> bool:
+    """The written number is the known one, rounded to the decimals written; the sign is left out."""
+    return abs(float(token) - abs(known)) <= 0.5 * 10 ** -len(token.partition(".")[2]) + 1e-9
+
+
 def wrong_second_gap(text: str, evidence: list[dict]) -> str | None:
     """The whole-field search gives two gaps: to the second-best plan, and to the plan that ignores other cars. They were mixed up."""
+    rights = [r for r in (item["facts"].get("base_second_best_gap_s") for item in evidence) if r is not None]
     for facts in (item["facts"] for item in evidence):
         right, other = facts.get("base_second_best_gap_s"), facts.get("saving_vs_time_best_s")
         if right is None or other is None:
@@ -287,11 +294,93 @@ def wrong_second_gap(text: str, evidence: list[dict]) -> str | None:
         for clause in re.split(r"[。；;，,\n]", THOUSANDS.sub("", text)):
             if SECOND_PLAN.search(clause):
                 for token in re.findall(r"(\d+(?:\.\d+)?)\s*秒", clause):
-                    near = lambda known: abs(float(token) - abs(known)) <= 0.5 * 10 ** -len(token.partition(".")[2]) + 1e-9
-                    if near(other) and not near(right):
+                    if _near(token, other) and not any(_near(token, r) for r in rights):
                         return (f"{token} 秒不是和次快方案的差距，是和「不考慮其他車時最快的方案」的差距；和次快方案的差距是 base_second_best_gap_s＝{right} 秒，"
                                 "請改寫這個數字並引用該欄位，或刪去這句")
     return None
+
+
+FLAG_ZH = {"SC": "安全車", "VSC": "虛擬安全車", "RED": "紅旗"}
+_FLAGS = r"(?:虛擬安全車|安全車|紅旗|Virtual Safety Car|Safety Car|VSC|SC)"
+FLAG_STATE = re.compile(rf"(?P<both>(?:不管|無論|不論|有沒有|有無)[^，。；\n]{{0,16}}{_FLAGS})|(?P<without>(?:沒有|沒出現?|沒|不出|無)[^，。；\n]{{0,8}}{_FLAGS}|{_FLAGS}(?:沒有?|不)(?:出現?|出來|發生))"
+                        rf"|(?P<with>(?:有|出現?|發生|遇到)[^，。；\n]{{0,6}}{_FLAGS}|{_FLAGS}(?:的|出現?|出來|發生|出動)?(?:情境|情況|期間|時))", re.I)
+PLAN_WRITTEN = re.compile(r"第\s*(?P<lap>\d+)\s*圈[^，。；、\n第]{0,8}?換(?:上|成|到|回)?\s*(?:全?新的?)?(?P<tyre>軟胎|中性胎|中胎|硬胎|半雨胎|全雨胎|雨胎)")
+_TYRE_CODE = {**{zh: code for code, zh in TYRE_ZH.items()}, "中胎": "MEDIUM"}
+
+
+def _searches(evidence: list[dict]) -> list[dict]:
+    """The simulations that gave a plan, newest first."""
+    return [e for e in reversed(evidence) if e.get("ok") and e.get("tool") in SIMULATIONS and e["facts"].get("stops") is not None]
+
+
+def _plans(search: dict) -> set[tuple]:
+    return {(s["lap"], s["compound"]) for p in [search["facts"], *search["facts"].get("alternatives", [])] for s in p["stops"]}
+
+
+def flag_pairs(evidence: list[dict]) -> list[tuple[dict, dict]]:
+    """Searches made with a flag and again without it: the same tool, car and lap. Newest first, one pair for each tool."""
+    key = lambda e: tuple(e.get(k) for k in ("tool", "session_id", "driver", "as_of_lap"))
+    flagged, clear = {}, {}
+    for search in _searches(evidence):
+        (flagged if search["facts"].get("scenario") else clear).setdefault(key(search), search)
+    return [(search, clear[k]) for k, search in flagged.items() if k in clear]
+
+
+def swapped_flag_plans(text: str, evidence: list[dict]) -> str | None:
+    """With a flag and without it are two results. Each plan and gap written must belong to the case it is written under,
+    and both cases must come from the same tool: one car alone and the whole field give different plans."""
+    known = set().union(*map(_plans, _searches(evidence)))
+    problems = [_swapped(THOUSANDS.sub("", text), pair, known) for pair in flag_pairs(evidence)]
+    return None if None in problems or not problems else problems[0]
+
+
+def _swapped(text: str, pair: tuple[dict, dict], known: set[tuple]) -> str | None:
+    plans = [_plans(e) for e in pair]
+    gaps = [e["facts"].get("base_second_best_gap_s", e["facts"].get("best_plan_vs_second_plan_s")) for e in pair]
+    flag = FLAG_ZH.get(pair[0]["facts"]["scenario"].get("kind"), "安全車")
+    names = (f"有{flag}", f"沒有{flag}")
+    marks = []
+    for m in FLAG_STATE.finditer(text):  # 「比沒有安全車時晚 3 圈」 only holds for its own clause
+        beside = re.search(r"[比跟和與]\s*$", text[:m.start()])
+        marks.append((m.end(), m.lastgroup, m.end() + len(re.match(r"[^，。；,;\n]*", text[m.end():])[0]) if beside else len(text) + 1))
+
+    def case_at(position):
+        return next((name for end, name, limit in reversed(marks) if end <= position < limit), None)
+
+    for match in PLAN_WRITTEN.finditer(text):
+        bracket = re.match(r"\s*[（(]([^）)]*)", text[match.end():])  # 「第 27 圈換硬胎（有安全車）」
+        named = FLAG_STATE.search(bracket[1]) if bracket else None
+        case, stop = named.lastgroup if named else case_at(match.start()), (int(match["lap"]), _TYRE_CODE.get(match["tyre"]))
+        inside = [stop in own for own in plans]
+        if case and not any(inside):
+            if stop in known:
+                return f"「{match[0]}」不是 {pair[0]['tool']} 的結果。「{names[0]}」和「{names[1]}」要用同一個工具的結果比較，請改寫並引用同一個工具的兩筆 stops"
+            tyres = {TYRE_ZH.get(tyre, tyre) for lap, tyre in plans[0] | plans[1] if lap == stop[0]}
+            if tyres:
+                return f"「{match[0]}」的輪胎寫錯，第 {stop[0]} 圈換的是{'或'.join(sorted(tyres))}"
+        if case == "both" and inside.count(True) == 1:
+            return f"「{match[0]}」只是「{names[inside.index(True)]}」時的換法，兩種情況不一樣，請分開寫"
+        if case in ("with", "without"):
+            own = case == "without"
+            if inside[not own] and not inside[own]:
+                return f"「{match[0]}」是「{names[not own]}」時的換法，不是「{names[own]}」時的，請改成正確的那一種"
+    if None not in gaps:
+        for clause in re.finditer(r"[^。；;，,\n]+", text):
+            case = case_at(clause.end())
+            if case in ("with", "without") and SECOND_PLAN.search(clause[0]):
+                own = case == "without"
+                for token in re.findall(r"(\d+(?:\.\d+)?)\s*秒", clause[0]):
+                    if _near(token, gaps[not own]) and not _near(token, gaps[own]):
+                        return f"和次快方案差 {token} 秒是「{names[not own]}」時的結果，「{names[own]}」時是 {gaps[own]} 秒，請改正並引用那一筆"
+    return None
+
+
+LAPPED_CLAIM = re.compile(r"有車(?:輛)?(?:落後[^，。；\n]{0,6}圈|被套圈)")
+
+
+def lapped_field(evidence: list[dict]) -> bool:
+    """A whole-field tool refused because a car is too many laps behind."""
+    return any(not e.get("ok", True) and "unsupported_lapped_field" in json.dumps(e, ensure_ascii=False, default=str) for e in evidence)
 
 
 def ungrounded_numbers(text: str, evidence: list[dict], question: str = "") -> list[str]:
@@ -299,7 +388,7 @@ def ungrounded_numbers(text: str, evidence: list[dict], question: str = "") -> l
     allowed: list[float] = []
     for item in evidence:
         _numbers(item.get("facts"), allowed)
-        _numbers([item.get("as_of_lap"), item.get("session_id")], allowed)
+        _numbers([item.get("as_of_lap"), item.get("session_id"), item.get("flag_laps")], allowed)
     _numbers(question, allowed)
     missing = []
     for token, percent in re.findall(r"(?<![A-Za-z0-9_.\-])(-?\d+(?:\.\d+)?)\s*(%|％)?", THOUSANDS.sub("", text or "")):
@@ -314,11 +403,18 @@ def ungrounded_numbers(text: str, evidence: list[dict], question: str = "") -> l
     return missing
 
 
-def number_advice(tokens: list[str], cited: list[dict], evidence: list[dict], question: str = "") -> str:
+def number_advice(tokens: list[str], cited: list[dict], evidence: list[dict], question: str = "", text: str = "") -> str:
     """How to repair each rejected number. Advice only: it never changes which numbers are rejected."""
     notes = []
+    gaps = {f"E{index}.{field}": item["facts"][field] for index, item in enumerate(evidence, 1)
+            for field in ("base_second_best_gap_s", "best_plan_vs_second_plan_s") if item.get("facts", {}).get(field) is not None}
+    second = {token for clause in re.split(r"[。；;，,\n]", THOUSANDS.sub("", text)) if SECOND_PLAN.search(clause)
+              for token in re.findall(r"(\d+(?:\.\d+)?)\s*秒", clause)}
     for token in tokens:
         bare = token.rstrip("%％")
+        if bare in second and gaps and not any(_near(bare, gap) for gap in gaps.values()):
+            notes.append(f"{token}：這不是和次快方案的差距，請改成正確的值並引用該欄位（{'、'.join(f'{ref}＝{gap}' for ref, gap in gaps.items())}），或刪去這句")
+            continue
         flipped = bare[1:] if bare.startswith("-") else "-" + bare
         if not ungrounded_numbers(flipped + token[len(bare):], cited, question):
             notes.append(f"{token}：已引用的證據值正負號相反，請照原值（含負號）寫，並依欄位說明解釋方向")
@@ -372,7 +468,7 @@ def validate_answer(answer: Any, evidence: list[dict], question: str = "") -> li
     if len(contexts) > 1:
         add("context_mismatch", "引用的證據來自不同的賽事、車手或決策圈")
     if summary:
-        numeric_sources = [{**source,
+        numeric_sources = [{**source, "flag_laps": [(source["facts"].get("scenario") or {}).get(k) for k in ("start_lap", "end_lap")],
                             "facts": {f["field"]: source["facts"][f["field"]] for f in facts
                                       if isinstance(f, dict) and f.get("trace_id") == source["trace_id"]
                                       and isinstance(f.get("field"), str) and f["field"] in source["facts"]}}
@@ -382,10 +478,15 @@ def validate_answer(answer: Any, evidence: list[dict], question: str = "") -> li
         loose = ungrounded_numbers(summary, numeric_sources, question)
         if loose:
             add("ungrounded_number", "說明中的數字沒有工具來源：" + "、".join(loose[:6])
-                + number_advice(loose[:6], numeric_sources, evidence, question))
+                + number_advice(loose[:6], numeric_sources, evidence, question, summary))
         mixed_up = wrong_second_gap(summary, evidence)
         if mixed_up:
             add("value_mismatch", mixed_up)
+        if LAPPED_CLAIM.search(summary) and not lapped_field(evidence):
+            add("unsupported_claim", "這次沒有發生「有車落後太多圈」，請刪去這句")
+        swapped = swapped_flag_plans(summary, evidence)
+        if swapped:
+            add("scenario_mix", swapped)
         if any(e["facts"].get("mode") == "hindsight_review" for e in cited) and not affirmative_claim(summary, r"賽後|事後|hindsight"):
             add("hindsight_not_disclosed", "引用賽後檢討（使用對手之後的實際資料）時，說明必須明講是事後資訊")
         if not any(e["facts"].get("mode") == "hindsight_review" for e in cited) and affirmative_claim(
@@ -455,7 +556,8 @@ def template_answer(evidence: list[dict]) -> dict | None:
                   "facts": [{"trace_id": outlook["trace_id"], "field": k, "value": v, "unit": outlook["units"].get(k, "not_applicable")} for k, v in outlook["facts"].items()]}
         rest = template_answer([e for e in evidence if e["ok"] and e["tool"] in SIMULATIONS])
         return {"summary_zh": answer["summary_zh"] + rest["summary_zh"], "facts": answer["facts"] + rest["facts"]} if rest else answer
-    primary = next((e for e in reversed(evidence) if e["ok"] and e["tool"] in SIMULATIONS), None)
+    pair = next(iter(flag_pairs(evidence)), None)  # the question is about the flag, whichever search ran last
+    primary = pair[0] if pair else next((e for e in reversed(evidence) if e["ok"] and e["tool"] in SIMULATIONS), None)
     primary = primary or next((e for e in reversed(evidence) if e["ok"]), None) or evidence[-1]
     f, units = primary["facts"], primary["units"]
     if not f:
@@ -535,6 +637,12 @@ def template_answer(evidence: list[dict]) -> dict | None:
         field = next(iter(f))
         use(field)
         text = "已取得工具結果，詳見引用的證據。"
+    if pair:
+        flag, clear = f["scenario"], pair[1]
+        name, laps = FLAG_ZH.get(flag["kind"], "安全車"), f"{flag['start_lap']}" + (f" 到 {flag['end_lap']}" if flag["end_lap"] != flag["start_lap"] else "")
+        use("scenario")
+        cite.append({"trace_id": clear["trace_id"], "field": "stops", "value": clear["facts"]["stops"], "unit": clear["units"].get("stops", "not_applicable")})
+        text = f"如果第 {laps} 圈有{name}，{text}沒有{name}時，最快的是{_stops_text(clear['facts']['stops'])}。"
     if f.get("strategy_mode") == "experimental":
         use("strategy_mode"); use("experimental_assumptions")
         text += "這是實驗試算，依假設外推，未經乾地模型驗證。"

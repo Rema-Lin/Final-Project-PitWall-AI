@@ -171,7 +171,28 @@ def skills_section(run: dict, source: str) -> list[str]:
     verdict = "Skills 有幫助。" if low > 0 else "有 Skills 反而比較差。" if high < 0 else "**看不出 Skills 有沒有幫助。**"
     return lines + ["", f"跑之前先訂好：看「模型自己答對」，95% 範圍完全大於 0 才算有幫助。結果：{verdict}",
                     "這些題目在修正程式時看過，而且每題只問一次。",
-                    "這是 Skills 分段以前考的，當時只有策略角色讀得到 Skill；分段後沒有重考。"]
+                    "這是 Skills 分段以前考的，當時只有策略角色讀得到 Skill。分段後的比較見下一節。"]
+
+
+def new_questions_section(model: str) -> tuple[list[str], dict | None]:
+    """The 24 new questions with and without Skills (scripts.skills_effect): the scores of the run and those after the scorer fix."""
+    source = "reports/skills_effect/result.json"
+    if not (ROOT / source).exists():
+        return [], None
+    run = json.loads((ROOT / source).read_text(encoding="utf-8"))
+    if run.get("model") != model or not run.get("completed_at"):
+        return [], None
+    first, fixed = run["summary"], run.get("after_scorer_fix", {}).get("summary", run["summary"])
+    gap = lambda s, key: f"{s['C4_minus_C3'][key]['difference']} | {s['C4_minus_C3'][key]['ci95'][0] + 0.0} 到 {s['C4_minus_C3'][key]['ci95'][1]}"
+    right = lambda s, arch: f"{s[arch]['correct']}／{s[arch]['runs']}"
+    lines = ["", "## 有沒有 Skills：24 題新題目", "", f"來源：`{source}`。Skills 分段後考的；題目、評分和判定規則在開考前存好，每題各問 3 次。", "",
+             "| 項目 | C3 沒有 Skills | C4 有 Skills | C4 − C3 | 95% 範圍 |", "| --- | ---: | ---: | ---: | ---: |",
+             f"| 答對，開考時的評分 | {right(first, 'C3')} | {right(first, 'C4')} | {gap(first, 'correct')} |",
+             f"| 答對，修正評分後 | {right(fixed, 'C3')} | {right(fixed, 'C4')} | {gap(fixed, 'correct')} |",
+             f"| 該寫的內容寫了幾成（修正評分後） | {fixed['C3']['complete']} | {fixed['C4']['complete']} | {gap(fixed, 'complete')} |", "",
+             "95% 範圍完全大於 0 才算有幫助。答對率在開考時的評分沒有過，修正 1 個讀錯的答案後剛好過，所以是**有幫助的跡象，不能說已經證明更準**。",
+             "內容完整有過，但主要是因為 C3 比較常用錯工具而沒有可用的答案。"]
+    return lines, {"source": source, "first": first["C4_minus_C3"], "after_scorer_fix": fixed["C4_minus_C3"]}
 
 
 def generate(path: Path, followup: Path = None):
@@ -193,9 +214,10 @@ def generate(path: Path, followup: Path = None):
     formal = report["set"] == "agent_formal_60"
     all_right = all(s["task_success_rate"] == 1 for s in report["summary"].values())
     skills, skills_source = (None, None) if formal else skills_on_60(report["llm"]["model"])
+    new_lines, new_result = ([], None) if formal else new_questions_section(report["llm"]["model"])
     names = {"C1": "一個 AI", "C2": "一個 AI＋Skills", "C3": "四角色", "C4": "四角色＋Skills（網站使用）"}
     lines = ["# RQ4：Skills 和四個角色能不能讓 AI 更可靠？", "",
-             "資料範圍：正式評估。" if formal else "**答案：還不能說。** 只考了開發題" + ("，每種架構都完成全部題目，分不出高下" if all_right else "") + ("；60 題只比過有沒有 Skills（見下方）。" if skills else "；正式測試沒有做。"), "",
+             "資料範圍：正式評估。" if formal else "**答案：還不能說。** 只考了開發題" + ("，每種架構都完成全部題目，分不出高下" if all_right else "") + (("；另外用 60 題和 24 題新題目比過有沒有 Skills（見下方）。" if new_lines else "；60 題只比過有沒有 Skills（見下方）。") if skills else "；正式測試沒有做。"), "",
              f"來源：`{path.relative_to(ROOT).as_posix()}`；模型：`{report['llm']['model']}`；測試完成：{report.get('completed', '舊報告未標示')}。", "",
              "| 架構 | 次數 | 任務成功率 | 模型直接成功率 | 工具與參數正確率 | 答案語意通過率 | 模板回退率 | P95（秒） |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -216,6 +238,7 @@ def generate(path: Path, followup: Path = None):
     lines += ["", "差異是 0 是因為兩邊都完成全部題目，題目太少也太簡單，**不能證明兩者一樣好**。" if all_right and not formal else ""]
     if skills:
         lines += skills_section(skills, skills_source)
+    lines += new_lines
     if later:
         lines += followup_section(later, later_source, report)
     if reviewer:
@@ -239,6 +262,7 @@ def generate(path: Path, followup: Path = None):
         "followup": {"source": later_source, "completed": later.get("completed", False), "summary": later["summary"],
                      "paired": later.get("paired", {}), "resumed_at": later.get("resumed_at", [])} if later else None,
         "skills_on_60": {"source": skills_source, "paired": skills["paired"]} if skills else None,
+        "skills_on_24_new": new_result,
         "reviewer_source": reviewer_source,
         "reviewer": reviewer}, ensure_ascii=False, indent=2), encoding="utf-8")
 

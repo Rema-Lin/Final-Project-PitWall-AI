@@ -51,6 +51,6 @@
     "field_monte_carlo_with_traffic_and_random_incidents",
     "raw_string_lap_rejected"
   ],
-  "elapsed_s": 10.818,
+  "elapsed_s": 12.662,
   "limitation": "Custom synchronous stdio client against the official SDK server; MCP Inspector UI and LLM tools not evaluated."
 }

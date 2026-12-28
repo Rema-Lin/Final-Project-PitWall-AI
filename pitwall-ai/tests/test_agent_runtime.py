@@ -12,13 +12,13 @@ import httpx
 import pytest
 
 from agents.context import ScreenContext, grounding_problem, named_context, question_names_full_context
-from agents.evidence import normalize, template_answer, ungrounded_numbers, validate_answer
+from agents.evidence import normalize, number_advice, swapped_flag_plans, template_answer, ungrounded_numbers, validate_answer, wrong_second_gap
 from agents.llm import MODEL, ServerLLM, LLMError, LLMReply, parse_json_object, read_settings
 from agents.mcp_client import DirectToolClient
 from agents.runtime import LIMITS, ROLE_TOOLS, AgentRuntime, _Run, choose_skill
 from agents.schemas import TOOL_SCHEMAS
 from agents.service import SKILLS as SERVICE_SKILLS
-from agents.skills import CORE_SKILLS, ROLE_SECTIONS, SkillLibrary
+from agents.skills import CORE_SKILLS, ROLE_SECTIONS, SECOND_ROUND, SkillLibrary
 
 CTX = {"session_id": "2025_bahrain_R", "driver": "VER", "as_of_lap": 20}
 SCREEN = ScreenContext(**CTX, context_version="v1")
@@ -429,7 +429,10 @@ def test_an_unknown_skill_name_falls_back_to_the_rule(tools):
     ("現在該換硬胎還是中性胎？", "pit-window-analysis"),
     ("只看單車、不考慮交通，比較接下來的換胎辦法", "pit-window-analysis"),  # names traffic only to leave it out
     ("考慮其他車，怎麼換胎最快？", "race-time-optimization"),
-    ("假設第 27 到 30 圈有安全車，考慮全場交通，找最快的策略", "race-time-optimization"),
+    ("假設第 27 到 30 圈有安全車，考慮全場交通，找最快的策略", "safety-car-response"),
+    ("考慮其他車，第 30 圈出 VSC 的話怎麼換最快？", "safety-car-response"),
+    ("接下來可能隨機出安全車，含交通的時間區間如何？", "race-time-optimization"),  # no laps: nothing to compare with and without
+    ("跑完第 20 圈，考慮交通和安全車風險，怎麼換最快？", "race-time-optimization"),
     ("假設第 26 到 28 圈有虛擬安全車，只看單車，比較換胎策略", "safety-car-response"),
     ("如果安全車出來，換硬胎好嗎？", "safety-car-response"),
     ("如果跑完第 25 圈換硬胎，單車試算會怎樣？", "counterfactual-replay"),
@@ -444,6 +447,8 @@ def test_an_unknown_skill_name_falls_back_to_the_rule(tools):
 def test_the_rule_picks_the_skill_for_the_question(question, skill):
     assert choose_skill(question) == skill
     assert choose_skill(question, "hindsight_review") == "post-race-review"
+    chosen_on_page = choose_skill(question, None, {"kind": "SC", "start_lap": 25, "end_lap": 27})
+    assert chosen_on_page == (skill if skill in ("counterfactual-replay", "lap-time-forecast", "post-race-review") else "safety-car-response")
 
 
 def test_every_skill_has_a_part_for_each_role_and_only_names_tools_that_role_can_call():
@@ -452,9 +457,181 @@ def test_every_skill_has_a_part_for_each_role_and_only_names_tools_that_role_can
     for name in library.names():
         parts = library.load(name)["sections"]
         assert all(parts.get(title) for title in ROLE_SECTIONS.values()), name
-        named = {tool for tool in TOOL_SCHEMAS if tool in parts[ROLE_SECTIONS["Strategy"]]}
+        named = {tool for tool in TOOL_SCHEMAS if tool in parts[ROLE_SECTIONS["Strategy"]] + parts.get(SECOND_ROUND, "")}
         assert named and named <= set(ROLE_TOOLS["Strategy"]), name
         assert f'"{name}":' in labels, "the page needs a Chinese name for it"
+
+
+FLAG = {"kind": "SC", "start_lap": 25, "end_lap": 27}
+FLAG_QUESTION = "假設第 25 到 27 圈有安全車，只看單車，比較換胎策略"
+
+
+def flag_answer(messages):
+    flagged, clear = [e for e in payload_of(messages[-1])["evidence"] if e["tool"] == "compare_strategies"]
+    assert flagged["facts"]["scenario"] == FLAG and "scenario" not in clear["facts"]
+    return json.dumps({"summary_zh": "有安全車和沒有安全車的換法都在引用裡；這是模擬。", "citations": [f"{flagged['ref']}.stops", f"{clear['ref']}.stops"]}, ensure_ascii=False)
+
+
+def flag_run(tools, second, author=flag_answer):
+    steps = [[call("get_race_state", **CTX)], [call("compare_strategies", **CTX, scenario=FLAG)], second, author, json.dumps({"accept": True, "issues": []})]
+    return run(tools, steps, FLAG_QUESTION, arch="C4", dispatch=True)
+
+
+def test_a_skill_can_ask_for_a_second_round(tools):
+    result, llm = flag_run(tools, [call("compare_strategies", **CTX)])
+    assert result["status"] == "answered", (result["error"], result["validation"])
+    assert [l["name"] for l in result["skills"]["loads"]] == ["safety-car-response"]
+    assert [e["arguments"].get("scenario") for e in result["trace"] if e["event"] == "tool_completed" and e["tool"] == "compare_strategies"] == [FLAG, None]
+    assert [e["event"] for e in result["trace"]].count("second_round") == 1
+    text = SkillLibrary().load("safety-car-response")["sections"][SECOND_ROUND]
+    first, second = llm.calls[1], llm.calls[2]
+    assert text not in first["system"], "the first round is not told about the second"
+    blocks = second["messages"][-1]["content"]
+    assert [b["type"] for b in blocks] == ["tool_result", "text"] and blocks[-1]["text"].endswith(text)
+
+
+def test_the_second_round_can_be_declined_and_other_skills_have_none(tools):
+    def author(messages):
+        view = next(e for e in payload_of(messages[-1])["evidence"] if e["tool"] == "compare_strategies")
+        return json.dumps({"summary_zh": "換法在引用裡；這是模擬。", "citations": [f"{view['ref']}.stops"]}, ensure_ascii=False)
+    declined, _ = flag_run(tools, "不需要", author)
+    assert declined["status"] == "answered" and declined["budget"]["used"]["model_calls"] == 5
+    plain, _ = run(tools, [[call("get_race_state", **CTX)], [call("compare_strategies", **CTX)], author, json.dumps({"accept": True, "issues": []})],
+                   "只看單車，比較換胎策略", arch="C4", dispatch=True)
+    assert plain["status"] == "answered" and "second_round" not in [e["event"] for e in plain["trace"]]
+
+
+@pytest.mark.parametrize("tool, arguments, question", [
+    ("run_monte_carlo", {"scenario": FLAG, "samples": 200}, FLAG_QUESTION),  # a tool the Skill does not repeat
+    ("compare_strategies", {}, "安全車出來時該怎麼辦？"),  # no flag was calculated: the second round would be the same search
+])
+def test_no_second_round_when_there_is_nothing_to_compare(tools, tool, arguments, question):
+    def author(messages):
+        view = next(e for e in payload_of(messages[-1])["evidence"] if e["tool"] == tool)
+        return json.dumps({"summary_zh": "換法在引用裡；這是模擬。", "citations": [f"{view['ref']}.stops"]}, ensure_ascii=False)
+    steps = [[call("get_race_state", **CTX)], [call(tool, **CTX, **arguments)], author, json.dumps({"accept": True, "issues": []})]
+    result, _ = run(tools, steps, question, arch="C4", dispatch=True)
+    assert [l["name"] for l in result["skills"]["loads"]] == ["safety-car-response"]
+    assert result["status"] == "answered" and "second_round" not in [e["event"] for e in result["trace"]]
+
+
+def test_flag_laps_chosen_on_the_page_may_be_written(tools):
+    """The page's flag is the user's own words, like laps typed in the question; only the cited search's laps count."""
+    flagged, clear = flag_views(tools)
+    cite = lambda e: {"trace_id": e["trace_id"], "field": "stops", "value": e["facts"]["stops"], "unit": e["units"].get("stops", "not_applicable")}
+    text = "如果第 25 到 27 圈有安全車，換法在引用裡；這是模擬。"
+    assert validate_answer({"summary_zh": text, "facts": [cite(flagged)]}, [flagged, clear], "怎麼換胎最快？") == []
+    codes = [p["code"] for p in validate_answer({"summary_zh": text, "facts": [cite(clear)]}, [flagged, clear], "怎麼換胎最快？")]
+    assert codes == ["ungrounded_number"]
+
+
+def test_a_wrong_second_gap_is_repaired_with_the_right_one():
+    """The model wrote another margin twice, because it was told to cite that margin instead of the right gap."""
+    evidence = [{"facts": {"minimum_sensitivity_margin_s": 14.586, "base_second_best_gap_s": 19.872}}]
+    assert "E1.base_second_best_gap_s＝19.872" in number_advice(["14.586"], [], evidence, text="最快是第 30 圈換硬胎，比次快方案快 14.586 秒。")
+    assert "E1.minimum_sensitivity_margin_s" in number_advice(["14.586"], [], evidence, text="換個假設後，最少仍差 14.586 秒。")
+    assert "E1.base_second_best_gap_s，" in number_advice(["19.872"], [], evidence, text="比次快方案快 19.872 秒。")
+
+
+def test_a_failed_second_round_keeps_the_first_answer(tools):
+    def author(messages):
+        view = next(e for e in payload_of(messages[-1])["evidence"] if e["tool"] == "compare_strategies")
+        return json.dumps({"summary_zh": "換法在引用裡；這是模擬。", "citations": [f"{view['ref']}.stops"]}, ensure_ascii=False)
+    result, _ = flag_run(tools, LLMError("llm_timeout", "逾時"), author)
+    assert result["status"] == "answered" and not result["fallback"]["used"]
+
+
+def flag_views(tools, tool="compare_strategies"):
+    return [normalize(tools.call_tool(tool, {**CTX, "scenario": FLAG})), normalize(tools.call_tool(tool, CTX))]
+
+
+def fake_views(flag_stop, clear_stop, flag_gap=1.2, clear_gap=0.4):
+    view = lambda stop, gap, **extra: {"ok": True, "tool": "optimize_race_time", "facts": {"stops": [{"lap": stop[0], "compound": stop[1]}], "base_second_best_gap_s": gap, **extra}}
+    return [view(flag_stop, flag_gap, scenario=FLAG), view(clear_stop, clear_gap)]
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("如果第 25 到 27 圈有安全車，最快是第 25 圈換硬胎。沒有安全車時，最快是第 31 圈換中性胎。", False),
+    ("如果第 25 到 27 圈有安全車，最快是第 31 圈換中性胎。沒有安全車時，最快是第 25 圈換硬胎。", True),
+    ("沒有安全車時最快是第 31 圈進站換上中性胎，有安全車就提早到第 25 圈換硬胎。", False),
+    ("沒有安全車時最快是第 25 圈換硬胎。", True),
+    ("不管有沒有安全車，最快都是第 25 圈換硬胎。", True),
+    ("如果有安全車，最快是第 25 圈換硬胎，比次快方案快 1.2 秒。", False),
+    ("如果有安全車，最快是第 25 圈換硬胎，比次快方案快 0.4 秒。", True),
+    ("第 25 圈換硬胎是一種換法。", False),  # no case named: nothing to compare with
+    ("最快是第 25 圈換硬胎（有安全車）、第 31 圈換中性胎（沒有安全車）。", False),
+    ("最快是第 31 圈換中性胎（有安全車）。", True),
+    ("有安全車時最快是第 25 圈換硬胎，比沒有安全車時早 6 圈，比次快方案快 1.2 秒。", False),
+    ("有安全車時最快是第 25 圈換硬胎，和沒有安全車時的第 31 圈換中性胎不同。", False),
+    ("有安全車時的換法，跟沒有安全車時不同，最快是第 31 圈換中性胎。", True),
+    ("有安全車時最快是第 25 圈換中性胎。", True),  # right lap, wrong tyre
+    ("有安全車時最快是第 25 圈換雨胎。", True),
+    ("安全車沒有出現時，最快是第 25 圈換硬胎。", True),
+    ("安全車出現時，最快是第 25 圈進站換上全新硬胎；如果安全車不出現，最快是第 31 圈換中性胎。", False),
+])
+def test_plans_with_and_without_a_flag_cannot_be_swapped(text, wrong):
+    assert bool(swapped_flag_plans(text, fake_views((25, "HARD"), (31, "MEDIUM")))) is wrong
+    assert swapped_flag_plans(text, fake_views((25, "HARD"), (31, "MEDIUM"))[:1]) is None, "one result cannot be swapped"
+
+
+def test_both_cases_must_come_from_the_same_tool():
+    """The real mistake: one car alone with the flag against the whole field without it, which gave the same plan in both cases."""
+    field = fake_views((48, "HARD"), (48, "HARD"))
+    alone = {**fake_views((24, "MEDIUM"), (20, "MEDIUM"))[0], "tool": "compare_strategies"}
+    evidence = [field[0], alone, field[1]]
+    mixed = "如果第 25 到 27 圈有安全車，最快是第 24 圈換中性胎。沒有安全車時，最快是第 48 圈換硬胎。"
+    assert "同一個工具" in swapped_flag_plans(mixed, evidence)
+    assert swapped_flag_plans("不管有沒有安全車，最快都是第 48 圈換硬胎。", evidence) is None
+    both = [*evidence, {**fake_views((24, "MEDIUM"), (20, "MEDIUM"))[1], "tool": "compare_strategies"}]
+    assert "同一個工具" in swapped_flag_plans(mixed, both), "two complete pairs still may not be mixed"
+    assert swapped_flag_plans("有安全車時最快是第 24 圈換中性胎，沒有安全車時是第 20 圈換中性胎。", both) is None
+
+
+def test_cars_too_far_behind_are_only_mentioned_when_it_happened(tools):
+    ok = normalize(tools.call_tool("compare_strategies", CTX))
+    failed = {"ok": False, "tool": "optimize_race_time", "trace_id": "x", "session_id": None, "driver": None, "as_of_lap": None, "units": {}, "semantics": {}, "facts": {},
+              "error": {"code": "invalid_state_or_strategy", "message": "unsupported_lapped_field: a car is more than one unfinished lap behind"}}
+    answer = {"summary_zh": "換法在引用裡。有車落後太多圈，這次只看單車，沒有把其他車算進去；這是模擬。",
+              "facts": [{"trace_id": ok["trace_id"], "field": "stops", "value": ok["facts"]["stops"], "unit": ok["units"].get("stops", "not_applicable")}]}
+    assert [p["code"] for p in validate_answer(answer, [ok])] == ["unsupported_claim"]
+    assert validate_answer(answer, [failed, ok]) == []
+
+
+def test_a_question_back_written_as_text_reaches_the_user(tools):
+    asks = "請告訴我您想分析哪一站比賽、哪位車手，以及目前已經跑完幾圈。"
+    result, _ = run(tools, ["", asks], "現在要換輪胎嗎？", screen=ScreenContext(), arch="C4")
+    assert (result["status"], result["message"]) == ("clarification", asks)
+    result, _ = run(tools, ["", "好的，我來處理。"], "現在要換輪胎嗎？", screen=ScreenContext(), arch="C4")
+    assert result["status"] == "error"
+
+
+def test_two_cars_are_not_a_pair():
+    flagged, clear = fake_views((25, "HARD"), (31, "MEDIUM"))
+    flagged["driver"], clear["driver"] = "VER", "NOR"
+    assert swapped_flag_plans("沒有安全車時最快是第 25 圈換硬胎。", [flagged, clear]) is None
+
+
+def test_the_same_plan_in_both_cases_may_be_said_once():
+    assert swapped_flag_plans("不管有沒有安全車，最快都是第 25 圈換硬胎。", fake_views((25, "HARD"), (25, "HARD"))) is None
+
+
+def test_two_searches_do_not_make_a_right_gap_look_wrong():
+    first, second = fake_views((25, "HARD"), (31, "MEDIUM"), flag_gap=0.5, clear_gap=2.0)
+    first["facts"]["saving_vs_time_best_s"], second["facts"]["saving_vs_time_best_s"] = 3.0, 0.5
+    assert wrong_second_gap("最快方案比次快方案快 0.5 秒。", [first, second]) is None
+    assert wrong_second_gap("最快方案比次快方案快 3.0 秒。", [first, second])
+
+
+@pytest.mark.parametrize("tool", ["compare_strategies", "optimize_race_time"])
+def test_the_fallback_answers_the_flag_question_first(tools, tool):
+    """The search without the flag runs last; the fixed-format answer used to take the last one."""
+    flagged, clear = flag_views(tools, tool)
+    answer = template_answer([flagged, clear])
+    assert not validate_answer(answer, [flagged, clear], FLAG_QUESTION)
+    text = answer["summary_zh"]
+    assert text.startswith("如果第 25 到 27 圈有安全車，") and "沒有安全車時，最快的是" in text
+    assert f"第 {flagged['facts']['stops'][0]['lap']} 圈" in text.split("沒有安全車時")[0]
+    assert next(f for f in answer["facts"] if f["field"] == "stops")["trace_id"] == flagged["trace_id"]
 
 
 def test_validator_accepts_correct_and_rejects_each_error_class(tools):

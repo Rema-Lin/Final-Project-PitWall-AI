@@ -34,6 +34,7 @@
       case "skill_loaded": return [`翻開手冊：${skillName(e.skill)}`, `${e.loaded_characters} 字`];
       case "skill_reference_loaded": return ["翻開手冊的參考資料", `${e.loaded_characters} 字`];
       case "assignment": return ["分派工作", e.assignment?.skill ? `手冊：${skillName(e.assignment.skill)}` : ""];
+      case "second_round": return ["第一輪算好了", "照手冊再算一輪來比較"];
       case "assignment_rejected": return ["分派有誤，請它重來", err];
       case "validation": return [e.ok ? "每個數字都查得到來源" : "有數字查不到來源，請它重寫", ""];
       case "fallback_template": return ["改用核對過的數字，照固定格式回答", ""];
@@ -89,6 +90,14 @@
     box.querySelectorAll("[data-tool]").forEach(button => button.addEventListener("click", () => open(kit.open === button.dataset.tool ? "" : button.dataset.tool)));
     document.addEventListener("pointerdown", event => { if (kit.open && !box.contains(event.target)) open(""); });
     document.addEventListener("keydown", event => { if (kit.open && event.key === "Escape") open(""); });
+  }
+
+  // 上方的 GPU 狀態每次檢查完會呼叫 server()，這行字才不會和它不一樣。
+  const problemNote = problem => problem ? `${problem}，可能問不了；其他分頁照常可用` : "";
+  function server(problem) {
+    if (!chat.configured) return;
+    chat.note = problemNote(problem);
+    if (!chat.current) showNote();
   }
 
   // 分頁上方的一行字：排隊時顯示前面還有幾個，其他時候顯示 AI 伺服器的狀況。
@@ -301,7 +310,7 @@
       kit.skills = (status.skills || []).map(skill => skill.name);
       kit.tools = [...new Set(Object.values(status.role_tools || {}).flat())];
       kit.mcp = String(status.tool_transport || "").startsWith("mcp");
-      chat.note = !chat.configured ? "AI 尚未設定，現在不能問；其他分頁照常可用" : status.problem ? `${status.problem}，可能問不了；其他分頁照常可用` : "";
+      chat.note = !chat.configured ? "AI 尚未設定，現在不能問；其他分頁照常可用" : problemNote(status.problem);
       showNote();
       renderKit();
     } catch (error) {
@@ -313,5 +322,5 @@
   document.addEventListener("DOMContentLoaded", init);
   // 比賽、車手、圈數換好時由 app.js 呼叫，更新能不能送出。
   const sync = () => { if (!chat.current) setBusy(false); };
-  window.pitwallChat = { send, sync, versionOf, screenContext };
+  window.pitwallChat = { send, sync, server, versionOf, screenContext };
 })();

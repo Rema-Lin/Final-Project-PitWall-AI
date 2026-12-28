@@ -112,6 +112,27 @@ def test_without_a_model_key_the_ai_says_so(monkeypatch, mcp):
     assert client.post("/api/agent/warm").json() == {"tools": True, "model": False}
 
 
+def test_the_gpu_badge_tells_the_four_cases_apart(monkeypatch):
+    import httpx
+    from agents.llm import MODEL, ServerLLM
+
+    def down(request):
+        raise httpx.ConnectError("no")
+
+    def answers(code=200, **body):
+        return lambda request: httpx.Response(code, json=body)
+    for handler, state, words in [(answers(model=MODEL), "connected", None), (down, "failed", "連不上"),
+                                  (answers(model="other"), "error", "other"), (answers(500), "error", "500")]:
+        llm = ServerLLM("http://server", MODEL, "secret-key", transport=httpx.MockTransport(handler))
+        monkeypatch.setattr(backend, "_model", {"client": llm, "ready": None})
+        said = client.get("/api/gpu").json()
+        assert said["state"] == state and (words in said["problem"] if words else said["problem"] is None)
+        assert "secret-key" not in str(said) and "http://" not in str(said)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.setattr(backend, "_model", {"client": None, "ready": None})
+    assert client.get("/api/gpu").json() == {"state": "unset", "problem": None}
+
+
 def test_the_website_only_offers_four_roles_with_skills(scripted):
     scripted(steps())
     result = client.post("/api/chat", json={**CTX, "question": "現在應不應該進站？"}).json()

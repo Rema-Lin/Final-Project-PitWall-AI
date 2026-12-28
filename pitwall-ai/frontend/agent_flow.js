@@ -205,6 +205,9 @@
       case "role_reminded":
         if (who) say(who, "我還沒查資料，馬上去查…", "warn");
         break;
+      case "second_round":
+        if (who) say(who, "第一輪算好了，照手冊再算一輪來比較…");
+        break;
       case "clarification_refused":
         say(writer(), "問題已經寫清楚了，我直接分析！", "warn");
         break;

@@ -33,6 +33,7 @@ COOKIE, SESSION_DAYS = "pitwall_session", 7
 KEEP = 150  # test records; the oldest one is deleted when another is added
 MAX_SNAPSHOT = 2_000_000
 OPEN_PATHS = {"/login", "/api/login", "/api/health"}
+QUIET_PATHS = {"/api/gpu"}  # the page asks by itself, so it does not show that somebody is there
 LOCK_S = 3600  # an account stays locked for this long after its last wrong password
 WIDE_LOCK_S = 600  # the limits per address and in total are shorter, because they also stop people who did nothing wrong
 TRIES_PER_ACCOUNT, TRIES_PER_ADDRESS, TRIES_IN_TOTAL = 2, 10, 50
@@ -294,7 +295,8 @@ class LoginRequired:
         user = user_of(HTTPConnection(scope).cookies.get(COOKIE))
         if user:
             scope.setdefault("state", {})["user"] = user
-            turn.touch(user)
+            if scope["path"] not in QUIET_PATHS:
+                turn.touch(user)
             return await self.app(scope, receive, send)
         if scope["type"] == "websocket":
             await receive()

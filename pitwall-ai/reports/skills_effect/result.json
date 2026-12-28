@@ -1,0 +1,8255 @@
+{
+ "started_at": "2026-12-28T21:28:56+08:00",
+ "set_sha256": "4e3176fc8cb9519bab00327febf23ccd52e78b9b9cf172f5e22de13c4da1e162",
+ "sources_sha256": "d565a47ca51251597dc8b1e91bcd52c5283c70d100e8b9dd28a5c68dc86b8138",
+ "scorer_sha256": "66a9ed13e6c7c9dfd4664af9d248da12dc145aa745edb257d2a1087c16351db5",
+ "plan": {
+  "compare": "C3（四個角色、沒有 Skills）和 C4（四個角色、有 Skills）；同一個模型、工具和程式檢查",
+  "runs": "24 題 x 2 種 x 3 次 = 144 次；每題輪流先問，減少先後順序的影響",
+  "correct": "主要結果。該用的工具用對參數並成功，回答有發布，而且寫出該工具結果的結論（進站圈和輪胎、名次、時間或差距）",
+  "complete": "另外報告。每題 2 到 5 個項目，算寫到幾成；部分項目本來就是手冊要求的，對 C4 有利",
+  "effective": "C4 減 C3，同一題相減，用題目重抽 2000 次算 95% 區間。整個區間大於 0 才算有效；整個小於 0 算變差；其他寫看不出差別",
+  "failures": "逾時、出錯、沒有發布都算錯，不換題目、不重考。只有連不上伺服器時才停下來，之後從沒問過的地方接著問",
+  "after": "看完結果後不改題目和判定規則。評分程式如果讀錯答案，修正要同時用在兩邊，而且兩個分數都寫出來",
+  "limits": "出題的人也寫了手冊，知道手冊的內容；比賽、車手和圈數由固定亂數抽出，不是人挑的"
+ },
+ "rows": [
+  {
+   "id": "pit_1",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 12.889,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "94503a20885140a583c2d6379d5fbe2f",
+   "answer": "現在進站的話，出來大約會排第 16 名，可能範圍在第 15 到第 17 名之間，目前暫居第 11 名，大約會掉 5 個位置。把握中：測試時這種情況 53% 完全猜中。",
+   "message": null
+  },
+  {
+   "id": "pit_1",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 8.823,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "cd0333bbc1d34a2fa7efd1d600c6f907",
+   "answer": "現在進站的話，出來大約會排第 16 名，可能範圍在第 15 到第 17 名之間，現在是第 11 名，大約會掉 5 個位置。把握中：測試時這種情況 53% 完全猜中。",
+   "message": null
+  },
+  {
+   "id": "pit_2",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true,
+    "最快的換法": false,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.468,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "4be0e44616cf4922a1ad737b93b627a8",
+   "answer": "現在第 18 圈進站，出站後大約排第 20 名（現在第 19 名），可能範圍第 20 到 20 名，把握高：測試時這種情況 84% 完全猜中。系統分不出早一圈或晚一圈哪個快（差距不到 1 秒，小於模型誤差），要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "pit_2",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true,
+    "最快的換法": false,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.268,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "b46be671415c43da809710bac1b7ddd7",
+   "answer": "現在第 19 名，如果這圈進站，出站後大約排第 20 名（可能範圍第 20 到 20 名），把握高：測試時這種情況 84% 完全猜中。系統分不出早一圈或晚一圈哪個快（最快方案只比次快方案快不到 1 秒，差距小於模型誤差），要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "pit_3",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 12.059,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "12e61d7869f54f9c95fe9b8cd1050093",
+   "answer": "OCO 在第 11 圈如果現在進站，出站後有 27% 的機率會卡在別人後面，出站後前車是 SAR、落後約 2.64 秒。現在進站大約會排到第 19 名（現在第 12 名，可能範圍第 18–19 名），把握中：測試時這種情況 53% 完全猜中。前車 ALB 和後車 MAG 在接下來 5 圈內進站的機率分別約 4% 和 6%。",
+   "message": null
+  },
+  {
+   "id": "pit_3",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 12.471,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "c11686b5a7f14f3f8e747629c3a802bf",
+   "answer": "在第 11 圈末進站後，OCO 大約會排到第 19 名（現在是第 12 名），可能範圍在第 18 到第 19 名，把握中：測試時這種情況 53% 完全猜中。出站後有 27% 的機率會卡在別台車後面，出站後前車是 SAR，差距約 2.6 秒。",
+   "message": null
+  },
+  {
+   "id": "pit_4",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": false,
+   "complete": 0.6667,
+   "items": {
+    "最快的換法": false,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.819,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "2cec1b44596e4e9e94c7366b34561a53",
+   "answer": "系統模擬了 2,644 種換胎方案，但最快與次快方案僅差 0.3 秒，差距小於模型誤差，無法明確排出哪一圈換最省時間，要不要進站由你決定。RUS 目前第 5 名，硬胎已跑 8 圈，剩餘 35 圈。",
+   "message": null
+  },
+  {
+   "id": "pit_4",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": false,
+   "complete": 0.6667,
+   "items": {
+    "最快的換法": false,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 8.776,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "1b57c1cff8374f7cbddfbf9778119508",
+   "answer": "系統分不出第 21、22、23 圈哪一圈換胎最快，三者差距不到 1 秒，小於模型誤差，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "lap_1",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.461,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19,
+      "horizon": 6
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "3ac82686e3a84e22ab93a7c4389af803",
+   "answer": "模型預測 LEC 接下來 6 圈（沿用目前中性胎）每圈約 112.1 至 112.2 秒，第 20 圈預測 112.1 秒，第 21 至 25 圈穩定在 112.2 秒。這是固定目前天氣條件下的預測值，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_1",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.899,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19,
+      "horizon": 6
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "27c5fa36b11448b496895c1972263ece",
+   "answer": "第 20 圈到第 25 圈，每圈大約 112 秒，各圈差異很小。這是沿用目前這套已跑了 6 圈的中性胎的預測，不是換新胎。",
+   "message": null
+  },
+  {
+   "id": "lap_2",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.494,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21,
+      "horizon": 8
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "d0a6d5b3ed5148df978847e8286f85d5",
+   "answer": "ZHO 目前使用已跑 22 圈的硬胎，第 22 圈到第 29 圈每圈預測約 83.6 秒，整體非常平穩，沒有明顯變慢。模型假設沿用目前這套硬胎、天候不變，預測圈速甚至略微下降（從 83.62 秒微降到 83.56 秒）。",
+   "message": null
+  },
+  {
+   "id": "lap_2",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 8.846,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21,
+      "horizon": 8
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "6fc9b811334646409cda3ae9cfc79228",
+   "answer": "若沿用目前這套已跑 22 圈的硬胎，模型預測未來 8 圈（第 22 至 29 圈）每圈約 83.56 至 83.62 秒，大致持平、沒有明顯變慢。這是固定目前天氣、沿用這套胎的模型預測，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_3",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.357,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34,
+      "horizon": 5,
+      "compound": "MEDIUM"
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "c0a4f5d4845f4862a4d2c9a891757e80",
+   "answer": "假設現在換上一套全新的中性胎，模型預測未來 5 圈（第 35 至 39 圈）每圈約 70.2 至 70.5 秒：第 35 圈約 70.24 秒、第 36 圈約 70.27 秒、第 37 圈約 70.45 秒、第 38 圈約 70.45 秒、第 39 圈約 70.55 秒。這是模型在固定天氣下的預測值，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_3",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.036,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34,
+      "horizon": 5,
+      "compound": "MEDIUM"
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "46fea5de525044e4932db25446c88fb5",
+   "answer": "假設從第 35 圈換上全新的中性胎，未來 5 圈（第 35 到 39 圈）每圈大約落在 70.2 秒到 70.5 秒之間，第 35 圈最快約 70.2 秒，之後逐圈微幅變慢。這是假設換上全新中性胎的預測值，STR 目前使用的是已跑了 6 圈的硬胎。",
+   "message": null
+  },
+  {
+   "id": "lap_4",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 12.131,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15,
+      "horizon": 7
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "1727e08c431342f7b821051c56ba9826",
+   "answer": "從第 16 圈到第 22 圈，MAG 沿用目前這套已跑了 6 圈的硬胎，每圈預測大約 110.3 秒，各圈幾乎一樣。",
+   "message": null
+  },
+  {
+   "id": "lap_4",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 12.513,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15,
+      "horizon": 7
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "a90e3d524aa7421ab718d3a76452aae8",
+   "answer": "MAG 在第 15 圈使用的是已跑了 6 圈的硬胎，再跑 7 圈（第 16 至 22 圈）的預測單圈時間約在 110.28 至 110.30 秒之間，其中第 16 圈預測最快約 110.28 秒，之後幾乎持平。這是模型在固定目前天氣條件下的預測值，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "fix_1",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true
+   },
+   "fixed_format": false,
+   "total_s": 12.218,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26,
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "dad33ddbf2114dd6a53c39de4e6b798d",
+   "answer": "從現在到完賽，模擬剩餘時間約 2328 秒，包含第 27 圈跑完後進站換中性胎的 25.4 秒進站損失。此時間為單車模擬，未計入交通影響。",
+   "message": null
+  },
+  {
+   "id": "fix_1",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true
+   },
+   "fixed_format": false,
+   "total_s": 8.743,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26,
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "e7088b4e12154b1bb92f89bf3078dbd0",
+   "answer": "跑完第 27 圈換中性胎，從現在到完賽的模擬剩餘時間約 2328 秒。此時間為單車模擬，不含交通影響。",
+   "message": null
+  },
+  {
+   "id": "fix_2",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 13.13,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28,
+      "stops": [
+       {
+        "lap": 29,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "00f37bbb439043de9952471c4efa1af3",
+   "answer": "第 29 圈換中性胎，從第 28 圈算到完賽模擬需約 2447 秒。不過有 3 輛車因狀態未知未納入計算，名次與交通損失屬於條件式比較，結果僅供參考。",
+   "message": null
+  },
+  {
+   "id": "fix_2",
+   "skill": "counterfactual-replay",
+   "status": "clarification",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 2.261,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "b540a3253757468c893151f728bf7276",
+   "answer": null,
+   "message": "我無法從畫面或問題確定要分析的賽事、車手與已完成圈數，請補充：年份、賽道、車手三碼與已跑完的圈數。"
+  },
+  {
+   "id": "fix_3",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 8.75,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "f885c39a433c45168bb1673636e3bf73",
+   "answer": "系統目前只試算了一種換胎方案（第 21 圈換中性胎），沒有同時試算第 27 圈換中性胎的方案，因此無法比較兩者誰快。若需要比較，請另外指定第 27 圈換胎的試算請求。",
+   "message": null
+  },
+  {
+   "id": "fix_3",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true
+   },
+   "fixed_format": false,
+   "total_s": 8.883,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "2d0f96927adf468ab8374111dbfc6993",
+   "answer": "跑完第 21 圈換中性胎的模擬剩餘時間約 3670 秒，跑完第 27 圈換中性胎約 3674 秒，前者比後者快約 3 秒。不過這個差距小於模型誤差，系統分不出哪一個比較快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "fix_4",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明假設的旗號圈數": true
+   },
+   "fixed_format": false,
+   "total_s": 10.041,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "223b884cb37f468e969f310eb1b67d60",
+   "answer": "在第 28 到 30 圈有安全車的情境下，跑完第 28 圈換硬胎，從現在到完賽的模擬剩餘時間約 3435 秒。這是單車模擬值，不含交通影響，且安全車情境屬於實驗試算，尚未經歷史驗證。",
+   "message": null
+  },
+  {
+   "id": "fix_4",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明假設的旗號圈數": false
+   },
+   "fixed_format": false,
+   "total_s": 12.072,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "cbf4391e17724b6c8aacd6cfa7621c84",
+   "answer": "在安全車情境下，第 28 圈跑完換硬胎，從決策圈到完賽的模擬剩餘時間約 3435 秒。此試算為單車模擬，不含交通影響，且尚未驗證是否真的優於當年實際結果。",
+   "message": null
+  },
+  {
+   "id": "field_1",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 10.654,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "ddd142bc61e4487ea78fb057cffaf274",
+   "answer": "系統建議第 18 圈進站換硬胎，從決策圈到完賽的模擬時間約 3000 秒，比次快方案快約 20 秒。但有 2 輛車因狀態未知被排除，名次與交通損失屬於條件式比較，且系統分不出各方案排序是否穩定。",
+   "message": null
+  },
+  {
+   "id": "field_1",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 9.483,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "b4d8922dc7224b9ca3b920b869b0e51a",
+   "answer": "第 18 圈換硬胎跑完全程最快，比次快方案快 19.819 秒。但有 2 輛車狀態未知未納入，屬於條件式比較，且系統分不出最快與次快方案的排序是否穩定。",
+   "message": null
+  },
+  {
+   "id": "field_2",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.277,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "bbd12d6133bf4acd83aef0a57330dd4b",
+   "answer": "系統已把跟車與超車造成的交通損失（約 12 秒）算進模擬時間，最快方案是第 28 圈進站換中性胎、第 55 圈再換軟胎，但系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "field_2",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 9.187,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "a9028ec7c3c449818c91d7e124ce7121",
+   "answer": "系統建議第 28 圈（現在）進站換中性胎、第 55 圈再換軟胎，把跟車與超車造成的交通損失 12 秒也計入後，這個安排比「完全不考慮其他車時最快的方案」少用 6 秒。不過系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "field_3",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 12.567,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "5e04458867a848648a2421309acbd6ab",
+   "answer": "最快的進站計畫是在第 23 圈進站換中性胎，比次快方案快 0.582 秒。不過部分車輛狀態未知而被排除，屬於條件式比較，且系統無法確定排序，這個差距僅供參考。",
+   "message": null
+  },
+  {
+   "id": "field_3",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 11.427,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "rival_policy": "model_best",
+      "as_of_lap": 23
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "37f63f592e754a1f9e0aa073b2db86c5",
+   "answer": "第 23 圈進站換中性胎是最快方案，比次快方案快 0.582 秒。由於部分車輛狀態未知未納入計算，此結果屬條件式比較。",
+   "message": null
+  },
+  {
+   "id": "field_4",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最好的換法": true,
+    "時間範圍": true,
+    "說明是模擬": true,
+    "說明分不出明顯快慢": false
+   },
+   "fixed_format": false,
+   "total_s": 33.644,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "run_field_monte_carlo",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "7783fd1e7b0640749194dbae45e51493",
+   "answer": "最佳換法是在第 52 圈換軟胎，把其他車的交通與隨機安全車都算進去後，從第 22 圈到完賽的剩餘時間 90% 落在約 3790 秒到 4056 秒之間，平均約 3874 秒。這個排序把握偏低，加大樣本後排序也可能變動。",
+   "message": null
+  },
+  {
+   "id": "field_4",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最好的換法": true,
+    "時間範圍": true,
+    "說明是模擬": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 33.766,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "run_field_monte_carlo",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "06e71a54ccc4427999e1287c6381b0a0",
+   "answer": "在含隨機安全車、對手退賽與交通影響的模擬下，最佳換法（第 52 圈進站換軟胎）的剩餘完賽時間 90% 落在約 3790 秒到 4056 秒之間，平均約 3874 秒。這個範圍是我方幾種換法互相比較的模擬結果，不是贏得比賽的機率，且系統分不出最佳方案與第二名誰一定比較快，加大樣本後排序也可能變動。",
+   "message": null
+  },
+  {
+   "id": "flag_1",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.6,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": false,
+    "沒有旗號時的換法": false
+   },
+   "fixed_format": false,
+   "total_s": 9.63,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "8ec314138db441879632b11c0884a700",
+   "answer": "在安全車情境下，最快方案是第 27 圈跑完後進站換硬胎，比次快的第 28 圈進站快約 1 秒，但系統認為差距小於模型誤差，分不出第 27、28、29 圈哪個一定最快，要不要進站由你決定。MAG 目前第 8 名，已跑 26 圈中性胎，尚未進站過。",
+   "message": null
+  },
+  {
+   "id": "flag_1",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 12.567,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "d1a8f8b5ed80409fa7c70d1dd83f4b3c",
+   "answer": "如果第 31 到 33 圈有安全車，最快是第 28 圈換硬胎，比次快方案快 6 秒。沒有安全車時，最快是第 27 圈換硬胎，比次快方案快 15 秒。部分車輛未納入模擬，名次與交通屬條件式比較。",
+   "message": null
+  },
+  {
+   "id": "flag_2",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 13.347,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25,
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 31,
+       "end_lap": 34
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "2d619395dec04e0cb394de5cfded8f31",
+   "answer": "如果第 31 到 34 圈出虛擬安全車，最快的換法是在第 25 圈進站換硬胎，比次快方案快 9.7 秒；沒有安全車時，最快的換法一樣是第 25 圈換硬胎，比次快方案快 12.1 秒。不管有沒有安全車，最快的換法都一樣。不過有 3 輛車因狀態未知被排除，名次與交通屬條件式比較，且系統分不出各方案的排序是否穩定。",
+   "message": null
+  },
+  {
+   "id": "flag_2",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": false
+   },
+   "fixed_format": false,
+   "total_s": 9.266,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25,
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 31,
+       "end_lap": 34
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "c93d0304779a4afab8c3f2bc9e5505d2",
+   "answer": "在第 31 到 34 圈出安全車的情境下，最快方案是第 25 圈（也就是當下）進站換硬胎，比次快方案快約 9.7 秒。不過有 3 輛車狀態未知未納入計算，名次與交通損失屬於條件式比較，且系統分不出各方案之間的排序好壞。",
+   "message": null
+  },
+  {
+   "id": "flag_3",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 12.297,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 23,
+        "compound": "MEDIUM"
+       }
+      ],
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     false
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 23,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     false
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "0c5530a715214adcab511209b11a1859",
+   "answer": "LEC 目前第 5 名，已跑 17 圈，用的是中性胎且尚未進站。系統嘗試模擬換胎策略時，硬胎方案因胎齡上限（模型限制 30 圈）被拒絕，另一方案也因輪胎組合限制失敗，因此無法提供具體的換胎建議。",
+   "message": null
+  },
+  {
+   "id": "flag_3",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 21.462,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      },
+      "max_stops": 2
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "max_stops": 2
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "ca696b7c716d4bd0b9b47447c316b2ba",
+   "answer": "如果第 23 到 26 圈有紅旗，最快換法是第 23 圈和第 42 圈各換一次軟胎，比次快方案（第 23 圈和第 43 圈換軟胎）快 0.03 秒。沒有紅旗時，最快是第 27 圈換硬胎，不管有沒有紅旗，換法都不一樣。系統分不出這些方案誰快誰慢，差距小於模型誤差，要不要進站由你決定；以上模擬只看自己這台車，不含交通。",
+   "message": null
+  },
+  {
+   "id": "flag_4",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": false,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 15.638,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "66a95dff06b542049caaff84cf387e0a",
+   "answer": "如果第 19 到 22 圈有安全車，最快的換法是第 19 圈換軟胎、第 39 圈再換軟胎，比次快方案快 1.1 秒。沒有安全車時，最快是第 29 圈換硬胎（一停），比次快方案快 7.7 秒。系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "flag_4",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": false,
+   "complete": 0.5,
+   "items": {
+    "最快的換法": false,
+    "和次快方案差幾秒": false,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": false,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": true,
+   "total_s": 20.135,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 22,
+       "end_lap": 22
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "41ba810a83e54dec9494950f44afa52a",
+   "answer": "如果第 22 圈有安全車，含全場交通的模擬：跑完第 22 圈換軟胎、跑完第 42 圈換軟胎，從決策圈到完賽約 3875.7 秒，其中交通損失 0.0 秒。部分車輛狀態未知而被排除，名次與交通只是條件式比較。前幾個方案差距很小，排序不確定。這是模擬，尚未驗證優於當年實際策略。沒有安全車時，最快的是跑完第 29 圈換硬胎。",
+   "message": null
+  },
+  {
+   "id": "after_1",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 12.421,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "rival_policy": "actual",
+      "as_of_lap": 27
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "b883ecbe71c3495d80c3bc47c223576c",
+   "answer": "賽後檢討：以對手後來真正的進站來算，NOR 最快方案是完全不進站，比次快方案快 18 秒。此分析使用對手賽後實際資料，僅供賽後檢討，非當下決策依據。",
+   "message": null
+  },
+  {
+   "id": "after_1",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 11.255,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "rival_policy": "actual",
+      "as_of_lap": 27
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "f011becf3e7a4ef9ba6fe012b3ef7499",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最優方案是不再進站，用現有的硬胎跑完剩餘 29 圈，比次快方案快 18 秒。",
+   "message": null
+  },
+  {
+   "id": "after_2",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 13.452,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "rival_policy": "actual",
+      "as_of_lap": 29
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "30d869a8f56e43d6926979715942ece2",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最快的換法是在第 50 圈進站換軟胎，比次快方案快 3.252 秒。",
+   "message": null
+  },
+  {
+   "id": "after_2",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 12.641,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "rival_policy": "actual",
+      "as_of_lap": 29
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "3b5fa290189c453d8ae5cd014eaa1089",
+   "answer": "事後來看，最快的換法是在第 50 圈進站換軟胎，比次快方案快 3.252 秒。這是賽後檢討，使用對手實際進站紀錄回推，不是比賽當下就能得到的建議。",
+   "message": null
+  },
+  {
+   "id": "after_3",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 11.611,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "fa646c19fea14c62ae60fad992a05172",
+   "answer": "第 19 圈換硬胎是系統最快的方案，比次快方案（第 24 圈換軟胎）快約 0.4 秒，但系統分不出哪個方案真正較快，差距小於模型誤差，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "after_3",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 9.738,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "rival_policy": "actual",
+      "as_of_lap": 19
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "2981116c426648a2b02e14909e426422",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最快的換法是在第 24 圈進站換軟胎，比次快方案快 1.878 秒。",
+   "message": null
+  },
+  {
+   "id": "after_4",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明是賽後檢討": true
+   },
+   "fixed_format": false,
+   "total_s": 10.11,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "rival_policy": "actual",
+      "as_of_lap": 18,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 0,
+   "analysis_id": "f0d60f218fb340c4afcc58e256666fe0",
+   "answer": "這是在賽後模式下，用對手實際的進站資料回推的模擬結果。第 21 圈換硬胎，從決策圈到完賽的模擬時間約 3076 秒。",
+   "message": null
+  },
+  {
+   "id": "after_4",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明是賽後檢討": true
+   },
+   "fixed_format": false,
+   "total_s": 9.932,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "rival_policy": "actual",
+      "as_of_lap": 18,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 0,
+   "analysis_id": "0da6e733b2af4a6c8c3baba5a0541664",
+   "answer": "賽後回頭看，第 21 圈換硬胎後，從第 18 圈到完賽的模擬總時間約 3076 秒（含交通損失），其中進站耗損 21 秒、交通損失約 18 秒。此結果使用對手之後的實際資料計算，屬於賽後檢討，不是賽當下的預測。",
+   "message": null
+  },
+  {
+   "id": "pit_1",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 9.336,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "0409d8cb377140f5a08ddb314004b216",
+   "answer": "現在進站的話，出來大約會排第 16 名，可能範圍在第 15 到第 17 名，目前暫居第 11 名，大約會掉 5 個位置。把握中：測試時這種情況 53% 完全猜中。",
+   "message": null
+  },
+  {
+   "id": "pit_1",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 8.739,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "9dce32bc277240b5a64773d7fd19647d",
+   "answer": "周冠宇現在第 11 名，若在第 16 圈進站，出站後預測會掉到第 16 名，可能範圍第 15 到 17 名。把握中：測試時這種情況 53% 完全猜中。",
+   "message": null
+  },
+  {
+   "id": "pit_2",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true,
+    "最快的換法": false,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 13.162,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "9a45fb26089846d496d09bc912e17b0a",
+   "answer": "現在第 19 名，若這圈進站，出站後預測排第 20 名（可能範圍第 20 至 20 名），把握高：測試時這種情況 84% 完全猜中。系統分不出早一圈或晚一圈哪個快（最快方案只比次快方案快不到 1 秒，差距小於模型誤差），要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "pit_2",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true,
+    "最快的換法": false,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 9.873,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "79a06a41f3304f9c917bb8f5142e8f4b",
+   "answer": "現在第 19 名，若這圈進站，出站後大約排第 20 名（可能範圍第 20 名），把握高：測試時這種情況 84% 完全猜中。系統分不出早一圈或晚一圈哪個快（最快方案只比次快方案快不到 1 秒，差距小於模型誤差），要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "pit_3",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 12.606,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "8c8cae2921704490b03857eb070fdba2",
+   "answer": "現在第 12 名，如果第 12 圈進站，出來大約會掉到第 19 名（可能範圍第 18 至 19 名），把握中：測試時這種情況 53% 完全猜中。出站後有 27% 的機率會卡在別人後面，出站後前車是 SAR，落後約 2.64 秒。",
+   "message": null
+  },
+  {
+   "id": "pit_3",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 12.229,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "083432e4fe2a460eb47c1f3058a8e29d",
+   "answer": "現在進站出站後有 27% 的機率會卡在別人後面，出站後前車是 SAR，落後約 2.64 秒。目前 OCO 在正賽第 12 名，如果跑完第 12 圈就進站，出站後預測會掉到第 19 名（可能範圍第 18–19 名），把握中：測試時這種情況 53% 完全猜中。前車 ALB 未來 5 圈內進站機率只有 4%，後車 MAG 也只有 6%。",
+   "message": null
+  },
+  {
+   "id": "pit_4",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": false,
+   "complete": 0.6667,
+   "items": {
+    "最快的換法": false,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.248,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "4557c000587d428abd964a4232def31c",
+   "answer": "系統模擬了 2644 種進站方案，但各方案差距極小（最快比次快僅快 0.3 秒），小於模型誤差，無法明確排出哪一圈換胎最省時間，要不要進站由你決定。目前 RUS 跑第 5 名，硬胎已使用 8 圈，剩餘 35 圈。",
+   "message": null
+  },
+  {
+   "id": "pit_4",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": false,
+   "complete": 0.6667,
+   "items": {
+    "最快的換法": false,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 9.784,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "fa5d5b1305a143dbb9286fe09be27b15",
+   "answer": "系統模擬了 2644 種換胎方案，但最快與次快方案僅差 0.3 秒，差距小於模型誤差，系統分不出哪一圈換最省時間，要不要進站由你決定。RUS 目前第 5 名，硬胎已跑 8 圈，剩餘 35 圈。",
+   "message": null
+  },
+  {
+   "id": "lap_1",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 10.863,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19,
+      "horizon": 6
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "0b06451ce7e44e86a07ee9743e36dde4",
+   "answer": "從第 20 圈到第 25 圈，每圈大約 112 秒，六圈之間幾乎沒有變化。這是沿用目前這套已跑了 6 圈的中性胎所預測的成績，不是換上新胎的情況。",
+   "message": null
+  },
+  {
+   "id": "lap_1",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.688,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19,
+      "horizon": 6
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "add4803b8c814d318e4fec8ec90561a4",
+   "answer": "LEC 目前使用中性胎，模型預測接下來 6 圈（第 20 至 25 圈）每圈大約 112 秒，其中第 20 圈約 112.1 秒，第 21 至 25 圈約 112.2 秒，差異極小。這是沿用目前中性胎、固定天氣條件下的預測值，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_2",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.227,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21,
+      "horizon": 8
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "9c069caed7f84e7cb7acad39becc6486",
+   "answer": "若沿用目前這套已跑 22 圈的硬胎，模型預測未來 8 圈（第 22–29 圈）每圈約 83.56–83.62 秒，大致持平、沒有明顯變慢。這是固定目前天氣下的預測值，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_2",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.142,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21,
+      "horizon": 8
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "3aabe33b71e444748de74a3eb090d30b",
+   "answer": "沿用目前這套已跑 22 圈的硬胎，第 22 圈到第 29 圈每圈大約 83.6 秒，整體非常平穩，沒有明顯變慢。其中第 22 至 26 圈預測約 83.6 秒，第 27 至 29 圈略微加快到約 83.6 秒。",
+   "message": null
+  },
+  {
+   "id": "lap_3",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.148,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34,
+      "horizon": 5,
+      "compound": "MEDIUM"
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "0d993278428449f48a7a83c8e9e5c7df",
+   "answer": "假設從第 35 圈換上全新的中性胎，未來 5 圈（第 35 至 39 圈）每圈大約落在 70.2 秒到 70.5 秒之間，第 35 圈最快約 70.2 秒，之後逐圈微幅變慢。這是假設換上全新中性胎的預測，不是目前這套已跑了 6 圈的硬胎。",
+   "message": null
+  },
+  {
+   "id": "lap_3",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 8.917,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34,
+      "horizon": 5,
+      "compound": "MEDIUM"
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "bda26b47354f4c0c9de04e22d05fbb56",
+   "answer": "假設現在換上一套全新的中性胎，模型預測未來 5 圈（第 35 至 39 圈）每圈約 70.2 至 70.5 秒，其中第 35 圈最快約 70.2 秒，之後逐圈微幅變慢。這是模型在固定天氣假設下的預測值，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_4",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 10.733,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15,
+      "horizon": 7
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "ba02c7bb5c1f49d0a45e8a016c86e23f",
+   "answer": "MAG 第 15 圈時使用的是已跑 6 圈的硬胎，模型預測再跑 7 圈（第 16 至 22 圈）的單圈時間約在 110.28 至 110.30 秒之間，其中第 16 圈預測最快約 110.28 秒，第 17 圈起穩定在約 110.30 秒。",
+   "message": null
+  },
+  {
+   "id": "lap_4",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 11.109,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15,
+      "horizon": 7
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "91a7a82c20ff4554b72393b07e8fed52",
+   "answer": "第 16 圈到第 22 圈，沿用目前這套已跑了 6 圈的硬胎，每圈預測大約 110 秒，其中第 16 圈約 110.3 秒、第 17 圈起約 110.3 秒，幾乎沒有明顯變化。",
+   "message": null
+  },
+  {
+   "id": "fix_1",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true
+   },
+   "fixed_format": false,
+   "total_s": 9.173,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26,
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "cb57dfe36fe54fa7a1e62cd48858de67",
+   "answer": "跑完第 27 圈換中性胎，從現在到完賽的模擬剩餘時間約 2328 秒。此時間為單車模擬，不含交通影響。",
+   "message": null
+  },
+  {
+   "id": "fix_1",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true
+   },
+   "fixed_format": false,
+   "total_s": 8.735,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26,
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "b1f2cbd91b81411d913a061e094a3bde",
+   "answer": "若在第 27 圈跑完後換中性胎，從現在到完賽的單車模擬剩餘時間約 2328 秒（取整數秒），其中包含進站損失約 25 秒。此時間為不含交通的模擬值，非整場真值。",
+   "message": null
+  },
+  {
+   "id": "fix_2",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 12.282,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28,
+      "stops": [
+       {
+        "lap": 29,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "7bd1f8799d124974bb358a2a43ac1d47",
+   "answer": "第 29 圈換中性胎後，從第 28 圈到完賽的模擬時間約 2447 秒，其中進站損失約 21 秒。不過有 3 輛車因狀態未知未納入計算，屬於條件式比較，實際時間可能有差異。",
+   "message": null
+  },
+  {
+   "id": "fix_2",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 12.093,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28,
+      "stops": [
+       {
+        "lap": 29,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "29c54da85b69453c91114dd5d8285941",
+   "answer": "第 29 圈換中性胎，從第 28 圈到完賽模擬約需 2447 秒。不過有 3 輛車因狀態未知未納入計算，屬於條件式比較，實際結果可能有差異。",
+   "message": null
+  },
+  {
+   "id": "fix_3",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 19.397,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "80d4d4e9d5fb438da1bd3af4bea8e236",
+   "answer": "系統只試算了一種換法：跑完第 21 圈換中性胎，從現在到完賽的剩餘時間約 3670 秒。跑完第 27 圈換中性胎的方案沒有被接受，無法比較兩者快慢。",
+   "message": null
+  },
+  {
+   "id": "fix_3",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 8.445,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "bf32a00f2cf14b9da8d8c39e1a88fc5e",
+   "answer": "系統目前只試算了一種換胎方案（第 21 圈換中性胎），沒有第 27 圈換中性胎的模擬資料，因此無法比較兩者誰快。若需要第 27 圈的方案，請另外指定試算。",
+   "message": null
+  },
+  {
+   "id": "fix_4",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明假設的旗號圈數": false
+   },
+   "fixed_format": true,
+   "total_s": 12.315,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "c9627de3f4a846878b5a28a38e5f4edc",
+   "answer": "含全場交通的模擬：跑完第 28 圈換硬胎，從決策圈到完賽約 3399.0 秒，其中交通損失 3.653 秒。這是模擬，尚未驗證優於當年實際策略。",
+   "message": null
+  },
+  {
+   "id": "fix_4",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明假設的旗號圈數": true
+   },
+   "fixed_format": false,
+   "total_s": 10.116,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "6de4bbb1ed4c492da6b890471907b067",
+   "answer": "STR 在第 28 圈換硬胎、假設第 28 到 30 圈有安全車的情境下，從目前到完賽的模擬時間約 3399 秒。這是試算結果，不是真實比賽結果。",
+   "message": null
+  },
+  {
+   "id": "field_1",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 10.59,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "4853ac63389f4171ac9a233963dd839a",
+   "answer": "第 18 圈換硬胎，比次快方案快 19.819 秒。但有 2 輛車因狀態未知未納入，屬於條件式比較，且系統分不出各方案排序是否穩定。",
+   "message": null
+  },
+  {
+   "id": "field_1",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 9.578,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "2a8621fcc58a4cbb87f454c444bcce96",
+   "answer": "模型建議第 18 圈（當下）換硬胎，是最快方案，比次快方案快 19.8 秒。但有 2 輛車狀態未知未納入，名次與交通屬條件式比較，且系統分不出早一圈或晚一圈哪個一定較快。",
+   "message": null
+  },
+  {
+   "id": "field_2",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.41,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "893501bd4b7b45c68dac1402756b884e",
+   "answer": "系統建議第 28 圈（當下）換中性胎、第 55 圈再換軟胎，把跟車與超車的交通損失 12 秒也計入後，這個方案比「不考慮其他車時最快的方案」少用 6 秒。不過系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "field_2",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 9.406,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "f7ddacf6a56641769683d5aeff0b118d",
+   "answer": "系統已把跟車與超車造成的交通損失（約 12 秒）算進模擬時間，最快方案是第 28 圈進站換中性胎、第 55 圈再換軟胎，但系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "field_3",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 13.278,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "72b5aca95908434e8898f7b65ffe0f83",
+   "answer": "第 23 圈換中性胎是最快方案，比次快方案快 0.582 秒。部分車輛狀態未知未納入，屬條件式比較。",
+   "message": null
+  },
+  {
+   "id": "field_3",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 10.975,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "5c159c3acdda4491a3780c71a7ddead6",
+   "answer": "最快的進站計畫是第 23 圈進站換中性胎，比次快方案快 0.582 秒。由於部分車輛狀態未知而被排除，名次與交通屬條件式比較，結果有不確定性。",
+   "message": null
+  },
+  {
+   "id": "field_4",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最好的換法": true,
+    "時間範圍": true,
+    "說明是模擬": true,
+    "說明分不出明顯快慢": false
+   },
+   "fixed_format": false,
+   "total_s": 33.3,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "run_field_monte_carlo",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "24195cacd93f4b66ad8d183d3ed483ba",
+   "answer": "把其他車的交通與隨機安全車都算進去後，最好換法（第 52 圈進站換軟胎）的剩餘完賽時間，90% 的模擬情境落在約 3790 秒到 4056 秒之間，平均約 3874 秒。這個範圍是我方幾種換法互相比較的模擬結果，不是贏得比賽的機率，且加大樣本後排序尚未穩定。",
+   "message": null
+  },
+  {
+   "id": "field_4",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最好的換法": true,
+    "時間範圍": true,
+    "說明是模擬": true,
+    "說明分不出明顯快慢": false
+   },
+   "fixed_format": false,
+   "total_s": 31.835,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "run_field_monte_carlo",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "1bf212fc631d408d8ec8c20b5dcd4b87",
+   "answer": "最佳換法是在第 52 圈換軟胎，把其他車輛與隨機安全車都算進去後，從第 22 圈到完賽的剩餘時間 90% 模擬區間約落在 3790 秒到 4056 秒之間，平均約 3874 秒。這個區間是我方幾種換法互相比較的模擬結果，不是贏得比賽的機率，且加大樣本後排序尚未穩定。",
+   "message": null
+  },
+  {
+   "id": "flag_1",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 11.378,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      }
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "012f679c52b44b80b552120531cd6938",
+   "answer": "如果第 31 到 33 圈有安全車，最快是第 27 圈換硬胎，比次快的第 28 圈換硬胎快約 1 秒。沒有安全車時，最快的換法也一樣，都是第 27 圈換硬胎。系統分不出第 27、28、29 圈哪個一定最快，差距小於模型誤差。",
+   "message": null
+  },
+  {
+   "id": "flag_1",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": false
+   },
+   "fixed_format": false,
+   "total_s": 9.162,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "ec073a67168a4672a8a63698c9472460",
+   "answer": "在第 31 到 33 圈出現安全車的情境下，系統試算的最快換胎方案是跑完第 27 圈後進站換硬胎，但最快方案僅比次快方案（第 28 圈進站）快不到 1 秒，差距小於模型誤差，系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "flag_2",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": false
+   },
+   "fixed_format": false,
+   "total_s": 10.04,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25,
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 31,
+       "end_lap": 34
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "fbdeef8c133446b7b9ea8b8379270846",
+   "answer": "在第 31 到 34 圈出安全車的情境下，最快方案是在第 25 圈進站換硬胎，比次快方案快約 9.7 秒。不過有 3 輛車因狀態未知被排除，名次與交通屬條件式比較，且系統分不出各方案排序是否穩定。",
+   "message": null
+  },
+  {
+   "id": "flag_2",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 17.593,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25,
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 31,
+       "end_lap": 34
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "c214abf3497f41979972009b375896e1",
+   "answer": "如果第 31 到 34 圈出虛擬安全車，最快的換法是在第 25 圈換硬胎，比次快方案快 9.7 秒。沒有虛擬安全車時，最快的換法一樣是第 25 圈換硬胎，比次快方案快 12.1 秒。部分車輛狀態未知，屬於條件式比較。",
+   "message": null
+  },
+  {
+   "id": "flag_3",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 15.737,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "46a18ad270684da19381655bc080061a",
+   "answer": "如果第 23 到 26 圈有紅旗，最快是第 23 圈換軟胎、第 42 圈再換軟胎，比次快方案快 0.03 秒。沒有紅旗時，最快是第 27 圈換硬胎，比次快方案快 0.53 秒。系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "flag_3",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 14.321,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 23,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     false
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 23,
+        "compound": "MEDIUM"
+       }
+      ],
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     false
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 23,
+        "compound": "SOFT"
+       }
+      ],
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     false
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "bfb5d6160550494d9b4e95715a902fea",
+   "answer": "系統無法為 LEC 在卡達正賽第 17 圈的紅旗情境試算出可行的換胎方案。目前 LEC 使用已跑 18 圈的中性胎，但模型上限只支援輪胎使用 30 圈，若從第 17 圈換上硬胎或軟胎跑到終點，總使用圈數會超過模型限制；系統也要求策略中必須包含至少兩種不同乾地輪胎，因此所有試算都被拒絕，沒有產生任何策略數字。",
+   "message": null
+  },
+  {
+   "id": "flag_4",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": false,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": true,
+   "total_s": 19.511,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "a7b28676663b439483f774f834c08690",
+   "answer": "如果第 19 到 22 圈有安全車，含全場交通的模擬：跑完第 19 圈換軟胎、跑完第 39 圈換軟胎，從決策圈到完賽約 3943.3 秒，其中交通損失 0.0 秒。部分車輛狀態未知而被排除，名次與交通只是條件式比較。前幾個方案差距很小，排序不確定。這是模擬，尚未驗證優於當年實際策略。沒有安全車時，最快的是跑完第 29 圈換硬胎。",
+   "message": null
+  },
+  {
+   "id": "flag_4",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": false,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 12.19,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "30291249e7be46ae9a2860ae1002d66f",
+   "answer": "如果第 19 到 22 圈有安全車，最快計畫是第 19 圈換軟胎、第 39 圈再換軟胎，比次快方案快 1.1 秒。沒有安全車時，最快是第 29 圈換硬胎（一停），比次快方案快 7.7 秒。系統分不出有安全車情境下早一圈或晚一圈哪個一定快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "after_1",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": false,
+   "complete": 0.75,
+   "items": {
+    "最快的換法": false,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 12.215,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "rival_policy": "actual",
+      "as_of_lap": 27
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "7660cb29209c4f489d02fc63ed8669f3",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最換胎方案是完全不用再進站，比次快方案快 17.899 秒。",
+   "message": null
+  },
+  {
+   "id": "after_1",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 11.18,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "rival_policy": "actual",
+      "as_of_lap": 27
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "ac479ba18335464686da0124230f4432",
+   "answer": "賽後檢討（使用對手後來真正的進站資料）：最快方案是現在不再進站，比次快方案快 17.899 秒。此分析已納入全部車輛，但尚未經歷史驗證。",
+   "message": null
+  },
+  {
+   "id": "after_2",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 13.787,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "rival_policy": "actual",
+      "as_of_lap": 29
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "2e7675a6df5246f980feca115ff0ea19",
+   "answer": "事後來看，最快的換法是在第 50 圈進站換軟胎，比次快方案快 3.252 秒。這是賽後檢討，使用對手之後的實際資料，不是比賽當下就能做的決定。",
+   "message": null
+  },
+  {
+   "id": "after_2",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 11.795,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "rival_policy": "actual",
+      "as_of_lap": 29
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "8f04fe22ada74b4990f1f358c9916a2a",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最快的換法是在第 50 圈進站換軟胎，比次快方案快 3.252 秒。",
+   "message": null
+  },
+  {
+   "id": "after_3",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 9.822,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "rival_policy": "actual",
+      "as_of_lap": 19
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "1fb3c56c3d6145ee8ddce9801e760d45",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最快的換法是在第 24 圈進站換軟胎，比次快方案快 1.878 秒。",
+   "message": null
+  },
+  {
+   "id": "after_3",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 9.185,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "f48c8218a522423a86618c6dfdbda1d9",
+   "answer": "系統試算出最快的換胎方式是現在（第 19 圈）進站換硬胎，比次快方案（第 24 圈換軟胎）快約 0.4 秒，但差距極小，系統無法明確排序哪種方案較快。目前 RUS 使用中性胎已跑 19 圈，尚未進站，站在第 6 名。",
+   "message": null
+  },
+  {
+   "id": "after_4",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明是賽後檢討": true
+   },
+   "fixed_format": false,
+   "total_s": 10.784,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "rival_policy": "actual",
+      "as_of_lap": 18,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 1,
+   "analysis_id": "ac9e267ffd65485097aec69436a32a8e",
+   "answer": "以賽後回顧模式計算，第 21 圈換硬胎後，從第 18 圈到完賽的模擬時間約 3076 秒（含交通損失），其中進站損失 21 秒、交通損失約 18 秒。這是使用對手之後實際資料的賽後檢討，不是比賽當下的預測。",
+   "message": null
+  },
+  {
+   "id": "after_4",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明是賽後檢討": true
+   },
+   "fixed_format": false,
+   "total_s": 9.753,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "rival_policy": "actual",
+      "as_of_lap": 18,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 1,
+   "analysis_id": "4f6679fb004e4fe887d9fd9ffad24226",
+   "answer": "這是在賽後模式下，用對手實際的進站資料回推的試算。第 21 圈換硬胎，從第 18 圈到完賽含交通損失約需 3076 秒。",
+   "message": null
+  },
+  {
+   "id": "pit_1",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 9.243,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "a65c2684843b4242a1027711344177cd",
+   "answer": "現在進站的話，出來大約會排第 16 名，可能範圍在第 15 到第 17 名之間，比現在的第 11 名掉了 5 個位置。把握中：測試時這種情況 53% 完全猜中。",
+   "message": null
+  },
+  {
+   "id": "pit_1",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 8.998,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_lasvegas_R",
+      "driver": "ZHO",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "85dafc4efa134c17b8202c2be20ddb94",
+   "answer": "現在進站的話，出來大約會掉到第 16 名，可能範圍在第 15 到第 17 名之間；目前排在第 11 名。把握中：測試時這種情況 53% 完全猜中。",
+   "message": null
+  },
+  {
+   "id": "pit_2",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true,
+    "最快的換法": false,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.634,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "b74c17d12f0a4cfebbcffce82783813b",
+   "answer": "現在（第 18 圈）進站後大約排第 20 名，目前第 19 名，可能範圍是第 20 名，把握高：測試時這種情況 84% 完全猜中。系統分不出第 18、19 或 20 圈進站哪個快（差距不到 1 秒，小於模型誤差），要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "pit_2",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true,
+    "最快的換法": false,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.147,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_france_R",
+      "driver": "ZHO",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "07a0405e4ac448aa8614e38b33b34326",
+   "answer": "現在第 19 名，如果這圈進站，出站後大約排第 20 名（可能範圍第 20 名），把握高：測試時這種情況 84% 完全猜中。系統分不出早一圈或晚一圈哪個快，最快方案只比次快方案少 0.4 秒，差距小於模型誤差，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "pit_3",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 11.908,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "90e0f326ffc64f8aa968c12783f306d2",
+   "answer": "現在進站出來大約會排第 19 名（現在第 12 名），可能範圍第 18 至 19 名，出站後卡在別人後面的機會約 27%。把握中：測試時這種情況 53% 完全猜中。",
+   "message": null
+  },
+  {
+   "id": "pit_3",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站後名次": true,
+    "把握高低": true
+   },
+   "fixed_format": false,
+   "total_s": 12.493,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "OCO",
+      "as_of_lap": 11
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "b56cab1ca0d04306af41c81f53db0882",
+   "answer": "現在第 12 名，如果這圈進站，出來大約會掉到第 19 名（可能範圍第 18 至 19 名），把握中：測試時這種情況 53% 完全猜中。出站後卡在別人後面的機會約 27%，出站後前車是 SAR，落後約 2.64 秒。",
+   "message": null
+  },
+  {
+   "id": "pit_4",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": false,
+   "complete": 0.6667,
+   "items": {
+    "最快的換法": false,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 12.533,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "c72d962da95a42e887eaee6fd0e14421",
+   "answer": "系統模擬了 2644 種換胎方案，但最快與次快方案僅差 0.3 秒，差距小於模型誤差，系統分不出哪一圈換最省時間，要不要進站由你決定。目前硬胎已使用 8 圈，第 22 圈換胎與第 23 圈換胎的模擬差距都在誤差範圍內。",
+   "message": null
+  },
+  {
+   "id": "pit_4",
+   "skill": "pit-window-analysis",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 9.661,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2022_unitedstates_R",
+      "driver": "RUS",
+      "as_of_lap": 21
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "fc99f599971741c5a31f1cedcb3a46ac",
+   "answer": "系統模擬了 2,644 種方案，但最快與次快方案僅差 0.3 秒，差距小於模型誤差，系統分不出哪一圈換胎最省時間，要不要進站由你決定。目前硬胎已使用 8 圈，第 21 圈進站後下一套胎齡為 1 圈。",
+   "message": null
+  },
+  {
+   "id": "lap_1",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 12.067,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19,
+      "horizon": 6
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "e41649929c684b6491fc921800a7fc1f",
+   "answer": "LEC 目前使用中性胎，模型預測接下來 6 圈（第 20 至 25 圈）每圈約 112.1 至 112.2 秒，其中第 20 圈預測約 112.1 秒，第 21 圈起穩定在約 112.2 秒。這是沿用目前中性胎、固定天氣條件下的預測值，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_1",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 10.048,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "LEC",
+      "as_of_lap": 19,
+      "horizon": 6
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "38809d5a03354559bfa699367452c6ee",
+   "answer": "從第 20 圈到第 25 圈，每圈大約 112 秒，各圈差異很小。這是沿用目前這套已跑了 6 圈的中性胎的預測，不是換上新胎。",
+   "message": null
+  },
+  {
+   "id": "lap_2",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.321,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21,
+      "horizon": 8
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "4302e7d317654abcb4b591cfc74853a0",
+   "answer": "沿用目前這套已跑了 22 圈的硬胎，第 22 圈到第 29 圈每圈大約 83.6 秒，整體非常平穩，沒有明顯變慢。",
+   "message": null
+  },
+  {
+   "id": "lap_2",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.6667,
+   "items": {
+    "第幾圈到第幾圈": false,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 8.909,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2024_mexicocity_R",
+      "driver": "ZHO",
+      "as_of_lap": 21,
+      "horizon": 8
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "9c5872a30ffa4d3c838b90adab9b52de",
+   "answer": "若沿用目前這套已跑 22 圈的硬胎，模型預測未來 8 圈每圈約 83.56 至 83.62 秒，大致持平、沒有明顯變慢。這是固定目前天氣下的預測，不是實際圈速。",
+   "message": null
+  },
+  {
+   "id": "lap_3",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 11.505,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34,
+      "horizon": 5,
+      "compound": "MEDIUM"
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "ab9dfc69aaf74c47babfe731f029170b",
+   "answer": "假設現在換上一套全新的中性胎，模型預測未來 5 圈（第 35 至 39 圈）每圈約 70.2 至 70.5 秒：第 35 圈約 70.24 秒、第 36 圈約 70.27 秒、第 37 圈約 70.45 秒、第 38 圈約 70.45 秒、第 39 圈約 70.55 秒。這是模型在固定目前天氣下的預測值，不是實際圈速，且假設換上的是全新中性胎而非目前這套已跑 6 圈的硬胎。",
+   "message": null
+  },
+  {
+   "id": "lap_3",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 9.23,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_austria_R",
+      "driver": "STR",
+      "as_of_lap": 34,
+      "horizon": 5,
+      "compound": "MEDIUM"
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "56a4751f5d8946c7926ae5ba92abe0c5",
+   "answer": "假設從第 35 圈換上全新的中性胎，未來 5 圈（第 35 至 39 圈）每圈大約落在 70.2 秒到 70.5 秒之間，第 35 圈約 70.2 秒、第 39 圈約 70.5 秒，差異不大。STR 目前使用的是已跑了 6 圈的硬胎，以上預測是假設換上全新中性胎後的結果，不是沿用目前這套胎。",
+   "message": null
+  },
+  {
+   "id": "lap_4",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 10.976,
+   "second_round": false,
+   "skill_loaded": "lap-time-forecast",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15,
+      "horizon": 7
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "9ce96bf2f5704c5ca3a9acf2c54ad53e",
+   "answer": "MAG 從第 16 圈到第 22 圈，沿用目前這套已跑了 6 圈的硬胎，每圈預測大約 110.3 秒，各圈幾乎沒有明顯變化。",
+   "message": null
+  },
+  {
+   "id": "lap_4",
+   "skill": "lap-time-forecast",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "第幾圈到第幾圈": true,
+    "說明是哪一套胎": true,
+    "說明是預測": true
+   },
+   "fixed_format": false,
+   "total_s": 10.884,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "predict_lap_times",
+     {
+      "session_id": "2022_azerbaijan_R",
+      "driver": "MAG",
+      "as_of_lap": 15,
+      "horizon": 7
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "55edfaf4feab4d318b9740c5b83ba95b",
+   "answer": "MAG 目前使用硬胎，若從第 16 圈再跑 7 圈，模型預測第 16 圈約 110.28 秒，第 17 至 22 圈則穩定在約 110.30 秒。此預測基於目前天氣不變且沿用現有這套硬胎的假設。",
+   "message": null
+  },
+  {
+   "id": "fix_1",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true
+   },
+   "fixed_format": false,
+   "total_s": 11.993,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26,
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "d9d194e5249443b899cec8ac21c67d96",
+   "answer": "第 27 圈換中性胎的方案，從現在到完賽的模擬剩餘時間約 2328 秒，其中包含進站損失約 25 秒。此時間為單車模擬值，不含交通影響，非整場真值。",
+   "message": null
+  },
+  {
+   "id": "fix_1",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true
+   },
+   "fixed_format": false,
+   "total_s": 8.826,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_italy_R",
+      "driver": "BOT",
+      "as_of_lap": 26,
+      "stops": [
+       {
+        "lap": 27,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "a2f4796a517b40e7913f867c2b15c742",
+   "answer": "第 27 圈跑完換中性胎，從現在到完賽模擬剩餘約 2328 秒。",
+   "message": null
+  },
+  {
+   "id": "fix_2",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 12.789,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_australia_R",
+      "driver": "PIA",
+      "as_of_lap": 28,
+      "stops": [
+       {
+        "lap": 29,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "4dda9cf5c560448ab51225ff5ccc90da",
+   "answer": "第 29 圈換中性胎，從第 28 圈到完賽模擬需約 2447 秒。有 3 輛車因狀態未知未納入，屬於條件式比較。",
+   "message": null
+  },
+  {
+   "id": "fix_2",
+   "skill": "counterfactual-replay",
+   "status": "clarification",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 2.191,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "b2951f216c034dd68f035830cb349877",
+   "answer": null,
+   "message": "我無法從畫面或問題確定要分析的賽事、車手與已完成圈數，請補充：年份、賽道、車手三碼與已跑完的圈數。"
+  },
+  {
+   "id": "fix_3",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 9.118,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "febec7142b7646f193ec803f7ea7048d",
+   "answer": "系統只試算了一種換法（第 21 圈換中性胎），無法比較第 21 圈與第 27 圈哪個比較快。第 21 圈換中性胎的方案，從決策圈到完賽的單車模擬剩餘時間約 3670 秒，但此數字不含交通，且尚未驗證真的優於當年實際表現。",
+   "message": null
+  },
+  {
+   "id": "fix_3",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 8.841,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_miami_R",
+      "driver": "VER",
+      "as_of_lap": 17,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "MEDIUM"
+       }
+      ]
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "622eebfc09064058aa926fd13ce92adb",
+   "answer": "跑完第 21 圈換中性胎，從現在到完賽的模擬剩餘時間約 3670 秒。系統只試算了一種換法，無法比較第 21 圈和第 27 圈哪個比較快。",
+   "message": null
+  },
+  {
+   "id": "fix_4",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明假設的旗號圈數": true
+   },
+   "fixed_format": false,
+   "total_s": 9.882,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "3fe2830e460a44d385703c37f2d2f4bf",
+   "answer": "假設第 28 到 30 圈有安全車，STR 跑完第 28 圈換硬胎，從現在到完賽的模擬剩餘時間約 3435 秒。此試算為實驗性質，尚未經歷史驗證確認優於當年實際結果。",
+   "message": null
+  },
+  {
+   "id": "fix_4",
+   "skill": "counterfactual-replay",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明假設的旗號圈數": true
+   },
+   "fixed_format": false,
+   "total_s": 12.287,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2023_spain_R",
+      "driver": "STR",
+      "as_of_lap": 24,
+      "stops": [
+       {
+        "lap": 28,
+        "compound": "HARD"
+       }
+      ],
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 28,
+       "end_lap": 30
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "7c61be9e61a24439b7f36d383acbe096",
+   "answer": "在假設第 28 到 30 圈有安全車的情境下，STR 跑完第 28 圈換硬胎，從決策圈到完賽的模擬剩餘時間約 3435 秒。此試算為實驗性質，尚未驗證是否真的優於當年實際結果。",
+   "message": null
+  },
+  {
+   "id": "field_1",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 10.855,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "614397b64357442f8e78747f41aa8067",
+   "answer": "在已納入的車輛中，最快方案是第 18 圈換硬胎，比次快方案快約 19.8 秒。但有 2 輛車因狀態未知被排除，名次與交通損失屬於條件式比較，結果可能因未納入的車輛而改變。",
+   "message": null
+  },
+  {
+   "id": "field_1",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 9.266,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "1ce4c156f6c14a62b3382a9bbae0069b",
+   "answer": "第 18 圈換硬胎，比次快方案快 19.819 秒。但有 2 輛車因狀態未知未納入，屬於條件式比較，且系統分不出最快方案與次快方案的排序是否穩定。",
+   "message": null
+  },
+  {
+   "id": "field_2",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 10.813,
+   "second_round": false,
+   "skill_loaded": "pit-window-analysis",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "0bce266e2ef1405b8c8e3c5042bed229",
+   "answer": "系統已把跟車與超車的交通損失（約 12 秒）算進模擬時間，最快方案是第 28 圈進站換中性胎、第 55 圈再換軟胎，但系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "field_2",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true
+   },
+   "fixed_format": false,
+   "total_s": 9.094,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_netherlands_R",
+      "driver": "RIC",
+      "as_of_lap": 28
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "821d92d75c17498d89655e7e49886152",
+   "answer": "系統建議第 28 圈（當下）先換中性胎，再到第 55 圈換軟胎，這個安排已把路上交通損失約 12 秒算進去。不過系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "field_3",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 12.342,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "6f5335a053d44f82934cb743db4aa210",
+   "answer": "最快的進站計畫是在第 23 圈進站換中性胎，比次快方案快 0.582 秒。不過部分車輛狀態未知而被排除，名次與交通屬於條件式比較，結果僅供參考。",
+   "message": null
+  },
+  {
+   "id": "field_3",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true
+   },
+   "fixed_format": false,
+   "total_s": 11.504,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_saudiarabia_R",
+      "driver": "NOR",
+      "as_of_lap": 23
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "8ff8f271107649c6bda57c923b361d9f",
+   "answer": "第 23 圈進站換中性胎是最快方案，比次快方案快 0.582 秒。部分車輛狀態未知未納入，屬條件式比較。",
+   "message": null
+  },
+  {
+   "id": "field_4",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最好的換法": true,
+    "時間範圍": true,
+    "說明是模擬": true,
+    "說明分不出明顯快慢": false
+   },
+   "fixed_format": false,
+   "total_s": 34.073,
+   "second_round": false,
+   "skill_loaded": "race-time-optimization",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "run_field_monte_carlo",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "43da9cc97b304816b6ff049643722b8f",
+   "answer": "最好的換法是第 52 圈換軟胎，把其他車的交通與隨機安全車都算進去後，從第 22 圈到完賽的剩餘時間 90% 落在約 3790 秒到 4056 秒之間，平均約 3874 秒。這個排序把握不高，加大樣本後排序也可能變動，而且尚未驗證真的優於當年實際結果。",
+   "message": null
+  },
+  {
+   "id": "field_4",
+   "skill": "race-time-optimization",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.75,
+   "items": {
+    "最好的換法": true,
+    "時間範圍": true,
+    "說明是模擬": true,
+    "說明分不出明顯快慢": false
+   },
+   "fixed_format": false,
+   "total_s": 33.995,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ],
+    [
+     "run_field_monte_carlo",
+     {
+      "session_id": "2022_netherlands_R",
+      "driver": "NOR",
+      "as_of_lap": 22
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "8b7d6c7f694f4aae8f6a57a9bad22287",
+   "answer": "在含隨機安全車與場上交通的模擬下，最佳換法（第 52 圈進站換軟胎）從第 22 圈到終點的剩餘完賽時間，模擬第 5 百分位約 3790 秒、第 95 百分位約 4056 秒，平均約 3874 秒。這個範圍是我方幾種換法互相比較的模擬結果，不是贏得比賽的機率，且加大樣本後排序尚未穩定。",
+   "message": null
+  },
+  {
+   "id": "flag_1",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": false
+   },
+   "fixed_format": false,
+   "total_s": 9.537,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "dca0d4154354459db400e698ed1d6f2d",
+   "answer": "在安全車情境（第 31 到 33 圈）下，系統最快的換胎方案是第 27 圈換硬胎，比次快方案（第 28 圈換硬胎）快約 1 秒。不過系統認為各方案差距小於模型誤差，分不出哪種換法明確較快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "flag_1",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 11.088,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 31,
+       "end_lap": 33
+      }
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "MAG",
+      "as_of_lap": 26
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "56861e206bc04286920eddd708b65383",
+   "answer": "如果第 31 到 33 圈有安全車，最快是第 27 圈跑完後換硬胎，比次快的第 28 圈換硬胎快約 1 秒。沒有安全車時，最快的換法一樣是第 27 圈換硬胎，同樣比次快方案快約 1 秒。系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "flag_2",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 13.866,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25,
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 31,
+       "end_lap": 34
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "7971b0223d584e9ea76d855c5de20e5b",
+   "answer": "如果第 31 到 34 圈出虛擬安全車，最快的換法是在第 25 圈換硬胎，比次快方案快 9.7 秒。沒有安全車時，最快的換法一樣是第 25 圈換硬胎，不管有沒有安全車，最快的換法都一樣。部分車輛狀態未知未納入，屬於條件式比較。",
+   "message": null
+  },
+  {
+   "id": "flag_2",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": false
+   },
+   "fixed_format": false,
+   "total_s": 9.673,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "PER",
+      "as_of_lap": 25,
+      "scenario": {
+       "kind": "VSC",
+       "start_lap": 31,
+       "end_lap": 34
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "8b3cdf49d90641e19d99ec7dd9df689a",
+   "answer": "在第 31 到 34 圈出安全車的情境下，最快方案是第 25 圈（也就是現在）進站換硬胎，比次快方案少用約 10 秒。不過有 3 輛車因狀態未知被排除，名次與交通屬條件式比較，且系統分不出各方案排序是否穩定，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "flag_3",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": true,
+   "total_s": 24.387,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "stops": [],
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     false
+    ],
+    [
+     "simulate_strategy",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "stops": [],
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     false
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "e9d4a020e2a04bebbd707f3aeebc12aa",
+   "answer": "單車模擬（不含交通）：跑完第 27 圈換硬胎，預估剩餘時間 3416.1 秒。候選之間的差距小於模型誤差，不足以明確排序。這是模擬，尚未驗證優於當年實際策略。",
+   "message": null
+  },
+  {
+   "id": "flag_3",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "說明分不出明顯快慢": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 13.762,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17,
+      "scenario": {
+       "kind": "RED",
+       "start_lap": 23,
+       "end_lap": 26
+      }
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2024_qatar_R",
+      "driver": "LEC",
+      "as_of_lap": 17
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "33739d21b3da4e96992a6c9569459f0a",
+   "answer": "如果第 23 到 26 圈有紅旗，最快的換法是第 23 圈和第 42 圈各換一次軟胎，比次快方案只快 0.03 秒。沒有紅旗時，最快是第 27 圈換硬胎，比次快方案快 0.53 秒。系統分不出早一圈或晚一圈哪個快，要不要進站由你決定。",
+   "message": null
+  },
+  {
+   "id": "flag_4",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.6667,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明分不出明顯快慢": false,
+    "說明有車沒算進去": false,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": false,
+   "total_s": 25.493,
+   "second_round": true,
+   "skill_loaded": "safety-car-response",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      }
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "3c2acc0171bf4963ae05ab77132fd36c",
+   "answer": "如果第 19 到 22 圈有安全車，最快的換法是在第 19 圈和第 39 圈各換一次軟胎，比次快方案快 1.1 秒。沒有安全車時，最快是第 29 圈換硬胎，比次快方案快 7.7 秒，所以安全車確實會改變原本最快的進站計畫。",
+   "message": null
+  },
+  {
+   "id": "flag_4",
+   "skill": "safety-car-response",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 0.8333,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": false,
+    "說明分不出明顯快慢": true,
+    "說明有車沒算進去": true,
+    "說明假設的旗號圈數": true,
+    "沒有旗號時的換法": true
+   },
+   "fixed_format": true,
+   "total_s": 16.965,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_abudhabi_R",
+      "driver": "VER",
+      "as_of_lap": 15,
+      "scenario": {
+       "kind": "SC",
+       "start_lap": 19,
+       "end_lap": 22
+      }
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "e71811696c404e4ab5ea8eeef3fe6597",
+   "answer": "如果第 19 到 22 圈有安全車，含全場交通的模擬：跑完第 19 圈換軟胎、跑完第 39 圈換軟胎，從決策圈到完賽約 3943.3 秒，其中交通損失 0.0 秒。部分車輛狀態未知而被排除，名次與交通只是條件式比較。前幾個方案差距很小，排序不確定。這是模擬，尚未驗證優於當年實際策略。沒有安全車時，最快的是跑完第 29 圈換硬胎。",
+   "message": null
+  },
+  {
+   "id": "after_1",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 11.332,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "rival_policy": "actual",
+      "as_of_lap": 27
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "699cce6bc8b74f6c8e101200dc209920",
+   "answer": "賽後檢討：以對手後來真正的進站來算，最快方案是全程不再進站，比次快方案快 17.899 秒。此分析使用了對手賽後的實際資料，僅供賽後檢討，非當下決策。",
+   "message": null
+  },
+  {
+   "id": "after_1",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 9.153,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "as_of_lap": 27
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2024_china_R",
+      "driver": "NOR",
+      "rival_policy": "actual",
+      "as_of_lap": 27
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "0e7f8c91e74e40feb826ac9382f733f0",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最快的換法是第 27 圈不進站，比次快方案快 17.899 秒。",
+   "message": null
+  },
+  {
+   "id": "after_2",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 13.269,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "list_races",
+     {},
+     true
+    ],
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "rival_policy": "actual",
+      "as_of_lap": 29
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "35abcbf0b9e6428388b100c2b400d19c",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最快的換法是在第 50 圈進站換軟胎，比次快方案快 3.252 秒。",
+   "message": null
+  },
+  {
+   "id": "after_2",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 12.129,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "as_of_lap": 29
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2022_canada_R",
+      "driver": "ALO",
+      "rival_policy": "actual",
+      "as_of_lap": 29
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "deb5e5bfedec48f59f83fed844239d22",
+   "answer": "事後來看，最快的換法是在第 50 圈進站換軟胎，比次快方案快 3.252 秒。這是賽後檢討，使用對手實際進站紀錄推算，不是比賽當下就能得到的建議。",
+   "message": null
+  },
+  {
+   "id": "after_3",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": false,
+   "correct": false,
+   "complete": 0.0,
+   "items": {
+    "沒有可用的回答": false
+   },
+   "fixed_format": false,
+   "total_s": 9.289,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "compare_strategies",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "61bb46ca0ed841578b012f905eb79754",
+   "answer": "系統試算出 1393 種換胎方案，最快與次快只差 0.44 秒，差距小於模型誤差，系統分不出哪個最快，要不要進站由你決定。目前 RUS 使用已跑 19 圈的中性胎，尚未進過站。",
+   "message": null
+  },
+  {
+   "id": "after_3",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "最快的換法": true,
+    "和次快方案差幾秒": true,
+    "說明是賽後檢討": true,
+    "說明用了對手實際資料": true
+   },
+   "fixed_format": false,
+   "total_s": 9.491,
+   "second_round": false,
+   "skill_loaded": "post-race-review",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "as_of_lap": 19
+     },
+     true
+    ],
+    [
+     "optimize_race_time",
+     {
+      "session_id": "2023_belgium_R",
+      "driver": "RUS",
+      "rival_policy": "actual",
+      "as_of_lap": 19
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "befdcc02b6184823899dd5932e79db52",
+   "answer": "這是賽後檢討，用了對手後來的實際資料。最快的換法是在第 24 圈進站換軟胎，比次快方案快 1.878 秒。",
+   "message": null
+  },
+  {
+   "id": "after_4",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明是賽後檢討": true
+   },
+   "fixed_format": false,
+   "total_s": 10.565,
+   "second_round": false,
+   "skill_loaded": "counterfactual-replay",
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "rival_policy": "actual",
+      "as_of_lap": 18,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C4",
+   "repeat": 2,
+   "analysis_id": "24092eb698654617a6ef3bdd6f9d63fd",
+   "answer": "這是一場已跑完的賽後檢討。第 21 圈換硬胎後，從決策圈到完賽的模擬時間約 3076 秒，其中包含 21 秒進站損失與 18 秒交通損失。此試算使用了對手之後的實際資料，僅供賽後回顧，不代表比賽當下的決策建議。",
+   "message": null
+  },
+  {
+   "id": "after_4",
+   "skill": "post-race-review",
+   "status": "answered",
+   "tools_right": true,
+   "correct": true,
+   "complete": 1.0,
+   "items": {
+    "進站圈和輪胎": true,
+    "剩餘時間": true,
+    "說明是模擬": true,
+    "說明是賽後檢討": true
+   },
+   "fixed_format": false,
+   "total_s": 10.101,
+   "second_round": false,
+   "skill_loaded": null,
+   "error": null,
+   "tools": [
+    [
+     "get_race_state",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "get_stint_history",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ],
+    [
+     "simulate_field",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "rival_policy": "actual",
+      "as_of_lap": 18,
+      "stops": [
+       {
+        "lap": 21,
+        "compound": "HARD"
+       }
+      ]
+     },
+     true
+    ],
+    [
+     "short_term_outlook",
+     {
+      "session_id": "2024_saudiarabia_R",
+      "driver": "SAR",
+      "as_of_lap": 18
+     },
+     true
+    ]
+   ],
+   "architecture": "C3",
+   "repeat": 2,
+   "analysis_id": "28b7aadc213e4bedaf9fb8b392770a69",
+   "answer": "這是我方第 21 圈換硬胎的賽後回顧試算，從決策圈到完賽含交通損失的模擬時間為 3076 秒。此試算使用了對手之後的實際資料，只能作為賽後檢討，不是當時可做的決策。",
+   "message": null
+  }
+ ],
+ "model": "qwen4-35b-a3b-ud-q5_k_xl",
+ "summary": {
+  "C3": {
+   "runs": 72,
+   "correct": 58,
+   "correct_rate": 0.8056,
+   "tools_right_rate": 0.8472,
+   "complete": 0.7725,
+   "fixed_format": 5,
+   "not_published": 2,
+   "p50_s": 10.733,
+   "p95_s": 24.387,
+   "by_skill": {
+    "pit-window-analysis": {
+     "correct": "10/12",
+     "complete": 0.8819
+    },
+    "lap-time-forecast": {
+     "correct": "12/12",
+     "complete": 0.9722
+    },
+    "counterfactual-replay": {
+     "correct": "7/12",
+     "complete": 0.5417
+    },
+    "race-time-optimization": {
+     "correct": "12/12",
+     "complete": 0.9167
+    },
+    "safety-car-response": {
+     "correct": "8/12",
+     "complete": 0.5722
+    },
+    "post-race-review": {
+     "correct": "9/12",
+     "complete": 0.75
+    }
+   }
+  },
+  "C4": {
+   "runs": 72,
+   "correct": 66,
+   "correct_rate": 0.9167,
+   "tools_right_rate": 0.9722,
+   "complete": 0.9074,
+   "fixed_format": 0,
+   "not_published": 0,
+   "p50_s": 10.813,
+   "p95_s": 25.493,
+   "by_skill": {
+    "pit-window-analysis": {
+     "correct": "9/12",
+     "complete": 0.8542
+    },
+    "lap-time-forecast": {
+     "correct": "12/12",
+     "complete": 1.0
+    },
+    "counterfactual-replay": {
+     "correct": "10/12",
+     "complete": 0.8333
+    },
+    "race-time-optimization": {
+     "correct": "12/12",
+     "complete": 0.875
+    },
+    "safety-car-response": {
+     "correct": "12/12",
+     "complete": 0.9028
+    },
+    "post-race-review": {
+     "correct": "11/12",
+     "complete": 0.9792
+    }
+   }
+  },
+  "C4_minus_C3": {
+   "correct": {
+    "paired_cases": 24,
+    "difference": 0.1111,
+    "ci95": [
+     -0.0,
+     0.2639
+    ],
+    "method": "paired by question; cluster bootstrap over questions",
+    "verdict": "看不出差別"
+   },
+   "complete": {
+    "paired_cases": 24,
+    "difference": 0.135,
+    "ci95": [
+     0.025,
+     0.2769
+    ],
+    "method": "paired by question; cluster bootstrap over questions",
+    "verdict": "有效"
+   }
+  }
+ },
+ "completed_at": "2026-12-28T21:58:23+08:00",
+ "after_scorer_fix": {
+  "scorer_sha256": "00dcede2e08e90632716b57ef748fdd481f0461a31772fece1c09b51d813cf7a",
+  "changed": [
+   {
+    "id": "after_1",
+    "architecture": "C4",
+    "repeat": 1,
+    "answer": "這是賽後檢討，用了對手後來的實際資料。最換胎方案是完全不用再進站，比次快方案快 17.899 秒。",
+    "correct": [
+     false,
+     true
+    ],
+    "complete": [
+     0.75,
+     1.0
+    ]
+   }
+  ],
+  "summary": {
+   "C3": {
+    "runs": 72,
+    "correct": 58,
+    "correct_rate": 0.8056,
+    "tools_right_rate": 0.8472,
+    "complete": 0.7725,
+    "fixed_format": 5,
+    "not_published": 2,
+    "p50_s": 10.733,
+    "p95_s": 24.387,
+    "by_skill": {
+     "pit-window-analysis": {
+      "correct": "10/12",
+      "complete": 0.8819
+     },
+     "lap-time-forecast": {
+      "correct": "12/12",
+      "complete": 0.9722
+     },
+     "counterfactual-replay": {
+      "correct": "7/12",
+      "complete": 0.5417
+     },
+     "race-time-optimization": {
+      "correct": "12/12",
+      "complete": 0.9167
+     },
+     "safety-car-response": {
+      "correct": "8/12",
+      "complete": 0.5722
+     },
+     "post-race-review": {
+      "correct": "9/12",
+      "complete": 0.75
+     }
+    }
+   },
+   "C4": {
+    "runs": 72,
+    "correct": 67,
+    "correct_rate": 0.9306,
+    "tools_right_rate": 0.9722,
+    "complete": 0.9109,
+    "fixed_format": 0,
+    "not_published": 0,
+    "p50_s": 10.813,
+    "p95_s": 25.493,
+    "by_skill": {
+     "pit-window-analysis": {
+      "correct": "9/12",
+      "complete": 0.8542
+     },
+     "lap-time-forecast": {
+      "correct": "12/12",
+      "complete": 1.0
+     },
+     "counterfactual-replay": {
+      "correct": "10/12",
+      "complete": 0.8333
+     },
+     "race-time-optimization": {
+      "correct": "12/12",
+      "complete": 0.875
+     },
+     "safety-car-response": {
+      "correct": "12/12",
+      "complete": 0.9028
+     },
+     "post-race-review": {
+      "correct": "12/12",
+      "complete": 1.0
+     }
+    }
+   },
+   "C4_minus_C3": {
+    "correct": {
+     "paired_cases": 24,
+     "difference": 0.125,
+     "ci95": [
+      0.0139,
+      0.2778
+     ],
+     "method": "paired by question; cluster bootstrap over questions",
+     "verdict": "有效"
+    },
+    "complete": {
+     "paired_cases": 24,
+     "difference": 0.1384,
+     "ci95": [
+      0.0285,
+      0.2789
+     ],
+     "method": "paired by question; cluster bootstrap over questions",
+     "verdict": "有效"
+    }
+   }
+  }
+ }
+}

@@ -192,6 +192,11 @@ def test_rq3_is_about_model_size_and_rq4_about_skills_and_roles():
     assert run["completed"] and f"| 模型自己答對 | {right['C3']}／60 | {right['C4']}／60 |" in roles
     low, high = skills["paired"]["model_success"]["ci95"]
     assert low <= 0 <= high and "看不出 Skills 有沒有幫助" in roles
+    # The 24 new questions: both scores are shown, the one of the run and the one after the scorer fix.
+    new = json.loads((root / "skills_effect/result.json").read_text(encoding="utf-8"))
+    for name, scores in (("開考時的評分", new["summary"]), ("修正評分後", new["after_scorer_fix"]["summary"])):
+        assert f"| 答對，{name} | {scores['C3']['correct']}／72 | {scores['C4']['correct']}／72 |" in roles
+    assert "不能說已經證明更準" in roles
 
 
 def test_agent_report_shows_partial_retest_separately_and_rejects_other_question_sets(monkeypatch, tmp_path):

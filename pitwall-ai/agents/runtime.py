@@ -20,12 +20,12 @@ from pydantic import ValidationError
 
 from agents.context import (TRACK_ALIASES, DRIVER_ALIASES, TYRE_NAMED, ScreenContext, grounding_problem, track_of, lap_mentions,
                             named_context, question_names_full_context)
-from agents.evidence import SIMULATIONS, evidence_refs, model_view, normalize, template_answer, validate_answer
+from agents.evidence import SIMULATIONS, evidence_refs, lapped_field, model_view, normalize, template_answer, validate_answer
 from agents.authoring import AUTHOR_RULES, PLAIN_RULES, author_evidence, bind_citations
 from agents.llm import LLMError, assistant_message, parse_json_object, tool_results_message
 from agents.plain_words import plain_words
 from agents.schemas import TOOL_SCHEMAS, tool_specs
-from agents.skills import ROLE_SECTIONS, SkillLibrary
+from agents.skills import ROLE_SECTIONS, SECOND_ROUND, SkillLibrary
 
 ROOT = Path(__file__).resolve().parents[1]
 CUT_OFF = "AI 的回答太長，被截斷過，內容可能不完整。"
@@ -99,6 +99,10 @@ ASKS_FOR_CONTEXT = re.compile(r"車手|賽事|賽道|年份|圈數|哪一?[場�
 NO_TOOL_CALLED = ("你沒有呼叫任何工具，系統不會採用你自己寫的數字。請直接用原生工具呼叫完成任務；"
                   "如果現有證據已經足夠、真的不需要再查或計算，只回覆「不需要」。")
 
+SECOND_ROUND_NOTE = "第一輪已經算好，不要重做。現在照手冊再算第二輪，符合條件就一定要算，問題沒有特別提到也一樣；條件寫明不用算時才只回覆「不需要」。\n"
+
+ONE_CAR_ONLY = "\n這次全場工具不能用，結果是只看單車算的。答案要寫：「有車落後太多圈，這次只看單車，沒有把其他車算進去。」"
+
 TOOL_RULES = """工具規則：
 - session_id 格式為「年份_賽道鍵_R」，例如 2025_bahrain_R。賽道鍵與中文別名：{tracks}。
 - as_of_lap 是使用者已經跑完的圈數，所有分析呼叫都要帶同一個 session_id、driver、as_of_lap。
@@ -154,14 +158,22 @@ PLAN_NOW = re.compile(r"(?:如果|假如|要是|若)[^。？?\n]{0,6}(?:現在|�
 ONE_CAR = re.compile(r"只看單車|不(?:要|用)?(?:考慮|看|管|算|計|含)[^，。？?\n]{0,4}(?:交通|其他車|全場)")
 
 
-def choose_skill(question: str, mode: str | None = None) -> str:
-    """The Skill for a question, by rule. A plan the user already fixed is computed as given, never searched again."""
+_FLAG = r"(?:安全車|safety[\s-]*car|VSC|SC|紅旗)"
+# A flag on laps the user gave (第 27 到 30 圈有安全車、第 30 圈出 VSC); a random or unnamed one has no laps.
+FLAG_LAPS = re.compile(rf"\d+\s*圈?\s*(?:到|至|[-–~～])\s*第?\s*\d+\s*圈[^。？?\n]{{0,10}}{_FLAG}|\d+\s*圈\s*(?:出現?|有|發生|來)[^，。？?\n]{{0,6}}{_FLAG}", re.I)
+
+
+def choose_skill(question: str, mode: str | None = None, scenario: dict | None = None) -> str:
+    """The Skill for a question, by rule. A plan the user already fixed is computed as given, never searched again.
+    scenario is the flag chosen on the page."""
     if mode == "hindsight_review" or re.search(r"賽後|事後|檢討|回顧", question):
         return "post-race-review"
     if LAP_FORECAST.search(question):
         return "lap-time-forecast"
     if lap_mentions(question)[1] and TYRE_NAMED.search(question) or PLAN_NOW.search(question):
         return "counterfactual-replay"
+    if scenario or FLAG_LAPS.search(question):
+        return "safety-car-response"
     if re.search(r"全場|交通|其他車|卡住", question) and not ONE_CAR.search(question):
         return "race-time-optimization"
     if re.search(r"安全車|(?i:safety[\s-]*car)|VSC|SC|紅旗", question):
@@ -170,6 +182,11 @@ def choose_skill(question: str, mode: str | None = None) -> str:
 
 
 OFF_TOPIC = re.compile(r"下一站|明年|下注|冠軍|前翼|懸吊|天氣適合|積分|不知道|沒說|未決定")
+
+
+def needs_second_round(part: str, calls: list[dict]) -> bool:
+    """A second round repeats a tool its Skill part names; a part about the scenario needs a first round that had one."""
+    return any(c["name"] in part and ("scenario" not in part or c["input"].get("scenario")) for c in calls)
 
 
 class BudgetExceeded(Exception):
@@ -231,6 +248,7 @@ class _Run:
         self.resolved: dict | None = None
         self.skill_loads: list[dict] = []
         self.skill_sections: dict[str, str] = {}
+        self.second_round_done = False
         self.fallback = {"used": False, "reason": None}
         self.validation: dict = {"passed": False, "attempts": []}
         self.review: dict | None = None
@@ -369,7 +387,7 @@ class _Run:
         if self.config["skills"] and str(work.get("strategy_task", "")).strip():
             name = str(work.get("skill", ""))
             if self.load_skill("Supervisor", name)[1]:
-                name = choose_skill(self.question, self.screen.mode)
+                name = choose_skill(self.question, self.screen.mode, self.screen.scenario)
                 self.load_skill("Supervisor", name)
         return {**work, "skill": name}
 
@@ -602,16 +620,22 @@ class _Run:
         self.event("assignment", "Supervisor", ok=True, assignment=work, method=method)
         return {"route": "data", "assignment": work, "author_repairs": 0}
 
-    def role_loop(self, role: str, system: str, task: str, max_turns: int) -> None:
+    def role_loop(self, role: str, system: str, task: str, max_turns: int, second_round: str = "") -> None:
         """A role's own context and tool list. It ends when the role makes no tool call, or as soon as one
         round of its tool calls all succeeded: a role's job is the evidence, and a closing prose turn
         (measured at up to 63 s) adds nothing. A failed or refused call gets another turn to fix it.
-        A role that only writes text is reminded once that nothing it writes itself is used."""
+        A role that only writes text is reminded once that nothing it writes itself is used.
+        second_round is a Skill's request for one more round after the first one succeeded."""
         tools = tool_specs(ROLE_TOOLS[role])
         messages = [{"role": "user", "content": task}]
-        called = reminded = False
-        for _ in range(max_turns):
-            reply = self.model(role, system, messages, tools)
+        called = reminded = second = False
+        for _ in range(max_turns + bool(second_round)):
+            try:
+                reply = self.model(role, system, messages, tools)
+            except LLMError:
+                if not second:
+                    raise
+                return  # the first round already answers the question
             if not reply.tool_calls:
                 if called or reminded or "不需要" in reply.text[:40]:
                     return
@@ -621,9 +645,14 @@ class _Run:
                 continue
             called = True
             results = [(call["id"], *self.tool(role, call["name"], call["input"])) for call in reply.tool_calls]
+            note = ""
             if all(not is_error for _, _, is_error in results):
-                return
-            messages += [assistant_message(reply), tool_results_message(results)]
+                if second or not needs_second_round(second_round, reply.tool_calls):
+                    return
+                second = self.second_round_done = True
+                note = SECOND_ROUND_NOTE + second_round
+                self.event("second_round", role, ok=True)
+            messages += [assistant_message(reply), tool_results_message(results, note)]
 
     def evidence_for_model(self) -> str:
         return json.dumps([model_view(e) for e in self.evidence], ensure_ascii=False)
@@ -678,6 +707,9 @@ class _Run:
             if call and call["name"] == "out_of_scope" and str(call["input"].get("reason_zh", "")).strip():
                 outcome.update(status="out_of_scope", message=call["input"]["reason_zh"].strip())
                 return {"route": "end"}
+            if not call and not named_context(self.question) and re.search(r"告訴|提供|補充|請問|？|\?", reply.text) and ASKS_FOR_CONTEXT.search(reply.text):
+                outcome.update(status="clarification", message=reply.text.strip()[:600])  # asked in plain text instead of with the tool
+                return {"route": "end"}
             if not call or call["name"] != "assign_work":
                 outcome.update(status="error", error={"code": "supervisor_no_assignment", "message": "Supervisor 沒有產生可用的分派。"})
                 return {"route": "end"}
@@ -709,12 +741,14 @@ class _Run:
                     f"任務：{work.get('strategy_task') or '依問題完成策略分析'}\nData Analyst 已取得的證據：{self.evidence_for_model()}")
             if state.get("feedback"):
                 task += "\nRisk Reviewer 退回，要求重新計算：" + json.dumps(state["feedback"], ensure_ascii=False)
-            self.role_loop("Strategy", system, task, max_turns=3)
+            self.role_loop("Strategy", system, task, max_turns=3,
+                           second_round="" if self.second_round_done else self.skill_sections.get(SECOND_ROUND, ""))
             self.add_missing_outlook()
             return {"feedback": None}
 
         def author(state: GraphState) -> GraphState:
-            system = ("你是 Supervisor，整合各角色工具證據回答問題。\n" + self.screen.describe() + "\n" + AUTHOR_RULES + self.skill_part("Author"))
+            system = ("你是 Supervisor，整合各角色工具證據回答問題。\n" + self.screen.describe() + "\n" + AUTHOR_RULES + self.skill_part("Author")
+                      + (ONE_CAR_ONLY if lapped_field(self.evidence) and any(e["ok"] and e["tool"] == "compare_strategies" for e in self.evidence) else ""))
             payload = {"question": self.question, "screen_context": self.screen.describe(), "evidence": author_evidence(self.evidence)}
             if state.get("problems"):
                 payload["program_validation_problems"] = state["problems"]
@@ -853,4 +887,4 @@ class _Run:
         computation = bool(re.search(r"預測|比較|最快|模擬|試算|Monte|區間|機率|P5|進站還是|換胎辦法", q, re.I))
         return {**context,
                 "data_task": "確認目前狀態與資料品質；問題要求輪胎歷程時查get_stint_history。",
-                "strategy_task": "" if lookup and not computation else q, "skill": choose_skill(q, s.mode)}
+                "strategy_task": "" if lookup and not computation else q, "skill": choose_skill(q, s.mode, s.scenario)}

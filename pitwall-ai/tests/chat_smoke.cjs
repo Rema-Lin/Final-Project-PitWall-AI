@@ -106,8 +106,16 @@ const step = (id, seq, event, more = {}) => ({ event: 'step', data: { analysis_i
   assert.strictEqual(app.$('chat-service').hidden, true);
   socket.onmessage({ data: JSON.stringify(result(socket.sent[0].analysis_id, socket.sent[0].context_version, { notice: '被截斷過' })) });
   assert.ok(app.$('chat-log').children[0].innerHTML.includes('被截斷過'));
+  // GPU 斷線和恢復時，這行字跟著變；沒設定 AI 時不改。
+  app = boot(true); await app.ready();
+  app.chat.server('連不上 AI 伺服器');
+  assert.ok(!app.$('chat-service').hidden && app.$('chat-service').textContent.startsWith('連不上 AI 伺服器'));
+  app.chat.server(null);
+  assert.strictEqual(app.$('chat-service').hidden, true);
   app = boot(false); await app.ready();
   assert.strictEqual(app.$('chat-send').disabled, true);
+  app.chat.server(null);
+  assert.ok(app.$('chat-service').textContent.includes('尚未設定'));
   assert.ok(app.$('chat-service').textContent.includes('尚未設定'));
   app.$('chat-input').value = '問題'; app.$('chat-send').fire('click');
   assert.strictEqual(app.sockets.length, 0);
